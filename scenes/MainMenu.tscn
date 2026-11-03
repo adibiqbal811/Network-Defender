@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://cg060v1c7kly8"]
+
+[ext_resource type="Script" uid="uid://ch3pq2v6dq00s" path="res://scripts/main_menu.gd" id="1_menu_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.098, 0.145, 0.235, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.27, 0.42, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_badge"]
+font_size = 13
+font_color = Color(0.18, 0.8, 0.72, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 46
+font_color = Color(0.95, 0.97, 1, 1)
+outline_size = 6
+outline_color = Color(0.03, 0.08, 0.18, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_subtitle"]
+font_size = 18
+font_color = Color(0.58, 0.68, 0.82, 1)
+
+[node name="MainMenu" type="Control" unique_id=1111341602]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1253204828]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.08, 0.14, 1)
+
+[node name="DecorativeGrid" type="Control" parent="." unique_id=768351246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LineTop" type="Line2D" parent="DecorativeGrid" unique_id=1039636873]
+points = PackedVector2Array(0, 80, 1280, 80)
+width = 2.0
+default_color = Color(0.12, 0.2, 0.32, 0.5)
+
+[node name="LineBottom" type="Line2D" parent="DecorativeGrid" unique_id=1532854901]
+points = PackedVector2Array(0, 650, 1280, 650)
+width = 2.0
+default_color = Color(0.12, 0.2, 0.32, 0.5)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1526933695]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CardPanel" type="PanelContainer" parent="CenterContainer" unique_id=2045034981]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/CardPanel" unique_id=1149176562]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 36
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/CardPanel/Margin" unique_id=418171599]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Badge" type="Label" parent="CenterContainer/CardPanel/Margin/VBoxContainer" unique_id=1894919716]
+layout_mode = 2
+text = "[ EDUKASI KEAMANAN SIBER ]"
+label_settings = SubResource("LabelSettings_badge")
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/CardPanel/Margin/VBoxContainer" unique_id=900035910]
+layout_mode = 2
+text = "NETWORK DEFENDER"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/CardPanel/Margin/VBoxContainer" unique_id=458549436]
+layout_mode = 2
+text = "Lindungi server dari serangan jaringan"
+label_settings = SubResource("LabelSettings_subtitle")
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/CardPanel/Margin/VBoxContainer" unique_id=1351481636]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CenterContainer/CardPanel/Margin/VBoxContainer" unique_id=237331180]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 0
+text = "Mulai Bermain (Level Select)"
+
+[node name="AboutButton" type="Button" parent="CenterContainer/CardPanel/Margin/VBoxContainer" unique_id=402937685]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 0
+text = "Tentang & Panduan Materi"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/CardPanel/Margin/VBoxContainer" unique_id=1165138111]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+text = "Keluar Game"
+
+[node name="FooterLabel" type="Label" parent="." unique_id=1402533380]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Materi: Pengenalan Ancaman dan Serangan Jaringan Komputer "
+label_settings = SubResource("LabelSettings_badge")
+horizontal_alignment = 1
+vertical_alignment = 1
