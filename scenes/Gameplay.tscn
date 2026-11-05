@@ -1,35 +1,6 @@
-[gd_scene load_steps=18 format=3 uid="uid://b03_gameplay"]
+[gd_scene format=3 uid="uid://0tce5gkeong0"]
 
 [ext_resource type="Script" path="res://scripts/gameplay.gd" id="1_game_script"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
-bg_color = Color(0.08, 0.12, 0.2, 0.95)
-border_width_bottom = 2
-border_color = Color(0.18, 0.26, 0.4, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_hp"]
-font_size = 14
-font_color = Color(0.2, 0.85, 0.45, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_bw"]
-font_size = 14
-font_color = Color(0.25, 0.65, 0.98, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_score"]
-font_size = 14
-font_color = Color(0.98, 0.75, 0.2, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_collect_dp"]
-font_size = 13
-font_color = Color(0.18, 0.8, 0.72, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_collect_patch"]
-font_size = 13
-font_color = Color(0.4, 0.88, 0.4, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_collect_key"]
-font_size = 13
-font_color = Color(0.98, 0.65, 0.15, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_internet_node"]
 bg_color = Color(0.75, 0.15, 0.25, 0.9)
@@ -81,6 +52,35 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.08, 0.12, 0.2, 0.95)
+border_width_bottom = 2
+border_color = Color(0.18, 0.26, 0.4, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hp"]
+font_size = 14
+font_color = Color(0.2, 0.85, 0.45, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bw"]
+font_size = 14
+font_color = Color(0.25, 0.65, 0.98, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_score"]
+font_size = 14
+font_color = Color(0.98, 0.75, 0.2, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_collect_dp"]
+font_size = 13
+font_color = Color(0.18, 0.8, 0.72, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_collect_patch"]
+font_size = 13
+font_color = Color(0.4, 0.88, 0.4, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_collect_key"]
+font_size = 13
+font_color = Color(0.98, 0.65, 0.15, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom"]
 bg_color = Color(0.08, 0.12, 0.2, 0.95)
 border_width_top = 2
@@ -107,7 +107,7 @@ shadow_size = 12
 font_size = 24
 font_color = Color(0.95, 0.97, 1, 1)
 
-[node name="Gameplay" type="Control"]
+[node name="Gameplay" type="Control" unique_id=2011880038]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,7 +116,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_game_script")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=558558726]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,7 +125,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.04, 0.07, 0.12, 1)
 
-[node name="MapArena" type="Control" parent="."]
+[node name="MapArena" type="Control" parent="." unique_id=1685404980]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -135,7 +135,7 @@ offset_bottom = -140.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="NetworkCablePath" type="Line2D" parent="MapArena"]
+[node name="NetworkCablePath" type="Line2D" parent="MapArena" unique_id=1190517015]
 points = PackedVector2Array(130, 260, 360, 260, 360, 160, 640, 160, 640, 360, 920, 360, 920, 260, 1140, 260)
 width = 8.0
 default_color = Color(0.18, 0.35, 0.55, 0.85)
@@ -143,13 +143,13 @@ joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="NetworkPathCore" type="Line2D" parent="MapArena"]
+[node name="NetworkPathCore" type="Line2D" parent="MapArena" unique_id=1107241954]
 points = PackedVector2Array(130, 260, 360, 260, 360, 160, 640, 160, 640, 360, 920, 360, 920, 260, 1140, 260)
 width = 2.0
 default_color = Color(0.3, 0.7, 0.9, 0.7)
 joint_mode = 2
 
-[node name="InternetNode" type="Panel" parent="MapArena"]
+[node name="InternetNode" type="Panel" parent="MapArena" unique_id=391054968]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 215.0
@@ -157,18 +157,19 @@ offset_right = 150.0
 offset_bottom = 305.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_internet_node")
 
-[node name="Label" type="Label" parent="MapArena/InternetNode"]
+[node name="Label" type="Label" parent="MapArena/InternetNode" unique_id=1788049817]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "🌐 INTERNET\n(Sumber Serangan)"
+text = "🌐 INTERNET
+(Sumber Serangan)"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ServerNode" type="Panel" parent="MapArena"]
+[node name="ServerNode" type="Panel" parent="MapArena" unique_id=320182500]
 layout_mode = 0
 offset_left = 1120.0
 offset_top = 215.0
@@ -176,18 +177,19 @@ offset_right = 1250.0
 offset_bottom = 305.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_server_node")
 
-[node name="Label" type="Label" parent="MapArena/ServerNode"]
+[node name="Label" type="Label" parent="MapArena/ServerNode" unique_id=472902759]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "🖥️ SERVER CORE\n(Target Pertahanan)"
+text = "🖥️ SERVER CORE
+(Target Pertahanan)"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlacedTowerFW" type="Panel" parent="MapArena"]
+[node name="PlacedTowerFW" type="Panel" parent="MapArena" unique_id=177193268]
 layout_mode = 0
 offset_left = 320.0
 offset_top = 80.0
@@ -195,18 +197,19 @@ offset_right = 400.0
 offset_bottom = 135.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_fw_placed")
 
-[node name="Label" type="Label" parent="MapArena/PlacedTowerFW"]
+[node name="Label" type="Label" parent="MapArena/PlacedTowerFW" unique_id=1485528231]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "[FW]\nFirewall"
+text = "[FW]
+Firewall"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlacedTowerIDS" type="Panel" parent="MapArena"]
+[node name="PlacedTowerIDS" type="Panel" parent="MapArena" unique_id=1044536268]
 layout_mode = 0
 offset_left = 600.0
 offset_top = 400.0
@@ -214,18 +217,19 @@ offset_right = 680.0
 offset_bottom = 455.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ids_placed")
 
-[node name="Label" type="Label" parent="MapArena/PlacedTowerIDS"]
+[node name="Label" type="Label" parent="MapArena/PlacedTowerIDS" unique_id=1915410245]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "[IDS]\nIDS/IPS"
+text = "[IDS]
+IDS/IPS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SlotA" type="Button" parent="MapArena" groups=["tower_slots"]]
+[node name="SlotA" type="Button" parent="MapArena" unique_id=160786187 groups=["tower_slots"]]
 custom_minimum_size = Vector2(80, 50)
 layout_mode = 0
 offset_left = 220.0
@@ -235,7 +239,7 @@ offset_bottom = 230.0
 focus_mode = 0
 text = "+ Pasang"
 
-[node name="SlotB" type="Button" parent="MapArena" groups=["tower_slots"]]
+[node name="SlotB" type="Button" parent="MapArena" unique_id=882047796 groups=["tower_slots"]]
 custom_minimum_size = Vector2(80, 50)
 layout_mode = 0
 offset_left = 490.0
@@ -245,7 +249,7 @@ offset_bottom = 140.0
 focus_mode = 0
 text = "+ Pasang"
 
-[node name="SlotC" type="Button" parent="MapArena" groups=["tower_slots"]]
+[node name="SlotC" type="Button" parent="MapArena" unique_id=2124815341 groups=["tower_slots"]]
 custom_minimum_size = Vector2(80, 50)
 layout_mode = 0
 offset_left = 730.0
@@ -255,7 +259,7 @@ offset_bottom = 330.0
 focus_mode = 0
 text = "+ Pasang"
 
-[node name="SlotD" type="Button" parent="MapArena" groups=["tower_slots"]]
+[node name="SlotD" type="Button" parent="MapArena" unique_id=1327466484 groups=["tower_slots"]]
 custom_minimum_size = Vector2(80, 50)
 layout_mode = 0
 offset_left = 980.0
@@ -265,7 +269,7 @@ offset_bottom = 230.0
 focus_mode = 0
 text = "+ Pasang"
 
-[node name="EnemyDDoS" type="Panel" parent="MapArena"]
+[node name="EnemyDDoS" type="Panel" parent="MapArena" unique_id=2041977486]
 layout_mode = 0
 offset_left = 260.0
 offset_top = 245.0
@@ -273,7 +277,7 @@ offset_right = 350.0
 offset_bottom = 275.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_enemy_packet")
 
-[node name="Label" type="Label" parent="MapArena/EnemyDDoS"]
+[node name="Label" type="Label" parent="MapArena/EnemyDDoS" unique_id=795036967]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -284,7 +288,7 @@ text = "DDoS Flood"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EnemyPhishing" type="Panel" parent="MapArena"]
+[node name="EnemyPhishing" type="Panel" parent="MapArena" unique_id=568868517]
 layout_mode = 0
 offset_left = 480.0
 offset_top = 145.0
@@ -292,7 +296,7 @@ offset_right = 580.0
 offset_bottom = 175.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_enemy_packet")
 
-[node name="Label" type="Label" parent="MapArena/EnemyPhishing"]
+[node name="Label" type="Label" parent="MapArena/EnemyPhishing" unique_id=2124527436]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -303,7 +307,7 @@ text = "Phishing Mail"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EnemyMalware" type="Panel" parent="MapArena"]
+[node name="EnemyMalware" type="Panel" parent="MapArena" unique_id=1926285979]
 layout_mode = 0
 offset_left = 780.0
 offset_top = 345.0
@@ -311,7 +315,7 @@ offset_right = 880.0
 offset_bottom = 375.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_enemy_packet")
 
-[node name="Label" type="Label" parent="MapArena/EnemyMalware"]
+[node name="Label" type="Label" parent="MapArena/EnemyMalware" unique_id=1894893437]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -322,7 +326,7 @@ text = "Malware Worm"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TopHUD" type="PanelContainer" parent="."]
+[node name="TopHUD" type="PanelContainer" parent="." unique_id=1251018411]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 1
 anchors_preset = 10
@@ -330,69 +334,69 @@ anchor_right = 1.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
 
-[node name="Margin" type="MarginContainer" parent="TopHUD"]
+[node name="Margin" type="MarginContainer" parent="TopHUD" unique_id=1847697215]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 
-[node name="HBox" type="HBoxContainer" parent="TopHUD/Margin"]
+[node name="HBox" type="HBoxContainer" parent="TopHUD/Margin" unique_id=632276376]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="HealthLabel" type="Label" parent="TopHUD/Margin/HBox"]
+[node name="HealthLabel" type="Label" parent="TopHUD/Margin/HBox" unique_id=779816854]
 layout_mode = 2
 text = "❤️ Server Health: 100%"
 label_settings = SubResource("LabelSettings_hp")
 
-[node name="VSeparator1" type="VSeparator" parent="TopHUD/Margin/HBox"]
+[node name="VSeparator1" type="VSeparator" parent="TopHUD/Margin/HBox" unique_id=513165758]
 layout_mode = 2
 
-[node name="BandwidthLabel" type="Label" parent="TopHUD/Margin/HBox"]
+[node name="BandwidthLabel" type="Label" parent="TopHUD/Margin/HBox" unique_id=1424293452]
 layout_mode = 2
 text = "⚡ Bandwidth: 160/200 MB/s"
 label_settings = SubResource("LabelSettings_bw")
 
-[node name="VSeparator2" type="VSeparator" parent="TopHUD/Margin/HBox"]
+[node name="VSeparator2" type="VSeparator" parent="TopHUD/Margin/HBox" unique_id=758042187]
 layout_mode = 2
 
-[node name="ScoreLabel" type="Label" parent="TopHUD/Margin/HBox"]
+[node name="ScoreLabel" type="Label" parent="TopHUD/Margin/HBox" unique_id=1338563265]
 layout_mode = 2
 text = "⭐ Skor: 1.250 XP"
 label_settings = SubResource("LabelSettings_score")
 
-[node name="VSeparator3" type="VSeparator" parent="TopHUD/Margin/HBox"]
+[node name="VSeparator3" type="VSeparator" parent="TopHUD/Margin/HBox" unique_id=1417649445]
 layout_mode = 2
 
-[node name="WaveLabel" type="Label" parent="TopHUD/Margin/HBox"]
+[node name="WaveLabel" type="Label" parent="TopHUD/Margin/HBox" unique_id=93534087]
 layout_mode = 2
 text = "🌊 Gelombang: 2 / 5"
 
-[node name="Spacer" type="Control" parent="TopHUD/Margin/HBox"]
+[node name="Spacer" type="Control" parent="TopHUD/Margin/HBox" unique_id=47548594]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="DataPacketLabel" type="Label" parent="TopHUD/Margin/HBox"]
+[node name="DataPacketLabel" type="Label" parent="TopHUD/Margin/HBox" unique_id=808685902]
 layout_mode = 2
 text = "📦 Data: 250 DP"
 label_settings = SubResource("LabelSettings_collect_dp")
 
-[node name="PatchLabel" type="Label" parent="TopHUD/Margin/HBox"]
+[node name="PatchLabel" type="Label" parent="TopHUD/Margin/HBox" unique_id=703964900]
 layout_mode = 2
 text = "🩹 Patch: 2"
 label_settings = SubResource("LabelSettings_collect_patch")
 
-[node name="KeyLabel" type="Label" parent="TopHUD/Margin/HBox"]
+[node name="KeyLabel" type="Label" parent="TopHUD/Margin/HBox" unique_id=139220941]
 layout_mode = 2
 text = "🔑 Key: 1"
 label_settings = SubResource("LabelSettings_collect_key")
 
-[node name="PauseButton" type="Button" parent="TopHUD/Margin/HBox"]
+[node name="PauseButton" type="Button" parent="TopHUD/Margin/HBox" unique_id=213203788]
 custom_minimum_size = Vector2(80, 48)
 layout_mode = 2
 focus_mode = 0
 text = "⏸ Jeda"
 
-[node name="BottomPanel" type="PanelContainer" parent="."]
+[node name="BottomPanel" type="PanelContainer" parent="." unique_id=431441633]
 custom_minimum_size = Vector2(0, 140)
 layout_mode = 1
 anchors_preset = 12
@@ -403,85 +407,89 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bottom")
 
-[node name="Margin" type="MarginContainer" parent="BottomPanel"]
+[node name="Margin" type="MarginContainer" parent="BottomPanel" unique_id=2039779590]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 8
 
-[node name="VBox" type="VBoxContainer" parent="BottomPanel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="BottomPanel/Margin" unique_id=1622777345]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="StatusNotification" type="Label" parent="BottomPanel/Margin/VBox"]
+[node name="StatusNotification" type="Label" parent="BottomPanel/Margin/VBox" unique_id=1059719635]
 layout_mode = 2
 text = "[MOCKUP] Status: Pilih tower pertahanan atau gunakan booster untuk melindungi server."
 label_settings = SubResource("LabelSettings_notif")
 
-[node name="TowerShopHBox" type="HBoxContainer" parent="BottomPanel/Margin/VBox"]
+[node name="TowerShopHBox" type="HBoxContainer" parent="BottomPanel/Margin/VBox" unique_id=258615491]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="FWButton" type="Button" parent="BottomPanel/Margin/VBox/TowerShopHBox"]
+[node name="FWButton" type="Button" parent="BottomPanel/Margin/VBox/TowerShopHBox" unique_id=1561339129]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
-text = "🛡️ Firewall [FW]\n100 DP (Anti DDoS/Scan)"
+text = "🛡️ Firewall [FW]
+100 DP (Anti DDoS/Scan)"
 
-[node name="IDSButton" type="Button" parent="BottomPanel/Margin/VBox/TowerShopHBox"]
+[node name="IDSButton" type="Button" parent="BottomPanel/Margin/VBox/TowerShopHBox" unique_id=802956489]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
-text = "👁️ IDS/IPS [IDS]\n150 DP (Deteksi Anomali)"
+text = "👁️ IDS/IPS [IDS]
+150 DP (Deteksi Anomali)"
 
-[node name="AVButton" type="Button" parent="BottomPanel/Margin/VBox/TowerShopHBox"]
+[node name="AVButton" type="Button" parent="BottomPanel/Margin/VBox/TowerShopHBox" unique_id=789222600]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
-text = "💉 Antivirus [AV]\n125 DP (Anti Malware)"
+text = "💉 Antivirus [AV]
+125 DP (Anti Malware)"
 
-[node name="ENCButton" type="Button" parent="BottomPanel/Margin/VBox/TowerShopHBox"]
+[node name="ENCButton" type="Button" parent="BottomPanel/Margin/VBox/TowerShopHBox" unique_id=391466811]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
-text = "🔐 Enkripsi [ENC]\n175 DP + 1 Key (Anti MITM)"
+text = "🔐 Enkripsi [ENC]
+175 DP + 1 Key (Anti MITM)"
 
-[node name="BoosterHBox" type="HBoxContainer" parent="BottomPanel/Margin/VBox"]
+[node name="BoosterHBox" type="HBoxContainer" parent="BottomPanel/Margin/VBox" unique_id=1154293213]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="PatchButton" type="Button" parent="BottomPanel/Margin/VBox/BoosterHBox"]
+[node name="PatchButton" type="Button" parent="BottomPanel/Margin/VBox/BoosterHBox" unique_id=1992574083]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "🩹 Terapkan Patch (+25 HP Server)"
 
-[node name="KeyButton" type="Button" parent="BottomPanel/Margin/VBox/BoosterHBox"]
+[node name="KeyButton" type="Button" parent="BottomPanel/Margin/VBox/BoosterHBox" unique_id=7050469]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "🔑 Aktifkan Kunci Enkripsi (Booster)"
 
-[node name="SimWinButton" type="Button" parent="BottomPanel/Margin/VBox/BoosterHBox"]
+[node name="SimWinButton" type="Button" parent="BottomPanel/Margin/VBox/BoosterHBox" unique_id=367551834]
 custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
 focus_mode = 0
 text = "▶ Preview: Menang"
 
-[node name="SimLoseButton" type="Button" parent="BottomPanel/Margin/VBox/BoosterHBox"]
+[node name="SimLoseButton" type="Button" parent="BottomPanel/Margin/VBox/BoosterHBox" unique_id=419530517]
 custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
 focus_mode = 0
 text = "▶ Preview: Kalah"
 
-[node name="OverlayLayer" type="CenterContainer" parent="."]
+[node name="OverlayLayer" type="CenterContainer" parent="." unique_id=1231392769]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -490,128 +498,131 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PauseModal" type="PanelContainer" parent="OverlayLayer"]
+[node name="PauseModal" type="PanelContainer" parent="OverlayLayer" unique_id=641858184]
 visible = false
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
 
-[node name="Margin" type="MarginContainer" parent="OverlayLayer/PauseModal"]
+[node name="Margin" type="MarginContainer" parent="OverlayLayer/PauseModal" unique_id=1587234575]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="OverlayLayer/PauseModal/Margin"]
+[node name="VBox" type="VBoxContainer" parent="OverlayLayer/PauseModal/Margin" unique_id=493809031]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Title" type="Label" parent="OverlayLayer/PauseModal/Margin/VBox"]
+[node name="Title" type="Label" parent="OverlayLayer/PauseModal/Margin/VBox" unique_id=1577560269]
 layout_mode = 2
 text = "PERMAINAN DIJEDA"
 label_settings = SubResource("LabelSettings_modal_title")
 horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="OverlayLayer/PauseModal/Margin/VBox"]
+[node name="ResumeButton" type="Button" parent="OverlayLayer/PauseModal/Margin/VBox" unique_id=658539797]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 focus_mode = 0
 text = "Lanjutkan Permainan"
 
-[node name="RestartButton" type="Button" parent="OverlayLayer/PauseModal/Margin/VBox"]
+[node name="RestartButton" type="Button" parent="OverlayLayer/PauseModal/Margin/VBox" unique_id=1206835353]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 focus_mode = 0
 text = "Ulangi Level Ini"
 
-[node name="LevelSelectButton" type="Button" parent="OverlayLayer/PauseModal/Margin/VBox"]
+[node name="LevelSelectButton" type="Button" parent="OverlayLayer/PauseModal/Margin/VBox" unique_id=1466225066]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 focus_mode = 0
 text = "Pilih Level Lain"
 
-[node name="MainMenuButton" type="Button" parent="OverlayLayer/PauseModal/Margin/VBox"]
+[node name="MainMenuButton" type="Button" parent="OverlayLayer/PauseModal/Margin/VBox" unique_id=344002213]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 focus_mode = 0
 text = "Menu Utama"
 
-[node name="VictoryModal" type="PanelContainer" parent="OverlayLayer"]
+[node name="VictoryModal" type="PanelContainer" parent="OverlayLayer" unique_id=1277543595]
 visible = false
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
 
-[node name="Margin" type="MarginContainer" parent="OverlayLayer/VictoryModal"]
+[node name="Margin" type="MarginContainer" parent="OverlayLayer/VictoryModal" unique_id=234685784]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="OverlayLayer/VictoryModal/Margin"]
+[node name="VBox" type="VBoxContainer" parent="OverlayLayer/VictoryModal/Margin" unique_id=1325542288]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Title" type="Label" parent="OverlayLayer/VictoryModal/Margin/VBox"]
+[node name="Title" type="Label" parent="OverlayLayer/VictoryModal/Margin/VBox" unique_id=819942302]
 layout_mode = 2
 text = "🎉 SERVER TERLINDUNGI!"
 label_settings = SubResource("LabelSettings_modal_title")
 horizontal_alignment = 1
 
-[node name="Desc" type="Label" parent="OverlayLayer/VictoryModal/Margin/VBox"]
+[node name="Desc" type="Label" parent="OverlayLayer/VictoryModal/Margin/VBox" unique_id=927559614]
 layout_mode = 2
-text = "Semua gelombang ancaman berhasil dieliminasi!\nIntegritas jaringan: 100%\nSkor Akhir: 2.850 XP"
+text = "Semua gelombang ancaman berhasil dieliminasi!
+Integritas jaringan: 100%
+Skor Akhir: 2.850 XP"
 horizontal_alignment = 1
 
-[node name="NextLevelButton" type="Button" parent="OverlayLayer/VictoryModal/Margin/VBox"]
+[node name="NextLevelButton" type="Button" parent="OverlayLayer/VictoryModal/Margin/VBox" unique_id=1969222197]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 focus_mode = 0
 text = "Lanjut ke Level Berikutnya"
 
-[node name="WinMenuButton" type="Button" parent="OverlayLayer/VictoryModal/Margin/VBox"]
+[node name="WinMenuButton" type="Button" parent="OverlayLayer/VictoryModal/Margin/VBox" unique_id=1952790761]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 focus_mode = 0
 text = "Kembali ke Menu Utama"
 
-[node name="GameOverModal" type="PanelContainer" parent="OverlayLayer"]
+[node name="GameOverModal" type="PanelContainer" parent="OverlayLayer" unique_id=1086282270]
 visible = false
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
 
-[node name="Margin" type="MarginContainer" parent="OverlayLayer/GameOverModal"]
+[node name="Margin" type="MarginContainer" parent="OverlayLayer/GameOverModal" unique_id=1410707024]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBox" type="VBoxContainer" parent="OverlayLayer/GameOverModal/Margin"]
+[node name="VBox" type="VBoxContainer" parent="OverlayLayer/GameOverModal/Margin" unique_id=1340723690]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Title" type="Label" parent="OverlayLayer/GameOverModal/Margin/VBox"]
+[node name="Title" type="Label" parent="OverlayLayer/GameOverModal/Margin/VBox" unique_id=711607138]
 layout_mode = 2
 text = "⚠️ SECURITY BREACH!"
 label_settings = SubResource("LabelSettings_modal_title")
 horizontal_alignment = 1
 
-[node name="Desc" type="Label" parent="OverlayLayer/GameOverModal/Margin/VBox"]
+[node name="Desc" type="Label" parent="OverlayLayer/GameOverModal/Margin/VBox" unique_id=439038712]
 layout_mode = 2
-text = "Serangan musuh menembus pertahanan!\nServer telah lumpuh akibat overload paket jahat."
+text = "Serangan musuh menembus pertahanan!
+Server telah lumpuh akibat overload paket jahat."
 horizontal_alignment = 1
 
-[node name="RetryButton" type="Button" parent="OverlayLayer/GameOverModal/Margin/VBox"]
+[node name="RetryButton" type="Button" parent="OverlayLayer/GameOverModal/Margin/VBox" unique_id=1589777997]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 focus_mode = 0
 text = "Coba Lagi"
 
-[node name="LoseMenuButton" type="Button" parent="OverlayLayer/GameOverModal/Margin/VBox"]
+[node name="LoseMenuButton" type="Button" parent="OverlayLayer/GameOverModal/Margin/VBox" unique_id=2132744568]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 focus_mode = 0

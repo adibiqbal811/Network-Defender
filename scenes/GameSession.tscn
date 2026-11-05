@@ -1,0 +1,608 @@
+[gd_scene load_steps=22 format=3 uid="uid://c3_game_session_scene"]
+
+[ext_resource type="Script" path="res://scripts/game_session.gd" id="1_session_script"]
+[ext_resource type="Script" path="res://scripts/WaveSpawner.gd" id="2_spawner_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_health"]
+bg_color = Color(0.08, 0.14, 0.18, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.13, 0.77, 0.37, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_hud_health"]
+font_size = 14
+font_color = Color(0.2, 0.88, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_bandwidth"]
+bg_color = Color(0.08, 0.13, 0.22, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.23, 0.51, 0.96, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_hud_bandwidth"]
+font_size = 14
+font_color = Color(0.38, 0.65, 0.98, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_score"]
+bg_color = Color(0.18, 0.15, 0.08, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.62, 0.04, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_hud_score"]
+font_size = 14
+font_color = Color(0.98, 0.75, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gamefield"]
+bg_color = Color(0.07, 0.1, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16, 0.23, 0.36, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Curve2D" id="Curve2D_path"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 90, 240, 0, 0, 0, 0, 240, 240, 0, 0, 0, 0, 240, 120, 0, 0, 0, 0, 520, 120, 0, 0, 0, 0, 520, 360, 0, 0, 0, 0, 800, 360, 0, 0, 0, 0, 800, 240, 0, 0, 0, 0, 1070, 240)
+}
+point_count = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_internet"]
+bg_color = Color(0.1, 0.16, 0.26, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22, 0.74, 0.97, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_server"]
+bg_color = Color(0.06, 0.46, 0.43, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.83, 0.75, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+bg_color = Color(0.11, 0.17, 0.27, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.38, 0.55, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_coll_data"]
+bg_color = Color(0.08, 0.72, 0.65, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_coll_patch"]
+bg_color = Color(0.29, 0.87, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_coll_key"]
+bg_color = Color(0.98, 0.75, 0.14, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bottom_panel"]
+bg_color = Color(0.08, 0.12, 0.2, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16, 0.23, 0.36, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_popup"]
+bg_color = Color(0.09, 0.13, 0.22, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.42, 0.62, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 8
+
+[node name="GameSession" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_session_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.08, 0.14, 1)
+
+[node name="TopHUD" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = -20.0
+offset_bottom = 68.0
+grow_horizontal = 2
+
+[node name="Margin" type="MarginContainer" parent="TopHUD"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 4
+
+[node name="HBox" type="HBoxContainer" parent="TopHUD/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LevelInfo" type="VBoxContainer" parent="TopHUD/Margin/HBox"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="LevelName" type="Label" parent="TopHUD/Margin/HBox/LevelInfo"]
+layout_mode = 2
+text = "Level 1: serangan dasar"
+
+[node name="WaveInfo" type="Label" parent="TopHUD/Margin/HBox/LevelInfo"]
+layout_mode = 2
+text = "Gelombang 1 / 5"
+
+[node name="HUDPanels" type="HBoxContainer" parent="TopHUD/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="HealthPanel" type="PanelContainer" parent="TopHUD/Margin/HBox/HUDPanels"]
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_health")
+
+[node name="HealthLabel" type="Label" parent="TopHUD/Margin/HBox/HUDPanels/HealthPanel"]
+layout_mode = 2
+text = "Server health 100 / 100"
+label_settings = SubResource("LabelSettings_hud_health")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BandwidthPanel" type="PanelContainer" parent="TopHUD/Margin/HBox/HUDPanels"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_bandwidth")
+
+[node name="BandwidthLabel" type="Label" parent="TopHUD/Margin/HBox/HUDPanels/BandwidthPanel"]
+layout_mode = 2
+text = "Bandwidth 45 / 100"
+label_settings = SubResource("LabelSettings_hud_bandwidth")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScorePanel" type="PanelContainer" parent="TopHUD/Margin/HBox/HUDPanels"]
+custom_minimum_size = Vector2(190, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_score")
+
+[node name="ScoreLabel" type="Label" parent="TopHUD/Margin/HBox/HUDPanels/ScorePanel"]
+layout_mode = 2
+text = "Score / XP 0"
+label_settings = SubResource("LabelSettings_hud_score")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NavButtons" type="HBoxContainer" parent="TopHUD/Margin/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MenuButton" type="Button" parent="TopHUD/Margin/HBox/NavButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+focus_mode = 0
+text = "Menu"
+
+[node name="FinishDemoButton" type="Button" parent="TopHUD/Margin/HBox/NavButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+focus_mode = 0
+text = "Selesai (demo)"
+
+[node name="GameField" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 78.0
+offset_right = -20.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gamefield")
+
+[node name="AttackPath" type="Line2D" parent="GameField"]
+points = PackedVector2Array(90, 240, 240, 240, 240, 120, 520, 120, 520, 360, 800, 360, 800, 240, 1070, 240)
+width = 34.0
+default_color = Color(0.28, 0.35, 0.46, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="PathInnerGuide" type="Line2D" parent="GameField/AttackPath"]
+points = PackedVector2Array(90, 240, 240, 240, 240, 120, 520, 120, 520, 360, 800, 360, 800, 240, 1070, 240)
+width = 4.0
+default_color = Color(0.42, 0.52, 0.68, 0.8)
+joint_mode = 2
+
+[node name="JalurMusuh" type="Path2D" parent="GameField"]
+curve = SubResource("Curve2D_path")
+
+[node name="InternetBox" type="PanelContainer" parent="GameField"]
+custom_minimum_size = Vector2(90, 70)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 205.0
+offset_right = 100.0
+offset_bottom = 275.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_internet")
+
+[node name="Label" type="Label" parent="GameField/InternetBox"]
+layout_mode = 2
+text = "Internet
+(Sumber)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ServerBox" type="PanelContainer" parent="GameField"]
+custom_minimum_size = Vector2(130, 80)
+layout_mode = 0
+offset_left = 1070.0
+offset_top = 200.0
+offset_right = 1200.0
+offset_bottom = 280.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_server")
+
+[node name="Label" type="Label" parent="GameField/ServerBox"]
+layout_mode = 2
+text = "Server
+(Target)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SlotTower" type="Node2D" parent="GameField"]
+
+[node name="Slot1" type="Button" parent="GameField/SlotTower"]
+custom_minimum_size = Vector2(56, 56)
+offset_left = 160.0
+offset_top = 150.0
+offset_right = 216.0
+offset_bottom = 206.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "+"
+
+[node name="Slot2" type="Button" parent="GameField/SlotTower"]
+custom_minimum_size = Vector2(56, 56)
+offset_left = 160.0
+offset_top = 310.0
+offset_right = 216.0
+offset_bottom = 366.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "+"
+
+[node name="Slot3" type="Button" parent="GameField/SlotTower"]
+custom_minimum_size = Vector2(56, 56)
+offset_left = 310.0
+offset_top = 100.0
+offset_right = 366.0
+offset_bottom = 156.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "+"
+
+[node name="Slot4" type="Button" parent="GameField/SlotTower"]
+custom_minimum_size = Vector2(56, 56)
+offset_left = 380.0
+offset_top = 200.0
+offset_right = 436.0
+offset_bottom = 256.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "+"
+
+[node name="Slot5" type="Button" parent="GameField/SlotTower"]
+custom_minimum_size = Vector2(56, 56)
+offset_left = 440.0
+offset_top = 300.0
+offset_right = 496.0
+offset_bottom = 356.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "+"
+
+[node name="Slot6" type="Button" parent="GameField/SlotTower"]
+custom_minimum_size = Vector2(56, 56)
+offset_left = 610.0
+offset_top = 200.0
+offset_right = 666.0
+offset_bottom = 256.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "+"
+
+[node name="Slot7" type="Button" parent="GameField/SlotTower"]
+custom_minimum_size = Vector2(56, 56)
+offset_left = 720.0
+offset_top = 160.0
+offset_right = 776.0
+offset_bottom = 216.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "+"
+
+[node name="Slot8" type="Button" parent="GameField/SlotTower"]
+custom_minimum_size = Vector2(56, 56)
+offset_left = 880.0
+offset_top = 300.0
+offset_right = 936.0
+offset_bottom = 356.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_slot")
+text = "+"
+
+[node name="CollectibleDataPacket" type="PanelContainer" parent="GameField"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 0
+offset_left = 290.0
+offset_top = 340.0
+offset_right = 336.0
+offset_bottom = 386.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_coll_data")
+
+[node name="Label" type="Label" parent="GameField/CollectibleDataPacket"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.02, 0.1, 0.15, 1)
+text = "Data"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollectiblePatch" type="PanelContainer" parent="GameField"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 0
+offset_left = 630.0
+offset_top = 70.0
+offset_right = 676.0
+offset_bottom = 116.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_coll_patch")
+
+[node name="Label" type="Label" parent="GameField/CollectiblePatch"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.02, 0.15, 0.05, 1)
+text = "Patch"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollectibleKey" type="PanelContainer" parent="GameField"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 0
+offset_left = 880.0
+offset_top = 380.0
+offset_right = 926.0
+offset_bottom = 426.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_coll_key")
+
+[node name="Label" type="Label" parent="GameField/CollectibleKey"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.1, 0.02, 1)
+text = "Key"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveSpawner" type="Node" parent="."]
+script = ExtResource("2_spawner_script")
+
+[node name="BottomBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -130.0
+offset_right = -20.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bottom_panel")
+
+[node name="Margin" type="MarginContainer" parent="BottomBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="BottomBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TowerShopHBox" type="HBoxContainer" parent="BottomBar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShopFW" type="Button" parent="BottomBar/Margin/VBox/TowerShopHBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Firewall - 30 data packet"
+
+[node name="ShopIDS" type="Button" parent="BottomBar/Margin/VBox/TowerShopHBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "IDS / IPS - 50 data packet"
+
+[node name="ShopAV" type="Button" parent="BottomBar/Margin/VBox/TowerShopHBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Antivirus - 40 data packet"
+
+[node name="ShopENC" type="Button" parent="BottomBar/Margin/VBox/TowerShopHBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Enkripsi - 1 patch + 1 key"
+
+[node name="LegendLabel" type="Label" parent="BottomBar/Margin/VBox"]
+layout_mode = 2
+text = "Legenda Collectible: [Teal] Data packet (beli tower)  •  [Hijau muda] Patch (booster server)  •  [Amber] Encryption key (kunci enkripsi)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PopupLayer" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PopupBackdrop" type="Control" parent="PopupLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TowerPopup" type="PanelContainer" parent="PopupLayer"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 0
+offset_left = 300.0
+offset_top = 200.0
+offset_right = 530.0
+offset_bottom = 440.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_popup")
+
+[node name="Margin" type="MarginContainer" parent="PopupLayer/TowerPopup"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="PopupLayer/TowerPopup/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="PopupLayer/TowerPopup/Margin/VBox"]
+layout_mode = 2
+text = "Pilih Tower Pertahanan:"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PopupLayer/TowerPopup/Margin/VBox"]
+layout_mode = 2
+
+[node name="TowerButtons" type="VBoxContainer" parent="PopupLayer/TowerPopup/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BtnFW" type="Button" parent="PopupLayer/TowerPopup/Margin/VBox/TowerButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.97, 0.44, 0.44, 1)
+text = "Firewall [FW]"
+
+[node name="BtnIDS" type="Button" parent="PopupLayer/TowerPopup/Margin/VBox/TowerButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.66, 0.33, 0.97, 1)
+text = "IDS / IPS [IDS]"
+
+[node name="BtnAV" type="Button" parent="PopupLayer/TowerPopup/Margin/VBox/TowerButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.22, 0.74, 0.97, 1)
+text = "Antivirus [AV]"
+
+[node name="BtnENC" type="Button" parent="PopupLayer/TowerPopup/Margin/VBox/TowerButtons"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.98, 0.75, 0.14, 1)
+text = "Enkripsi [ENC]"
+
+[node name="BtnHapus" type="Button" parent="PopupLayer/TowerPopup/Margin/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+text = "Hapus Tower"
