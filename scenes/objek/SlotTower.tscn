@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bbyyxliub8gk4"]
 
-[ext_resource type="Script" path="res://scripts/SlotTower.gd" id="1_nmnee"]
-[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/14.png" id="2_id80b"]
+[ext_resource type="Script" uid="uid://dhcx86ju8sgvr" path="res://scripts/SlotTower.gd" id="1_nmnee"]
+[ext_resource type="Texture2D" uid="uid://bfgh0f33px32l" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/14.png" id="2_id80b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_axxe1"]
 radius = 45.0
