@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b8sl25kgybtkh"]
 
-[ext_resource type="Script" path="res://scripts/EfekHit.gd" id="1_2ek4h"]
+[ext_resource type="Script" uid="uid://c6dyqochorxrj" path="res://scripts/EfekHit.gd" id="1_2ek4h"]
 [ext_resource type="Material" path="res://resources/mat_additive.tres" id="2_a41sb"]
-[ext_resource type="SpriteFrames" path="res://resources/frames_hit.tres" id="3_8i8p3"]
+[ext_resource type="SpriteFrames" uid="uid://bhn4btttp3073" path="res://resources/frames_hit.tres" id="3_8i8p3"]
 
 [node name="EfekHit" type="Node2D" unique_id=1961575213]
 z_index = 16
