@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ta71jjls7sk6"]
+
+[ext_resource type="Texture2D" uid="uid://djcwd5j2oo1yd" path="res://assets/musuh/skeleton/Skeleton_Archer/Walk.png" id="1_lxult"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30ydy"]
+atlas = ExtResource("1_lxult")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ktk8"]
+atlas = ExtResource("1_lxult")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tq4sd"]
+atlas = ExtResource("1_lxult")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0u7b"]
+atlas = ExtResource("1_lxult")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8a4g"]
+atlas = ExtResource("1_lxult")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hltgq"]
+atlas = ExtResource("1_lxult")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nx8j3"]
+atlas = ExtResource("1_lxult")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smf8k"]
+atlas = ExtResource("1_lxult")
+region = Rect2(896, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30ydy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ktk8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tq4sd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0u7b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8a4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hltgq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nx8j3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smf8k")
+}],
+"loop": 1,
+"name": &"jalan",
+"speed": 10.0
+}]

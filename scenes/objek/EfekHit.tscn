@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/EfekHit.gd" id="1_2ek4h"]
+[ext_resource type="Material" path="res://resources/mat_additive.tres" id="2_a41sb"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_hit.tres" id="3_8i8p3"]
+
+[node name="EfekHit" type="Node2D" unique_id=1961575213]
+z_index = 16
+script = ExtResource("1_2ek4h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=780828827]
+material = ExtResource("2_a41sb")
+scale = Vector2(1.08, 1.08)
+sprite_frames = ExtResource("3_8i8p3")
+autoplay = "default"

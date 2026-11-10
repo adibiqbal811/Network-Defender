@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/SlotTower.gd" id="1_nmnee"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/14.png" id="2_id80b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_axxe1"]
+radius = 45.0
+
+[node name="SlotTower" type="Node2D" unique_id=1619939199 groups=["slot_tower"]]
+script = ExtResource("1_nmnee")
+
+[node name="Bantalan" type="Sprite2D" parent="." unique_id=434695705]
+scale = Vector2(0.5263158, 0.5263158)
+texture = ExtResource("2_id80b")
+
+[node name="Titik" type="Marker2D" parent="." unique_id=1999382367]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1669053519]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1633073896]
+shape = SubResource("CircleShape2D_axxe1")

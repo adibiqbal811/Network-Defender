@@ -1,0 +1,74 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bhn4btttp3073"]
+
+[ext_resource type="Texture2D" uid="uid://6hmi1tqyeo1b" path="res://assets/serangan-tower/serangan-tower-1.png" id="1_lhaiu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3i2yd"]
+atlas = ExtResource("1_lhaiu")
+region = Rect2(243, 75, 29, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2u7e"]
+atlas = ExtResource("1_lhaiu")
+region = Rect2(276, 64, 66, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrvlk"]
+atlas = ExtResource("1_lhaiu")
+region = Rect2(354, 75, 78, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otq4t"]
+atlas = ExtResource("1_lhaiu")
+region = Rect2(437, 65, 54, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23ods"]
+atlas = ExtResource("1_lhaiu")
+region = Rect2(501, 59, 60, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm77f"]
+atlas = ExtResource("1_lhaiu")
+region = Rect2(571, 59, 66, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_luiyx"]
+atlas = ExtResource("1_lhaiu")
+region = Rect2(648, 60, 66, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avfhb"]
+atlas = ExtResource("1_lhaiu")
+region = Rect2(728, 51, 68, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hotc"]
+atlas = ExtResource("1_lhaiu")
+region = Rect2(800, 51, 58, 70)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3i2yd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2u7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrvlk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otq4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23ods")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rm77f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_luiyx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avfhb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hotc")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 24.0
+}]

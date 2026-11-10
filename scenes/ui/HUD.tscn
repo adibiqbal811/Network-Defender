@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/HUD.gd" id="1_ig75s"]
+[ext_resource type="Texture2D" path="res://assets/border-heart/border-heart.png" id="2_4ed8p"]
+[ext_resource type="Texture2D" path="res://assets/heart/heart.png" id="3_rnyu1"]
+[ext_resource type="Texture2D" path="res://resources/texture_packet.tres" id="4_jlufg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l20r4"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.04, 0.05, 0.08, 0.88)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="HUD" type="CanvasLayer" unique_id=1697084813]
+script = ExtResource("1_ig75s")
+
+[node name="HUDContainer" type="Control" parent="." unique_id=744835718]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="MarginTopLeft" type="MarginContainer" parent="HUDContainer" unique_id=1674804082]
+layout_mode = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+
+[node name="BarInfo" type="HBoxContainer" parent="HUDContainer/MarginTopLeft" unique_id=177933069]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+
+[node name="GrupNyawa" type="HBoxContainer" parent="HUDContainer/MarginTopLeft/BarInfo" unique_id=1712742220]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="BingkaiHatiContainer" type="Control" parent="HUDContainer/MarginTopLeft/BarInfo/GrupNyawa" unique_id=280178003]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Bingkai" type="TextureRect" parent="HUDContainer/MarginTopLeft/BarInfo/GrupNyawa/BingkaiHatiContainer" unique_id=975399645]
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource("2_4ed8p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Hati" type="TextureRect" parent="HUDContainer/MarginTopLeft/BarInfo/GrupNyawa/BingkaiHatiContainer" unique_id=1485392420]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 36.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("3_rnyu1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelNyawa" type="Label" parent="HUDContainer/MarginTopLeft/BarInfo/GrupNyawa" unique_id=659756173]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 0.9)
+theme_override_constants/outline_size = 4
+text = "5"
+vertical_alignment = 1
+
+[node name="GrupPacket" type="HBoxContainer" parent="HUDContainer/MarginTopLeft/BarInfo" unique_id=156488003]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="PacketContainer" type="Control" parent="HUDContainer/MarginTopLeft/BarInfo/GrupPacket" unique_id=1198011805]
+custom_minimum_size = Vector2(36, 44)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IkonPacket" type="TextureRect" parent="HUDContainer/MarginTopLeft/BarInfo/GrupPacket/PacketContainer" unique_id=2035444010]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 6.0
+offset_right = 34.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture = ExtResource("4_jlufg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelPacket" type="Label" parent="HUDContainer/MarginTopLeft/BarInfo/GrupPacket" unique_id=1213350896]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.2, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 0.9)
+theme_override_constants/outline_size = 4
+text = "3"
+vertical_alignment = 1
+
+[node name="PesanServerDown" type="CenterContainer" parent="HUDContainer" unique_id=183262198]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="PanelPesan" type="PanelContainer" parent="HUDContainer/PesanServerDown" unique_id=2117424786]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l20r4")
+
+[node name="LabelServerDown" type="Label" parent="HUDContainer/PesanServerDown/PanelPesan" unique_id=866267723]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(1, 0.25, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "SERVER DOWN"
+horizontal_alignment = 1
+vertical_alignment = 1

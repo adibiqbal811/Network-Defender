@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Enemy.gd" id="1_44l1q"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_phishing.tres" id="2_2uwxc"]
+
+[node name="Enemy" type="PathFollow2D" unique_id=2022140340]
+rotates = false
+loop = false
+script = ExtResource("1_44l1q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=428201909]
+texture_filter = 1
+sprite_frames = ExtResource("2_2uwxc")
+animation = &"jalan"
+autoplay = "jalan"
+offset = Vector2(0, -32)
+
+[node name="BarHP" type="Node2D" parent="." unique_id=399392862]
+position = Vector2(0, -50)
+
+[node name="Latar" type="ColorRect" parent="BarHP" unique_id=1591653695]
+offset_left = -18.0
+offset_right = 18.0
+offset_bottom = 4.0
+color = Color(0.15, 0.15, 0.15, 0.85)
+
+[node name="Isi" type="ColorRect" parent="BarHP" unique_id=1180555529]
+offset_left = -18.0
+offset_right = 18.0
+offset_bottom = 4.0
+color = Color(0.2, 0.9, 0.3, 0.9)
+
+[node name="LabelNama" type="Label" parent="." unique_id=931827995]
+offset_left = -35.0
+offset_top = -68.0
+offset_right = 35.0
+offset_bottom = -45.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.85, 0.85, 0.9)
+text = "Phishing"
+horizontal_alignment = 1
+vertical_alignment = 1

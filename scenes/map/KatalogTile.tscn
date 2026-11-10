@@ -1,0 +1,1216 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/1.png" id="1_7cxof"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/2.png" id="2_ld8g6"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/3.png" id="3_seg53"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/4.png" id="4_xcs7d"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/5.png" id="5_k00ol"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/6.png" id="6_81txr"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/7.png" id="7_8p0f4"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/8.png" id="8_st0eg"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/9.png" id="9_a5bsu"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/10.png" id="10_1icyt"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/11.png" id="11_ilmob"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/12.png" id="12_oox42"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/13.png" id="13_nmvt8"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/14.png" id="14_lddyv"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/15.png" id="15_s0ahh"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/16.png" id="16_p5uw6"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/17.png" id="17_rodxb"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/18.png" id="18_4h8vk"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/19.png" id="19_hmy48"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/20.png" id="20_c6iss"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/21.png" id="21_2r3jf"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/22.png" id="22_ptmy2"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/23.png" id="23_nx7q2"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/24.png" id="24_l5n1v"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/25.png" id="25_pt272"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/26.png" id="26_xriuj"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/27.png" id="27_j0ykc"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/28.png" id="28_qia0x"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/29.png" id="29_mj8wx"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/30.png" id="30_nkcav"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/31.png" id="31_1st82"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/32.png" id="32_pwkbe"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/33.png" id="33_2bde4"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/34.png" id="34_boywp"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/35.png" id="35_38epp"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/36.png" id="36_nmwv7"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/37.png" id="37_mcy8h"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/38.png" id="38_bspk0"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/39.png" id="39_ef3v2"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/40.png" id="40_ilorx"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/41.png" id="41_2edbv"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/42.png" id="42_f4nss"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/43.png" id="43_u80hc"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/44.png" id="44_7kjun"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/45.png" id="45_hs4p1"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/46.png" id="46_1o813"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/47.png" id="47_nfv5t"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/48.png" id="48_wgoe6"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/49.png" id="49_dix83"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/50.png" id="50_oimyo"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/51.png" id="51_w4yfg"]
+[ext_resource type="Texture2D" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/52.png" id="52_aldsq"]
+
+[node name="KatalogTile" type="Node2D" unique_id=973551248]
+
+[node name="LatarBelakang" type="ColorRect" parent="." unique_id=2131501533]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.1, 0.12, 0.16, 1)
+
+[node name="Judul" type="Label" parent="." unique_id=1064176631]
+offset_left = 30.0
+offset_top = 10.0
+offset_right = 30.0
+offset_bottom = 10.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+text = "KATALOG TILE: tail_3 (1.png - 52.png, semua 256x256 piksel)"
+
+[node name="GridPotongan" type="Node2D" parent="." unique_id=504700819]
+position = Vector2(40, 45)
+
+[node name="Tile_01" type="Node2D" parent="GridPotongan" unique_id=961987107]
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_01" unique_id=2143648187]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_01" unique_id=183285936]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_7cxof")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_01" unique_id=1130768657]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "1 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_02" type="Node2D" parent="GridPotongan" unique_id=73178817]
+position = Vector2(120, 0)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_02" unique_id=2077656734]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_02" unique_id=2089633481]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_ld8g6")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_02" unique_id=511473308]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "2 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_03" type="Node2D" parent="GridPotongan" unique_id=1254586435]
+position = Vector2(240, 0)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_03" unique_id=1135861888]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_03" unique_id=1959890585]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("3_seg53")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_03" unique_id=1532227347]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "3 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_04" type="Node2D" parent="GridPotongan" unique_id=1361719966]
+position = Vector2(360, 0)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_04" unique_id=1709418496]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_04" unique_id=195757678]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("4_xcs7d")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_04" unique_id=893138381]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "4 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_05" type="Node2D" parent="GridPotongan" unique_id=1480561600]
+position = Vector2(480, 0)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_05" unique_id=631828064]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_05" unique_id=2014914063]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("5_k00ol")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_05" unique_id=812702684]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "5 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_06" type="Node2D" parent="GridPotongan" unique_id=1650219986]
+position = Vector2(600, 0)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_06" unique_id=985138753]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_06" unique_id=861937361]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("6_81txr")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_06" unique_id=1268134949]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "6 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_07" type="Node2D" parent="GridPotongan" unique_id=894690754]
+position = Vector2(720, 0)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_07" unique_id=2033963511]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_07" unique_id=2099374627]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("7_8p0f4")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_07" unique_id=389953966]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "7 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_08" type="Node2D" parent="GridPotongan" unique_id=1181307935]
+position = Vector2(840, 0)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_08" unique_id=163735447]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_08" unique_id=342817628]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("8_st0eg")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_08" unique_id=895755290]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "8 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_09" type="Node2D" parent="GridPotongan" unique_id=1503089797]
+position = Vector2(960, 0)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_09" unique_id=310339790]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_09" unique_id=333484263]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("9_a5bsu")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_09" unique_id=91433813]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "9 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_10" type="Node2D" parent="GridPotongan" unique_id=232399066]
+position = Vector2(1080, 0)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_10" unique_id=519732074]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_10" unique_id=1337634763]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("10_1icyt")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_10" unique_id=1762753899]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "10 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_11" type="Node2D" parent="GridPotongan" unique_id=1507032712]
+position = Vector2(0, 105)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_11" unique_id=337259410]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_11" unique_id=1928041051]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("11_ilmob")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_11" unique_id=1494082986]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "11 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_12" type="Node2D" parent="GridPotongan" unique_id=1310269303]
+position = Vector2(120, 105)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_12" unique_id=2119386059]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_12" unique_id=98470238]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("12_oox42")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_12" unique_id=247496658]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "12 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_13" type="Node2D" parent="GridPotongan" unique_id=1744994847]
+position = Vector2(240, 105)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_13" unique_id=2107157430]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_13" unique_id=1259275125]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("13_nmvt8")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_13" unique_id=65955383]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "13 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_14" type="Node2D" parent="GridPotongan" unique_id=57893804]
+position = Vector2(360, 105)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_14" unique_id=365099072]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_14" unique_id=220187577]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("14_lddyv")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_14" unique_id=1398604088]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "14 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_15" type="Node2D" parent="GridPotongan" unique_id=1221389666]
+position = Vector2(480, 105)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_15" unique_id=1327400240]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_15" unique_id=733111950]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("15_s0ahh")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_15" unique_id=1105940271]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "15 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_16" type="Node2D" parent="GridPotongan" unique_id=116824767]
+position = Vector2(600, 105)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_16" unique_id=1311458955]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_16" unique_id=878021634]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("16_p5uw6")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_16" unique_id=1600674410]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "16 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_17" type="Node2D" parent="GridPotongan" unique_id=561972949]
+position = Vector2(720, 105)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_17" unique_id=746603467]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_17" unique_id=362876822]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("17_rodxb")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_17" unique_id=1635052890]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "17 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_18" type="Node2D" parent="GridPotongan" unique_id=33724277]
+position = Vector2(840, 105)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_18" unique_id=926699752]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_18" unique_id=1420176889]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("18_4h8vk")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_18" unique_id=2046735553]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "18 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_19" type="Node2D" parent="GridPotongan" unique_id=949191561]
+position = Vector2(960, 105)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_19" unique_id=1127111624]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_19" unique_id=2118044886]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("19_hmy48")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_19" unique_id=297053962]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "19 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_20" type="Node2D" parent="GridPotongan" unique_id=1552666448]
+position = Vector2(1080, 105)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_20" unique_id=1969997445]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_20" unique_id=1162951254]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("20_c6iss")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_20" unique_id=749152484]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "20 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_21" type="Node2D" parent="GridPotongan" unique_id=58821589]
+position = Vector2(0, 210)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_21" unique_id=2095350334]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_21" unique_id=2023536706]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("21_2r3jf")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_21" unique_id=806698821]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "21 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_22" type="Node2D" parent="GridPotongan" unique_id=207678788]
+position = Vector2(120, 210)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_22" unique_id=178548086]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_22" unique_id=997181310]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("22_ptmy2")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_22" unique_id=253100490]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "22 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_23" type="Node2D" parent="GridPotongan" unique_id=2029563235]
+position = Vector2(240, 210)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_23" unique_id=191257874]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_23" unique_id=1842419853]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("23_nx7q2")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_23" unique_id=401579286]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "23 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_24" type="Node2D" parent="GridPotongan" unique_id=1676464601]
+position = Vector2(360, 210)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_24" unique_id=1353952914]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_24" unique_id=1249136368]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("24_l5n1v")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_24" unique_id=2080285818]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "24 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_25" type="Node2D" parent="GridPotongan" unique_id=1354197849]
+position = Vector2(480, 210)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_25" unique_id=197162091]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_25" unique_id=177216792]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("25_pt272")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_25" unique_id=169046588]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "25 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_26" type="Node2D" parent="GridPotongan" unique_id=854403972]
+position = Vector2(600, 210)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_26" unique_id=2044213246]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_26" unique_id=87106313]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("26_xriuj")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_26" unique_id=1315507407]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "26 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_27" type="Node2D" parent="GridPotongan" unique_id=1519718193]
+position = Vector2(720, 210)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_27" unique_id=1399613970]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_27" unique_id=1580587505]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("27_j0ykc")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_27" unique_id=1385270644]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "27 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_28" type="Node2D" parent="GridPotongan" unique_id=933757400]
+position = Vector2(840, 210)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_28" unique_id=1309111682]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_28" unique_id=1656481029]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("28_qia0x")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_28" unique_id=270716176]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "28 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_29" type="Node2D" parent="GridPotongan" unique_id=37639283]
+position = Vector2(960, 210)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_29" unique_id=2749068]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_29" unique_id=650254380]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("29_mj8wx")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_29" unique_id=1180738994]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "29 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_30" type="Node2D" parent="GridPotongan" unique_id=2118770838]
+position = Vector2(1080, 210)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_30" unique_id=407610270]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_30" unique_id=720814205]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("30_nkcav")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_30" unique_id=855966698]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "30 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_31" type="Node2D" parent="GridPotongan" unique_id=1470113837]
+position = Vector2(0, 315)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_31" unique_id=644637164]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_31" unique_id=2130946336]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("31_1st82")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_31" unique_id=2132152055]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "31 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_32" type="Node2D" parent="GridPotongan" unique_id=1466751585]
+position = Vector2(120, 315)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_32" unique_id=748745945]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_32" unique_id=1867794771]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("32_pwkbe")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_32" unique_id=1069431124]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "32 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_33" type="Node2D" parent="GridPotongan" unique_id=1051946149]
+position = Vector2(240, 315)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_33" unique_id=1623916616]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_33" unique_id=1942101494]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("33_2bde4")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_33" unique_id=1807720193]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "33 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_34" type="Node2D" parent="GridPotongan" unique_id=1058299558]
+position = Vector2(360, 315)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_34" unique_id=172444691]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_34" unique_id=244192661]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("34_boywp")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_34" unique_id=330510235]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "34 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_35" type="Node2D" parent="GridPotongan" unique_id=376696767]
+position = Vector2(480, 315)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_35" unique_id=1947213162]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_35" unique_id=324251875]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("35_38epp")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_35" unique_id=1823428852]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "35 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_36" type="Node2D" parent="GridPotongan" unique_id=2073346173]
+position = Vector2(600, 315)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_36" unique_id=718251059]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_36" unique_id=2041939340]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("36_nmwv7")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_36" unique_id=1336039486]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "36 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_37" type="Node2D" parent="GridPotongan" unique_id=2049919515]
+position = Vector2(720, 315)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_37" unique_id=1360259640]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_37" unique_id=713386032]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("37_mcy8h")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_37" unique_id=1608212589]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "37 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_38" type="Node2D" parent="GridPotongan" unique_id=561465062]
+position = Vector2(840, 315)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_38" unique_id=50949685]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_38" unique_id=512734223]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("38_bspk0")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_38" unique_id=1458281227]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "38 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_39" type="Node2D" parent="GridPotongan" unique_id=1178978595]
+position = Vector2(960, 315)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_39" unique_id=1849450308]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_39" unique_id=1240125542]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("39_ef3v2")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_39" unique_id=965242974]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "39 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_40" type="Node2D" parent="GridPotongan" unique_id=1851726524]
+position = Vector2(1080, 315)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_40" unique_id=46707024]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_40" unique_id=1740805423]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("40_ilorx")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_40" unique_id=1398176758]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "40 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_41" type="Node2D" parent="GridPotongan" unique_id=755461352]
+position = Vector2(0, 420)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_41" unique_id=1680248868]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_41" unique_id=1652330634]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("41_2edbv")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_41" unique_id=255526159]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "41 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_42" type="Node2D" parent="GridPotongan" unique_id=1917455913]
+position = Vector2(120, 420)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_42" unique_id=380411970]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_42" unique_id=1479720607]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("42_f4nss")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_42" unique_id=1201636643]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "42 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_43" type="Node2D" parent="GridPotongan" unique_id=692498502]
+position = Vector2(240, 420)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_43" unique_id=402372873]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_43" unique_id=1749786068]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("43_u80hc")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_43" unique_id=1865150519]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "43 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_44" type="Node2D" parent="GridPotongan" unique_id=1452187128]
+position = Vector2(360, 420)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_44" unique_id=1216268493]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_44" unique_id=1004374394]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("44_7kjun")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_44" unique_id=1230151388]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "44 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_45" type="Node2D" parent="GridPotongan" unique_id=919192122]
+position = Vector2(480, 420)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_45" unique_id=15308904]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_45" unique_id=217035052]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("45_hs4p1")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_45" unique_id=2026378646]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "45 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_46" type="Node2D" parent="GridPotongan" unique_id=516282574]
+position = Vector2(600, 420)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_46" unique_id=1069905803]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_46" unique_id=1310670577]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("46_1o813")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_46" unique_id=1409110173]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "46 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_47" type="Node2D" parent="GridPotongan" unique_id=1613795518]
+position = Vector2(720, 420)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_47" unique_id=1983853728]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_47" unique_id=272070746]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("47_nfv5t")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_47" unique_id=962639484]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "47 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_48" type="Node2D" parent="GridPotongan" unique_id=1175542062]
+position = Vector2(840, 420)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_48" unique_id=424299744]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_48" unique_id=1553174591]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("48_wgoe6")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_48" unique_id=1019766899]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "48 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_49" type="Node2D" parent="GridPotongan" unique_id=1926959351]
+position = Vector2(960, 420)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_49" unique_id=1906047520]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_49" unique_id=445252978]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("49_dix83")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_49" unique_id=2115471777]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "49 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_50" type="Node2D" parent="GridPotongan" unique_id=391164936]
+position = Vector2(1080, 420)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_50" unique_id=1494450066]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_50" unique_id=119797846]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("50_oimyo")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_50" unique_id=715821619]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "50 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_51" type="Node2D" parent="GridPotongan" unique_id=1857863488]
+position = Vector2(0, 525)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_51" unique_id=1167512272]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_51" unique_id=1590890292]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("51_w4yfg")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_51" unique_id=1974200248]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "51 (256x256)"
+horizontal_alignment = 1
+
+[node name="Tile_52" type="Node2D" parent="GridPotongan" unique_id=390088089]
+position = Vector2(120, 525)
+
+[node name="Kotak" type="ColorRect" parent="GridPotongan/Tile_52" unique_id=370769162]
+offset_right = 112.0
+offset_bottom = 98.0
+color = Color(0.15, 0.18, 0.23, 0.9)
+
+[node name="Sprite" type="Sprite2D" parent="GridPotongan/Tile_52" unique_id=143906771]
+position = Vector2(56, 46)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("52_aldsq")
+
+[node name="Label" type="Label" parent="GridPotongan/Tile_52" unique_id=1590464786]
+offset_top = 80.0
+offset_right = 112.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+text = "52 (256x256)"
+horizontal_alignment = 1

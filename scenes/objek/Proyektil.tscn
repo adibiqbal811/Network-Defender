@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Proyektil.gd" id="1_7f0al"]
+[ext_resource type="Material" path="res://resources/mat_additive.tres" id="2_8jsai"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_proyektil.tres" id="3_5338f"]
+
+[node name="Proyektil" type="Node2D" unique_id=953909479]
+z_index = 15
+script = ExtResource("1_7f0al")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=469796323]
+material = ExtResource("2_8jsai")
+sprite_frames = ExtResource("3_5338f")
+autoplay = "default"

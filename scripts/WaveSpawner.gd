@@ -1,161 +1,66 @@
 extends Node
 
-## Pengatur kemunculan gelombang serangan (WaveSpawner)
-## Mengatur daftar gelombang musuh Level 1, interval kemunculan, dan notifikasi progres gelombang.
-
-signal gelombang_berubah(indeks_gelombang: int, total_gelombang: int)
-signal semua_gelombang_selesai()
-signal musuh_dibuat(musuh: Node)
-
-@export var jalur_musuh_path: NodePath = ^"../GameField/JalurMusuh"
+@export var jumlah_musuh: int = 12
+@export var jeda_spawn: float = 3.0
 @export var jeda_awal: float = 2.0
-@export var jeda_antar_gelombang: float = 5.0
+@export var scene_musuh: PackedScene = preload("res://scenes/objek/Enemy.tscn")
 
-const ENEMY_SCENE: PackedScene = preload("res://scenes/Enemy.tscn")
+var GameState: Node:
+	get:
+		if is_inside_tree():
+			return get_tree().root.get_node_or_null("GameState")
+		var ml = Engine.get_main_loop() as SceneTree
+		if ml and ml.root:
+			return ml.root.get_node_or_null("GameState")
+		return null
 
-# Statistik dasar tiap jenis serangan
-const STAT_SERANGAN: Dictionary = {
-	"Phishing": {
-		"kecepatan": 85.0,
-		"hp": 25.0,
-		"damage": 10,
-		"xp": 20
-	},
-	"DDoS": {
-		"kecepatan": 135.0,
-		"hp": 18.0,
-		"damage": 8,
-		"xp": 20
-	},
-	"Malware": {
-		"kecepatan": 60.0,
-		"hp": 60.0,
-		"damage": 20,
-		"xp": 35
-	},
-	"MITM": {
-		"kecepatan": 95.0,
-		"hp": 35.0,
-		"damage": 12,
-		"xp": 25
-	}
-}
+var musuh_terspawn: int = 0
+var stop_spawning: bool = false
+var node_jalur: Path2D = null
 
-# Daftar 5 gelombang untuk Level 1
-var daftar_gelombang: Array[Dictionary] = [
-	{ "jenis": "Phishing", "jumlah": 4, "jeda_spawn": 1.5 },
-	{ "jenis": "DDoS",     "jumlah": 6, "jeda_spawn": 1.0 },
-	{ "jenis": "Malware",  "jumlah": 5, "jeda_spawn": 1.8 },
-	{ "jenis": "MITM",     "jumlah": 6, "jeda_spawn": 1.3 },
-	{ "jenis": "Campuran", "jumlah": 8, "jeda_spawn": 1.2 }
-]
-
-var indeks_gelombang: int = 0
-var sisa_spawn_gelombang_ini: int = 0
-var monster_aktif: int = 0
-var sedang_berjalan: bool = false
-var spawn_timer: Timer
-
-@onready var jalur_musuh: Path2D = get_node_or_null(jalur_musuh_path)
+@onready var timer_spawn: Timer = $SpawnTimer
 
 func _ready() -> void:
-	spawn_timer = Timer.new()
-	spawn_timer.one_shot = true
-	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
-	add_child(spawn_timer)
-	
-	# Mulai proses setelah jeda awal 2 detik
-	_mulai_jeda_awal()
+	if GameState:
+		GameState.server_down.connect(_on_server_down)
+		
+	# Cari node jalur musuh
+	call_deferred("_cari_jalur_dan_mulai")
 
-func _mulai_jeda_awal() -> void:
-	await get_tree().create_timer(jeda_awal).timeout
-	if not is_inside_tree():
+func _cari_jalur_dan_mulai() -> void:
+	var nodes = get_tree().get_nodes_in_group("jalur_musuh")
+	if nodes.size() > 0:
+		node_jalur = nodes[0] as Path2D
+	else:
+		printerr("WaveSpawner: Node dengan grup 'jalur_musuh' tidak ditemukan!")
 		return
-	sedang_berjalan = true
-	indeks_gelombang = 0
-	_mulai_gelombang_berikutnya()
-
-func hentikan_spawn() -> void:
-	sedang_berjalan = false
-	if spawn_timer:
-		spawn_timer.stop()
-
-func _mulai_gelombang_berikutnya() -> void:
-	if not sedang_berjalan:
-		return
-	
-	if indeks_gelombang >= daftar_gelombang.size():
-		# Semua gelombang sudah selesai di-spawn, tunggu sampai semua musuh aktif habis
-		_cek_selesai_semua()
-		return
-	
-	var data_gelombang = daftar_gelombang[indeks_gelombang]
-	sisa_spawn_gelombang_ini = data_gelombang["jumlah"]
-	
-	# Notifikasi perubahan gelombang ke HUD (1-based index)
-	gelombang_berubah.emit(indeks_gelombang + 1, daftar_gelombang.size())
-	
-	# Mulai spawn monster pertama dalam gelombang ini
-	_spawn_satu_monster()
+		
+	timer_spawn.wait_time = jeda_awal
+	timer_spawn.one_shot = true
+	timer_spawn.timeout.connect(_on_spawn_timer_timeout)
+	timer_spawn.start()
 
 func _on_spawn_timer_timeout() -> void:
-	if not sedang_berjalan:
+	if stop_spawning or not node_jalur:
 		return
-	_spawn_satu_monster()
-
-func _spawn_satu_monster() -> void:
-	if not jalur_musuh:
-		jalur_musuh = get_node_or_null(jalur_musuh_path)
-		if not jalur_musuh:
-			push_error("WaveSpawner: JalurMusuh Path2D tidak ditemukan!")
-			return
-
-	var data_gelombang = daftar_gelombang[indeks_gelombang]
-	var jenis: String = data_gelombang["jenis"]
-	
-	# Untuk gelombang campuran, variasikan jenis musuh secara siklis
-	if jenis == "Campuran":
-		var variasi = ["Phishing", "DDoS", "Malware", "MITM"]
-		jenis = variasi[(data_gelombang["jumlah"] - sisa_spawn_gelombang_ini) % variasi.size()]
-	
-	# Instance scene Enemy
-	var enemy = ENEMY_SCENE.instantiate()
-	var stat = STAT_SERANGAN.get(jenis, STAT_SERANGAN["Phishing"])
-	enemy.nama_serangan = jenis
-	enemy.kecepatan = stat["kecepatan"]
-	enemy.hp_maks = stat["hp"]
-	enemy.damage_ke_server = stat["damage"]
-	enemy.hadiah_xp = stat["xp"]
-	
-	# Tambahkan sebagai anak dari JalurMusuh (Path2D)
-	jalur_musuh.add_child(enemy)
-	monster_aktif += 1
-	
-	# Hubungkan sinyal untuk melacak jumlah monster aktif
-	enemy.sampai_server.connect(func(_dmg): _on_monster_selesai(enemy))
-	enemy.mati.connect(func(_xp): _on_monster_selesai(enemy))
-	
-	musuh_dibuat.emit(enemy)
-	
-	sisa_spawn_gelombang_ini -= 1
-	if sisa_spawn_gelombang_ini > 0:
-		spawn_timer.start(data_gelombang["jeda_spawn"])
+		
+	# Instance musuh
+	if scene_musuh:
+		var musuh = scene_musuh.instantiate() as Node2D
+		if musuh:
+			musuh.z_index = 10
+			node_jalur.add_child(musuh)
+			musuh_terspawn += 1
+			
+	# Cek apakah masih ada sisa musuh
+	if musuh_terspawn < jumlah_musuh and not stop_spawning:
+		timer_spawn.wait_time = jeda_spawn
+		timer_spawn.one_shot = true
+		timer_spawn.start()
 	else:
-		# Gelombang ini selesai spawn, tunggu jeda antar gelombang 5 detik
-		_jadwalkan_gelombang_berikutnya()
+		timer_spawn.stop()
 
-func _jadwalkan_gelombang_berikutnya() -> void:
-	indeks_gelombang += 1
-	await get_tree().create_timer(jeda_antar_gelombang).timeout
-	if not is_inside_tree() or not sedang_berjalan:
-		return
-	_mulai_gelombang_berikutnya()
-
-func _on_monster_selesai(_monster: Node) -> void:
-	monster_aktif -= 1
-	if indeks_gelombang >= daftar_gelombang.size() and sisa_spawn_gelombang_ini <= 0:
-		_cek_selesai_semua()
-
-func _cek_selesai_semua() -> void:
-	if monster_aktif <= 0 and indeks_gelombang >= daftar_gelombang.size():
-		semua_gelombang_selesai.emit()
+func _on_server_down() -> void:
+	stop_spawning = true
+	if timer_spawn:
+		timer_spawn.stop()

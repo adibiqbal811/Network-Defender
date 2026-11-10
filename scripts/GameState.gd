@@ -1,34 +1,45 @@
 extends Node
 
-## Autoload GameState (Network Defender)
-## Mengelola status global permainan: HP server, perolehan XP, dan status akhir level.
+# Konstanta Nilai Awal
+const NYAWA_AWAL: int = 5
+const DATA_PACKET_AWAL: int = 3
 
-signal health_berubah(nilai_baru: int)
-signal xp_berubah(nilai_baru: int)
+# Variabel State Global
+var nyawa: int = NYAWA_AWAL
+var data_packet: int = DATA_PACKET_AWAL
+var is_server_down: bool = false
 
-# Atribut Utama
-var server_health: int = 100
-var xp: int = 0
-var hasil_level: String = "menang" # "menang" atau "kalah"
+# Signal
+signal nyawa_berubah(nilai: int)
+signal packet_berubah(nilai: int)
+signal server_down
 
-# Variabel placeholder untuk masa depan
-var bandwidth: int = 45
-var data_packet: int = 50
-var patch: int = 2
-var encryption_key: int = 1
-var level_sekarang: int = 1
+func _ready():
+	reset()
 
 func reset() -> void:
-	server_health = 100
-	xp = 0
-	hasil_level = "menang"
-	health_berubah.emit(server_health)
-	xp_berubah.emit(xp)
+	nyawa = NYAWA_AWAL
+	data_packet = DATA_PACKET_AWAL
+	is_server_down = false
+	nyawa_berubah.emit(nyawa)
+	packet_berubah.emit(data_packet)
 
-func kurangi_health(jumlah: int) -> void:
-	server_health = max(0, server_health - jumlah)
-	health_berubah.emit(server_health)
+func kurangi_nyawa(jumlah: int = 1) -> void:
+	if is_server_down:
+		return
+	nyawa = max(0, nyawa - jumlah)
+	nyawa_berubah.emit(nyawa)
+	if nyawa <= 0 and not is_server_down:
+		is_server_down = true
+		server_down.emit()
 
-func tambah_xp(jumlah: int) -> void:
-	xp += jumlah
-	xp_berubah.emit(xp)
+func tambah_packet(jumlah: int = 1) -> void:
+	data_packet += jumlah
+	packet_berubah.emit(data_packet)
+
+func pakai_packet(jumlah: int) -> bool:
+	if data_packet < jumlah:
+		return false
+	data_packet -= jumlah
+	packet_berubah.emit(data_packet)
+	return true

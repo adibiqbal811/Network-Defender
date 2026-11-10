@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Tower.gd" id="1_k6ysl"]
+[ext_resource type="Material" path="res://resources/mat_tower.tres" id="2_i5svp"]
+[ext_resource type="Texture2D" path="res://resources/texture_tower_1.tres" id="3_8pjoj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rnfv6"]
+radius = 200.0
+
+[node name="Tower" type="Node2D" unique_id=1897867748]
+z_index = 8
+script = ExtResource("1_k6ysl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1071195756]
+material = ExtResource("2_i5svp")
+scale = Vector2(0.708, 0.708)
+texture = ExtResource("3_8pjoj")
+offset = Vector2(0, -56.5)
+
+[node name="AreaJangkauan" type="Area2D" parent="." unique_id=1582496411]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaJangkauan" unique_id=1225710386]
+shape = SubResource("CircleShape2D_rnfv6")
+
+[node name="TembakTimer" type="Timer" parent="." unique_id=2103276257]
+wait_time = 0.9
+autostart = true

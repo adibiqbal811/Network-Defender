@@ -1,107 +1,97 @@
 extends PathFollow2D
 
-## Script untuk monster/paket serangan jaringan (Enemy)
-## Mengatur pergerakan sepanjang Path2D, penerimaan damage, HP bar, dan signal saat mencapai server atau mati.
-
-signal sampai_server(damage: int)
-signal mati(hadiah_xp: int)
-
 @export var nama_serangan: String = "Phishing"
-@export var kecepatan: float = 90.0 # piksel per detik
-@export var hp_maks: float = 30.0
-@export var damage_ke_server: int = 10
-@export var hadiah_xp: int = 25
+@export var hp_maks: int = 40
+@export var kecepatan: float = 80.0 # piksel per detik
+@export var damage_ke_server: int = 1
+@export var tinggi_tampil: float = 72.0 # skala sprite agar tinggi karakter sekitar 72 px
 
-var hp_saat_ini: float = 30.0
-var posisi_x_terakhir: float = 0.0
+var GameState: Node:
+	get:
+		if is_inside_tree():
+			return get_tree().root.get_node_or_null("GameState")
+		var ml = Engine.get_main_loop() as SceneTree
+		if ml and ml.root:
+			return ml.root.get_node_or_null("GameState")
+		return null
 
-@onready var sprite: Sprite2D = $Visual/Sprite2D
-@onready var label_nama: Label = $Visual/LabelNama
-@onready var bar_hp_bg: ColorRect = $Visual/BarHpBg
-@onready var bar_hp_fill: ColorRect = $Visual/BarHpBg/BarHpFill
+var hp: int
+var sudah_mati: bool = false
+var posisi_sebelumnya: Vector2 = Vector2.ZERO
 
-const LEBAR_BAR_MAKS: float = 40.0
-
-const TEKSTUR_MONSTER: Dictionary = {
-	"Phishing": preload("res://assets/PNG/1/1_enemies_1_run_000.png"),
-	"DDoS": preload("res://assets/PNG/2/2_enemies_1_run_000.png"),
-	"Malware": preload("res://assets/PNG/3/3_enemies_1_run_000.png"),
-	"MITM": preload("res://assets/PNG/4/4_enemies_1_run_000.png")
-}
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var bar_isi: ColorRect = $BarHP/Isi
+@onready var label_nama: Label = $LabelNama
 
 func _ready() -> void:
-	# Pastikan monster masuk ke grup "musuh" agar bisa dideteksi oleh tower
 	add_to_group("musuh")
-	
-	# Setting properti PathFollow2D
+	hp = hp_maks
 	loop = false
 	rotates = false
 	
-	hp_saat_ini = hp_maks
-	posisi_x_terakhir = global_position.x
+	# Atur skala sprite agar tinggi karakter ~72 px
+	# Karakter di dalam Walk.png memiliki tinggi piksel ~64 px
+	var s = tinggi_tampil / 64.0
+	sprite.scale = Vector2(s, s)
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.play("jalan")
 	
-	# Atur teks dan tekstur berdasarkan jenis serangan
-	terapkan_konfigurasi()
-
-func terapkan_konfigurasi() -> void:
 	if label_nama:
 		label_nama.text = nama_serangan
-	
-	if sprite:
-		if TEKSTUR_MONSTER.has(nama_serangan):
-			sprite.texture = TEKSTUR_MONSTER[nama_serangan]
-		else:
-			sprite.texture = TEKSTUR_MONSTER["Phishing"]
-	
+		
+	posisi_sebelumnya = global_position
 	perbarui_bar_hp()
 
 func _process(delta: float) -> void:
-	# Gerakkan monster di sepanjang jalur
+	if sudah_mati:
+		return
+		
 	progress += kecepatan * delta
 	
-	# Balik arah sprite jika bergerak ke kiri
-	var x_sekarang: float = global_position.x
-	if sprite:
-		if x_sekarang < posisi_x_terakhir - 0.2:
-			sprite.flip_h = true
-		elif x_sekarang > posisi_x_terakhir + 0.2:
-			sprite.flip_h = false
-	posisi_x_terakhir = x_sekarang
+	# Hitung arah pergerakan dari perubahan posisi global
+	var dx = global_position.x - posisi_sebelumnya.x
+	if dx < -0.05:
+		sprite.flip_h = true
+	elif dx > 0.05:
+		sprite.flip_h = false
+	posisi_sebelumnya = global_position
 	
-	# Cek apakah sudah sampai di akhir jalur (Server)
+	# Jika mencapai ujung kurva (Server)
 	if progress_ratio >= 1.0:
-		sampai_server.emit(damage_ke_server)
+		sudah_mati = true
+		if GameState:
+			GameState.kurangi_nyawa(damage_ke_server)
 		queue_free()
 
-func terima_damage(jumlah: float, pengali: float = 1.0) -> void:
-	hp_saat_ini -= jumlah
+func terima_damage(jumlah: int) -> void:
+	if sudah_mati:
+		return
+		
+	hp -= jumlah
 	perbarui_bar_hp()
 	
-	# Tampilkan teks melayang efek pengali jika bukan 1.0x
-	if pengali != 1.0:
-		_buat_efek_pengali(pengali)
+	# Efek kedip putih singkat
+	var tw = create_tween()
+	tw.tween_property(sprite, "modulate", Color(2.5, 2.5, 2.5, 1.0), 0.05)
+	tw.tween_property(sprite, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.05)
 	
-	if hp_saat_ini <= 0:
-		mati.emit(hadiah_xp)
-		queue_free()
+	if hp <= 0:
+		sudah_mati = true
+		remove_from_group("musuh") # Jangan ditarget lagi oleh tower lain
+		
+		# Fade out singkat 0.2 detik
+		var fade_tw = create_tween()
+		fade_tw.tween_property(self, "modulate:a", 0.0, 0.2)
+		fade_tw.tween_callback(queue_free)
 
 func perbarui_bar_hp() -> void:
-	if bar_hp_fill:
-		var rasio: float = clamp(hp_saat_ini / max(hp_maks, 1.0), 0.0, 1.0)
-		bar_hp_fill.size.x = LEBAR_BAR_MAKS * rasio
-
-func _buat_efek_pengali(pengali: float) -> void:
-	var label_efek: Label = Label.new()
-	label_efek.text = "x" + str(pengali)
-	label_efek.position = Vector2(-15, -45)
-	if pengali > 1.0:
-		label_efek.modulate = Color(0.2, 1.0, 0.4) # Hijau jika efektif
+	if not bar_isi:
+		return
+	var rasio = clamp(float(hp) / float(hp_maks), 0.0, 1.0)
+	bar_isi.size.x = 36.0 * rasio
+	if rasio > 0.5:
+		bar_isi.color = Color(0.2, 0.9, 0.3, 0.9) # Hijau
+	elif rasio > 0.25:
+		bar_isi.color = Color(0.9, 0.8, 0.2, 0.9) # Kuning
 	else:
-		label_efek.modulate = Color(1.0, 0.4, 0.4) # Merah jika kurang efektif
-	label_efek.add_theme_font_size_override("font_size", 12)
-	add_child(label_efek)
-	
-	var tween: Tween = create_tween()
-	tween.tween_property(label_efek, "position:y", label_efek.position.y - 20, 0.4)
-	tween.parallel().tween_property(label_efek, "modulate:a", 0.0, 0.4)
-	tween.tween_callback(label_efek.queue_free)
+		bar_isi.color = Color(0.9, 0.2, 0.2, 0.9) # Merah

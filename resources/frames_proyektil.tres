@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dpp1n7rnwgf4"]
+
+[ext_resource type="Texture2D" uid="uid://6hmi1tqyeo1b" path="res://assets/serangan-tower/serangan-tower-1.png" id="1_r2aie"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_085j1"]
+atlas = ExtResource("1_r2aie")
+region = Rect2(42, 26, 33, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw2o0"]
+atlas = ExtResource("1_r2aie")
+region = Rect2(96, 26, 28, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdvo5"]
+atlas = ExtResource("1_r2aie")
+region = Rect2(149, 28, 32, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hiimy"]
+atlas = ExtResource("1_r2aie")
+region = Rect2(204, 26, 36, 23)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_085j1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw2o0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdvo5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hiimy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ItemPacket.gd" id="1_f1rx3"]
+[ext_resource type="Texture2D" path="res://resources/texture_packet.tres" id="2_vsoee"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2d3m2"]
+radius = 30.0
+
+[node name="ItemPacket" type="Node2D" unique_id=467094168]
+z_index = 20
+script = ExtResource("1_f1rx3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23815898]
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("2_vsoee")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=137682101]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=653076988]
+shape = SubResource("CircleShape2D_2d3m2")

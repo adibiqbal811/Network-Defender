@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://wms1t0be26gs"]
+
+[sub_resource type="Shader" id="Shader_5h3xx"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	if (c.r < 0.03 && c.g < 0.03 && c.b < 0.03) {
+		discard;
+	}
+	COLOR = c;
+}
+"
+
+[resource]
+shader = SubResource("Shader_5h3xx")
