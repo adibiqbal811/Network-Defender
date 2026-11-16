@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/MenuSlot.gd" id="1_v0pij"]
+[ext_resource type="Texture2D" path="res://resources/menu/palu_tengah.png" id="2_sg3mx"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TombolPilihan.tscn" id="3_hx37f"]
+[ext_resource type="Script" path="res://scripts/TombolPilihan.gd" id="4_yulpk"]
+
+[node name="MenuSlot" type="Node2D" unique_id=1650919036]
+script = ExtResource("1_v0pij")
+
+[node name="PaluTengah" type="Sprite2D" parent="." unique_id=234745028]
+texture_filter = 1
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("2_sg3mx")
+
+[node name="TombolTower" type="Control" parent="." unique_id=1108762817 instance=ExtResource("3_hx37f")]
+custom_minimum_size = Vector2(64, 72)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 72.0
+pivot_offset = Vector2(32, 36)
+script = ExtResource("4_yulpk")
+
+[node name="TombolPrajurit" type="Control" parent="." unique_id=308686450 instance=ExtResource("3_hx37f")]
+custom_minimum_size = Vector2(64, 72)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 72.0
+pivot_offset = Vector2(32, 36)
+script = ExtResource("4_yulpk")

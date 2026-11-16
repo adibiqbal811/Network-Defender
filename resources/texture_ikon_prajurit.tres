@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/prajurit-tower/wizard/Fire Wizard/Idle.png" id="1_gusrs"]
+
+[resource]
+atlas = ExtResource("1_gusrs")
+region = Rect2(32, 58, 38, 70)

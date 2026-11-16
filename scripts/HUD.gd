@@ -15,11 +15,14 @@ var GameState: Node:
 
 func _ready() -> void:
 	if GameState:
+		if label_nyawa:
+			label_nyawa.text = str(GameState.nyawa)
+		if label_packet:
+			label_packet.text = str(GameState.data_packet)
+			
 		GameState.nyawa_berubah.connect(_on_nyawa_berubah)
 		GameState.packet_berubah.connect(_on_packet_berubah)
 		GameState.server_down.connect(_on_server_down)
-		_on_nyawa_berubah(GameState.nyawa)
-		_on_packet_berubah(GameState.data_packet)
 		
 	if pesan_server_down:
 		pesan_server_down.visible = false
@@ -35,10 +38,13 @@ func _on_packet_berubah(nilai: int) -> void:
 		_animasi_pop(label_packet)
 
 func _animasi_pop(ctrl: Control) -> void:
-	var tw = create_tween()
+	if not ctrl:
+		return
 	ctrl.pivot_offset = ctrl.size / 2.0
+	ctrl.scale = Vector2.ONE
+	var tw = create_tween()
 	tw.tween_property(ctrl, "scale", Vector2(1.35, 1.35), 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(ctrl, "scale", Vector2(1.0, 1.0), 0.1)
+	tw.tween_property(ctrl, "scale", Vector2(1.0, 1.0), 0.1).set_trans(Tween.TRANS_LINEAR)
 
 func _on_server_down() -> void:
 	if pesan_server_down:

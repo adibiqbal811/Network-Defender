@@ -1,20 +1,36 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ItemPacket.gd" id="1_f1rx3"]
-[ext_resource type="Texture2D" path="res://resources/texture_packet.tres" id="2_vsoee"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_item.tres" id="2_vsoee"]
+[ext_resource type="Texture2D" path="res://resources/texture_cahaya_item.tres" id="3_glow"]
+[ext_resource type="Material" path="res://resources/mat_additive.tres" id="4_mat"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2d3m2"]
 radius = 30.0
 
-[node name="ItemPacket" type="Node2D" unique_id=467094168]
+[node name="ItemPacket" type="Node2D" unique_id=1870365420]
 z_index = 20
 script = ExtResource("1_f1rx3")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23815898]
-scale = Vector2(0.33, 0.33)
-texture = ExtResource("2_vsoee")
+[node name="CahayaPendar" type="Sprite2D" parent="." unique_id=987654321]
+material = ExtResource("4_mat")
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("3_glow")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=137682101]
+[node name="LampuItem" type="PointLight2D" parent="." unique_id=123456789]
+color = Color(0.35, 0.85, 1, 1)
+energy = 0.6
+texture = ExtResource("3_glow")
+texture_scale = 1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=653076988]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1135132062]
+scale = Vector2(0.26, 0.26)
+sprite_frames = ExtResource("2_vsoee")
+animation = &"melayang"
+autoplay = "melayang"
+speed_scale = 0.5
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1453761216]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=93057719]
 shape = SubResource("CircleShape2D_2d3m2")

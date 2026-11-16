@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/WaveSpawner.gd" id="1_0gvom"]
 
-[node name="WaveSpawner" type="Node" unique_id=827449727]
+[node name="WaveSpawner" type="Node" unique_id=931835311]
 script = ExtResource("1_0gvom")
 
-[node name="SpawnTimer" type="Timer" parent="." unique_id=1407900576]
+[node name="SpawnTimer" type="Timer" parent="." unique_id=2047430657]
 one_shot = true

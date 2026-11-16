@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/border-heart/border-heart.png" id="1_e8w4l"]
+
+[resource]
+atlas = ExtResource("1_e8w4l")
+region = Rect2(26, 8, 909, 247)

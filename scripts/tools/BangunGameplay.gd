@@ -78,12 +78,41 @@ void fragment() {
 	atlas_tower.region = Rect2(33, 21, 78, 113)
 	simpan_resource(atlas_tower, DIR_RESOURCES + "texture_tower_1.tres")
 	
-	# 4. AtlasTexture Item Data Packet (Item 1: 42, 32, 109, 129)
+	# 4. frames_item.tres (8 frame dari item.png, seragam 120 x 173 px)
 	var tex_item_src = load("res://assets/item/item.png")
+	var frames_item = SpriteFrames.new()
+	if not frames_item.has_animation("melayang"):
+		frames_item.add_animation("melayang")
+	frames_item.set_animation_loop("melayang", true)
+	frames_item.set_animation_speed("melayang", 10.0)
+	var item_frame_rects = [
+		Rect2(36, 0, 120, 173),
+		Rect2(219, 0, 120, 173),
+		Rect2(396, 0, 120, 173),
+		Rect2(576, 0, 120, 173),
+		Rect2(758, 0, 120, 173),
+		Rect2(930, 0, 120, 173),
+		Rect2(1107, 0, 120, 173),
+		Rect2(1292, 0, 120, 173)
+	]
+	for r in item_frame_rects:
+		var at = AtlasTexture.new()
+		at.atlas = tex_item_src
+		at.region = r
+		frames_item.add_frame("melayang", at)
+	simpan_resource(frames_item, DIR_RESOURCES + "frames_item.tres")
+
 	var atlas_packet = AtlasTexture.new()
 	atlas_packet.atlas = tex_item_src
-	atlas_packet.region = Rect2(42, 32, 109, 129)
+	atlas_packet.region = item_frame_rects[0]
 	simpan_resource(atlas_packet, DIR_RESOURCES + "texture_packet.tres")
+
+	# AtlasTexture Border Heart (trimmed bbox: 26, 8, 909, 247)
+	var tex_border = load("res://assets/border-heart/border-heart.png")
+	var atlas_border = AtlasTexture.new()
+	atlas_border.atlas = tex_border
+	atlas_border.region = Rect2(26, 8, 909, 247)
+	simpan_resource(atlas_border, DIR_RESOURCES + "texture_border_heart.tres")
 
 	# 5. frames_phishing.tres (8 frame dari Walk.png, 128x128)
 	var tex_walk = load("res://assets/musuh/skeleton/Skeleton_Archer/Walk.png")
@@ -220,7 +249,20 @@ func buat_scene_enemy():
 	root.name = "Enemy"
 	root.loop = false
 	root.rotates = false
+	root.y_sort_enabled = true
 	root.set_script(load("res://scripts/Enemy.gd"))
+	root.set("kecepatan", 30.0)
+	root.set("tinggi_tampil", 40.0)
+	root.set("sebaran_samping", 28.0)
+	root.set("amplitudo_goyang", 3.0)
+	root.set("kecepatan_goyang", 1.0)
+	root.set("variasi_kecepatan", 0.15)
+	
+	var badan = Node2D.new()
+	badan.name = "Badan"
+	badan.y_sort_enabled = true
+	root.add_child(badan)
+	badan.owner = root
 	
 	var spr = AnimatedSprite2D.new()
 	spr.name = "AnimatedSprite2D"
@@ -228,29 +270,38 @@ func buat_scene_enemy():
 	spr.animation = "jalan"
 	spr.autoplay = "jalan"
 	spr.centered = true
-	spr.offset = Vector2(0, -32)
+	spr.offset = Vector2(0, -64)
+	spr.scale = Vector2(0.625, 0.625)
+	spr.speed_scale = 0.667
 	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	root.add_child(spr)
+	badan.add_child(spr)
 	spr.owner = root
+	
+	var marker = Marker2D.new()
+	marker.name = "TitikSasaran"
+	marker.position = Vector2(0, -20)
+	badan.add_child(marker)
+	marker.owner = root
+	root.set("titik_sasaran", marker)
 	
 	var bar_node = Node2D.new()
 	bar_node.name = "BarHP"
-	bar_node.position = Vector2(0, -50)
-	root.add_child(bar_node)
+	bar_node.position = Vector2(0, -44)
+	badan.add_child(bar_node)
 	bar_node.owner = root
 	
 	var bar_bg = ColorRect.new()
 	bar_bg.name = "Latar"
-	bar_bg.size = Vector2(36, 4)
-	bar_bg.position = Vector2(-18, 0)
+	bar_bg.size = Vector2(34, 4)
+	bar_bg.position = Vector2(-17, 0)
 	bar_bg.color = Color(0.15, 0.15, 0.15, 0.85)
 	bar_node.add_child(bar_bg)
 	bar_bg.owner = root
 	
 	var bar_fg = ColorRect.new()
 	bar_fg.name = "Isi"
-	bar_fg.size = Vector2(36, 4)
-	bar_fg.position = Vector2(-18, 0)
+	bar_fg.size = Vector2(34, 4)
+	bar_fg.position = Vector2(-17, 0)
 	bar_fg.color = Color(0.2, 0.9, 0.3, 0.9)
 	bar_node.add_child(bar_fg)
 	bar_fg.owner = root
@@ -258,13 +309,15 @@ func buat_scene_enemy():
 	var lbl = Label.new()
 	lbl.name = "LabelNama"
 	lbl.text = "Phishing"
-	lbl.position = Vector2(-35, -68)
-	lbl.size = Vector2(70, 16)
+	lbl.position = Vector2(-30, -58)
+	lbl.size = Vector2(60, 14)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.add_theme_font_size_override("font_size", 10)
-	lbl.add_theme_color_override("font_color", Color(1.0, 0.85, 0.85, 0.9))
-	root.add_child(lbl)
+	lbl.add_theme_color_override("font_color", Color(1.0, 0.9, 0.9, 1.0))
+	lbl.add_theme_color_override("font_outline_color", Color(0.08, 0.08, 0.12, 0.95))
+	lbl.add_theme_constant_override("outline_size", 3)
+	badan.add_child(lbl)
 	lbl.owner = root
 	
 	simpan_scene(root, DIR_OBJEK + "Enemy.tscn")
@@ -288,10 +341,31 @@ func buat_scene_item_packet():
 	root.z_index = 20
 	root.set_script(load("res://scripts/ItemPacket.gd"))
 	
-	var spr = Sprite2D.new()
-	spr.name = "Sprite2D"
-	spr.texture = load(DIR_RESOURCES + "texture_packet.tres")
-	spr.scale = Vector2(0.33, 0.33)
+	var pendar = Sprite2D.new()
+	pendar.name = "CahayaPendar"
+	pendar.material = load(DIR_RESOURCES + "mat_additive.tres")
+	pendar.texture = load(DIR_RESOURCES + "texture_cahaya_item.tres")
+	pendar.scale = Vector2(0.65, 0.65)
+	root.add_child(pendar)
+	pendar.owner = root
+	
+	var lampu = PointLight2D.new()
+	lampu.name = "LampuItem"
+	lampu.color = Color(0.35, 0.85, 1.0, 1.0)
+	lampu.energy = 0.6
+	lampu.texture = load(DIR_RESOURCES + "texture_cahaya_item.tres")
+	lampu.texture_scale = 1.0
+	root.add_child(lampu)
+	lampu.owner = root
+	
+	var spr = AnimatedSprite2D.new()
+	spr.name = "AnimatedSprite2D"
+	spr.sprite_frames = load(DIR_RESOURCES + "frames_item.tres")
+	spr.animation = "melayang"
+	spr.autoplay = "melayang"
+	spr.speed_scale = 0.5
+	spr.centered = true
+	spr.scale = Vector2(0.26, 0.26)
 	root.add_child(spr)
 	spr.owner = root
 	
@@ -356,10 +430,14 @@ func perbarui_slot_tower():
 	simpan_scene(root, DIR_OBJEK + "SlotTower.tscn")
 
 func perbarui_jalur_musuh():
-	# Tambahkan group jalur_musuh pada root JalurMusuh.tscn
+	# Tambahkan group jalur_musuh dan y_sort_enabled pada root JalurMusuh.tscn
 	var sc = load(DIR_MAP + "JalurMusuh.tscn") as PackedScene
 	var root = sc.instantiate() as Path2D
 	root.add_to_group("jalur_musuh", true)
+	root.y_sort_enabled = true
+	var g_debug = root.get_node_or_null("GarisDebug") as CanvasItem
+	if g_debug:
+		g_debug.visible = false
 	simpan_scene(root, DIR_MAP + "JalurMusuh.tscn")
 
 func buat_scene_teks_melayang():
@@ -385,6 +463,9 @@ func buat_scene_teks_melayang():
 	simpan_scene(root, DIR_UI + "TeksMelayang.tscn")
 
 func buat_scene_hud():
+	if ResourceLoader.exists(DIR_UI + "HUD.tscn"):
+		print("Scene HUD.tscn sudah ada, mempertahankan konfigurasi terkini.")
+		return
 	var root = CanvasLayer.new()
 	root.name = "HUD"
 	root.set_script(load("res://scripts/HUD.gd"))
@@ -396,7 +477,7 @@ func buat_scene_hud():
 	root.add_child(hud_ctrl)
 	hud_ctrl.owner = root
 	
-	# Margin Container kiri atas
+	# Margin Container pojok kiri atas (margin 16 px)
 	var margin = MarginContainer.new()
 	margin.name = "MarginTopLeft"
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -405,97 +486,109 @@ func buat_scene_hud():
 	hud_ctrl.add_child(margin)
 	margin.owner = root
 	
-	var bar_info = HBoxContainer.new()
-	bar_info.name = "BarInfo"
-	bar_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar_info.add_theme_constant_override("separation", 28)
-	margin.add_child(bar_info)
-	bar_info.owner = root
+	var bar_panel = HBoxContainer.new()
+	bar_panel.name = "BarPanel"
+	bar_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar_panel.add_theme_constant_override("separation", 16)
+	margin.add_child(bar_panel)
+	bar_panel.owner = root
 	
-	# 1. Grup Nyawa
-	var grup_nyawa = HBoxContainer.new()
-	grup_nyawa.name = "GrupNyawa"
-	grup_nyawa.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	grup_nyawa.add_theme_constant_override("separation", 8)
-	bar_info.add_child(grup_nyawa)
-	grup_nyawa.owner = root
+	var tex_border = load(DIR_RESOURCES + "texture_border_heart.tres")
+	var tex_hati = load("res://assets/heart/heart.png")
+	var frames_item = load(DIR_RESOURCES + "frames_item.tres")
 	
-	var c_hati = Control.new()
-	c_hati.name = "BingkaiHatiContainer"
-	c_hati.custom_minimum_size = Vector2(44, 44)
-	c_hati.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	grup_nyawa.add_child(c_hati)
-	c_hati.owner = root
+	# 1. PanelNyawa
+	var p_nyawa = Control.new()
+	p_nyawa.name = "PanelNyawa"
+	p_nyawa.custom_minimum_size = Vector2(212, 58)
+	p_nyawa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar_panel.add_child(p_nyawa)
+	p_nyawa.owner = root
 	
-	var tex_bingkai = TextureRect.new()
-	tex_bingkai.name = "Bingkai"
-	tex_bingkai.texture = load("res://assets/border-heart/border-heart.png")
-	tex_bingkai.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tex_bingkai.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tex_bingkai.size = Vector2(44, 44)
-	tex_bingkai.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c_hati.add_child(tex_bingkai)
-	tex_bingkai.owner = root
+	var bg_nyawa = TextureRect.new()
+	bg_nyawa.name = "Bingkai"
+	bg_nyawa.texture = tex_border
+	bg_nyawa.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg_nyawa.stretch_mode = TextureRect.STRETCH_SCALE
+	bg_nyawa.size = Vector2(212, 58)
+	bg_nyawa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p_nyawa.add_child(bg_nyawa)
+	bg_nyawa.owner = root
 	
-	var tex_hati = TextureRect.new()
-	tex_hati.name = "Hati"
-	tex_hati.texture = load("res://assets/heart/heart.png")
-	tex_hati.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tex_hati.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tex_hati.size = Vector2(28, 28)
-	tex_hati.position = Vector2(8, 8)
-	tex_hati.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c_hati.add_child(tex_hati)
-	tex_hati.owner = root
+	var icon_hati = TextureRect.new()
+	icon_hati.name = "Hati"
+	icon_hati.texture = tex_hati
+	icon_hati.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon_hati.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon_hati.size = Vector2(38, 32)
+	icon_hati.position = Vector2(18, 13)
+	icon_hati.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p_nyawa.add_child(icon_hati)
+	icon_hati.owner = root
 	
 	var lbl_nyawa = Label.new()
 	lbl_nyawa.name = "LabelNyawa"
 	lbl_nyawa.text = "5"
+	lbl_nyawa.position = Vector2(62, 10)
+	lbl_nyawa.size = Vector2(134, 38)
+	lbl_nyawa.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl_nyawa.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl_nyawa.add_theme_font_size_override("font_size", 26)
-	lbl_nyawa.add_theme_color_override("font_color", Color(1.0, 0.95, 0.95))
-	lbl_nyawa.add_theme_constant_override("outline_size", 4)
-	lbl_nyawa.add_theme_color_override("font_outline_color", Color(0.1, 0.1, 0.1, 0.9))
+	lbl_nyawa.add_theme_color_override("font_color", Color(1.0, 0.96, 0.94))
+	lbl_nyawa.add_theme_constant_override("outline_size", 5)
+	lbl_nyawa.add_theme_color_override("font_outline_color", Color(0.08, 0.08, 0.12, 0.95))
 	lbl_nyawa.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	grup_nyawa.add_child(lbl_nyawa)
+	p_nyawa.add_child(lbl_nyawa)
 	lbl_nyawa.owner = root
 	
-	# 2. Grup Data Packet
-	var grup_packet = HBoxContainer.new()
-	grup_packet.name = "GrupPacket"
-	grup_packet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	grup_packet.add_theme_constant_override("separation", 8)
-	bar_info.add_child(grup_packet)
-	grup_packet.owner = root
+	# 2. PanelItem
+	var p_item = Control.new()
+	p_item.name = "PanelItem"
+	p_item.custom_minimum_size = Vector2(212, 58)
+	p_item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar_panel.add_child(p_item)
+	p_item.owner = root
 	
-	var c_packet = Control.new()
-	c_packet.name = "PacketContainer"
-	c_packet.custom_minimum_size = Vector2(36, 44)
-	c_packet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	grup_packet.add_child(c_packet)
-	c_packet.owner = root
+	var bg_item = TextureRect.new()
+	bg_item.name = "Bingkai"
+	bg_item.texture = tex_border
+	bg_item.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg_item.stretch_mode = TextureRect.STRETCH_SCALE
+	bg_item.size = Vector2(212, 58)
+	bg_item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p_item.add_child(bg_item)
+	bg_item.owner = root
 	
-	var tex_pkt = TextureRect.new()
-	tex_pkt.name = "IkonPacket"
-	tex_pkt.texture = load(DIR_RESOURCES + "texture_packet.tres")
-	tex_pkt.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tex_pkt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tex_pkt.size = Vector2(32, 32)
-	tex_pkt.position = Vector2(2, 6)
-	tex_pkt.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c_packet.add_child(tex_pkt)
-	tex_pkt.owner = root
+	var c_icon_item = Control.new()
+	c_icon_item.name = "WadahIkonItem"
+	c_icon_item.position = Vector2(37, 29)
+	c_icon_item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p_item.add_child(c_icon_item)
+	c_icon_item.owner = root
+	
+	var anim_item_hud = AnimatedSprite2D.new()
+	anim_item_hud.name = "AnimatedSprite2D"
+	anim_item_hud.sprite_frames = frames_item
+	anim_item_hud.animation = "melayang"
+	anim_item_hud.autoplay = "melayang"
+	anim_item_hud.scale = Vector2(0.20, 0.20)
+	anim_item_hud.centered = true
+	c_icon_item.add_child(anim_item_hud)
+	anim_item_hud.owner = root
 	
 	var lbl_packet = Label.new()
 	lbl_packet.name = "LabelPacket"
 	lbl_packet.text = "3"
+	lbl_packet.position = Vector2(62, 10)
+	lbl_packet.size = Vector2(134, 38)
+	lbl_packet.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl_packet.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl_packet.add_theme_font_size_override("font_size", 26)
-	lbl_packet.add_theme_color_override("font_color", Color(0.2, 0.85, 1.0))
-	lbl_packet.add_theme_constant_override("outline_size", 4)
-	lbl_packet.add_theme_color_override("font_outline_color", Color(0.1, 0.1, 0.1, 0.9))
+	lbl_packet.add_theme_color_override("font_color", Color(0.25, 0.90, 1.0))
+	lbl_packet.add_theme_constant_override("outline_size", 5)
+	lbl_packet.add_theme_color_override("font_outline_color", Color(0.08, 0.08, 0.12, 0.95))
 	lbl_packet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	grup_packet.add_child(lbl_packet)
+	p_item.add_child(lbl_packet)
 	lbl_packet.owner = root
 	
 	# 3. Pesan Server Down Tengah Layar

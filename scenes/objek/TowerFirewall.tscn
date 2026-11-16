@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/3.png" id="1_ccmn5"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/1.png" id="2_4d50o"]
+
+[node name="TowerFirewall" type="Node2D" unique_id=1395180557]
+y_sort_enabled = true
+
+[node name="Badan" type="Sprite2D" parent="." unique_id=910677132]
+texture_filter = 1
+position = Vector2(0, -88.5)
+texture = ExtResource("1_ccmn5")
+
+[node name="Pelat" type="Sprite2D" parent="." unique_id=1744198151]
+texture_filter = 1
+position = Vector2(0, -177)
+texture = ExtResource("2_4d50o")
+
+[node name="TitikTembak" type="Marker2D" parent="." unique_id=1892793521]
+position = Vector2(0, -190)

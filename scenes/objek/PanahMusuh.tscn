@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/PanahMusuh.gd" id="1_p7431"]
+[ext_resource type="Texture2D" path="res://resources/texture_panah.tres" id="2_ejv6u"]
+
+[node name="PanahMusuh" type="Node2D" unique_id=32597814]
+z_index = 15
+script = ExtResource("1_p7431")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=579965961]
+texture_filter = 1
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_ejv6u")

@@ -4,14 +4,35 @@ extends Node2D
 @export var damage: int = 10
 @export var jeda_tembak: float = 0.9
 @export var jenis: String = "Firewall"
-@export var scene_proyektil: PackedScene = preload("res://scenes/objek/Proyektil.tscn")
+
+@export var skala_tower: float = 0.40:
+	set(val):
+		skala_tower = val
+		if visual_tower:
+			visual_tower.scale = Vector2(val, val)
+
+@export var offset_sprite: Vector2 = Vector2(0.0, 21.0):
+	set(val):
+		offset_sprite = val
+		if visual_tower:
+			visual_tower.position = val
+
+@export var scene_proyektil: PackedScene = preload("res://scenes/objek/PeluruBesi.tscn")
 
 @onready var timer_tembak: Timer = $TembakTimer
 @onready var area_jangkauan: Area2D = $AreaJangkauan
 @onready var shape_jangkauan: CollisionShape2D = $AreaJangkauan/CollisionShape2D
+@onready var visual_tower: Node2D = get_node_or_null("TowerFirewall")
+@onready var titik_tembak: Marker2D = find_child("TitikTembak", true, false)
 
 func _ready() -> void:
 	z_index = 8
+	y_sort_enabled = true
+	
+	if visual_tower:
+		visual_tower.scale = Vector2(skala_tower, skala_tower)
+		visual_tower.position = offset_sprite
+		
 	if timer_tembak:
 		timer_tembak.wait_time = jeda_tembak
 		timer_tembak.timeout.connect(_on_tembak_timer_timeout)
@@ -50,16 +71,28 @@ func tembak(target: Node2D) -> void:
 	if not proy:
 		return
 		
-	# Puncak tower: sekitar 75 px di atas titik alas
-	var titik_puncak = global_position + Vector2(0, -75)
-	proy.global_position = titik_puncak
+	# Gunakan TitikTembak jika tersedia, atau fallback offset
+	var titik_keluar = global_position + Vector2(0, -56)
+	if titik_tembak:
+		titik_keluar = titik_tembak.global_position
+		
+	proy.global_position = titik_keluar
 	proy.target = target
 	proy.damage = damage
 	
-	# Tambahkan proyektil ke scene utama agar bebas bergerak
+	_efek_sentak_tembak()
+	
 	if get_tree() and get_tree().current_scene:
 		get_tree().current_scene.add_child(proy)
 	elif get_parent():
 		get_parent().add_child(proy)
 	else:
 		add_child(proy)
+
+func _efek_sentak_tembak() -> void:
+	if not visual_tower:
+		return
+	var s_awal = Vector2(skala_tower, skala_tower)
+	var tw = create_tween()
+	tw.tween_property(visual_tower, "scale", s_awal * 0.95, 0.06).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(visual_tower, "scale", s_awal, 0.06).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)

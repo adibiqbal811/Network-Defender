@@ -1,24 +1,32 @@
-[gd_scene format=3 uid="uid://xag3e7hwojw2"]
+[gd_scene format=3 uid="uid://mk3psybdcdap"]
 
 [ext_resource type="Script" uid="uid://c1ta3we705r0l" path="res://scripts/GameSession.gd" id="1_atjvx"]
 [ext_resource type="PackedScene" uid="uid://b0y77pulniygy" path="res://scenes/map/Map_Level1.tscn" id="2_ftsy0"]
 [ext_resource type="PackedScene" path="res://scenes/objek/WaveSpawner.tscn" id="3_1wcvk"]
 [ext_resource type="PackedScene" path="res://scenes/objek/ItemSpawner.tscn" id="5_csbet"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="7_omvhk"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MenuSlot.tscn" id="9_menu"]
 
-[node name="GameSession" type="Node2D" unique_id=1947114513]
+[node name="GameSession" type="Node2D" unique_id=273057025]
 script = ExtResource("1_atjvx")
 
 [node name="Map_Level1" parent="." unique_id=1919069512 instance=ExtResource("2_ftsy0")]
 
-[node name="LapisObjek" type="Node2D" parent="." unique_id=652449393]
+[node name="LapisObjek" type="Node2D" parent="." unique_id=318695787]
+y_sort_enabled = true
 
-[node name="Towers" type="Node2D" parent="LapisObjek" unique_id=1726191911]
+[node name="Towers" type="Node2D" parent="LapisObjek" unique_id=1445242293]
+y_sort_enabled = true
 
-[node name="Item" type="Node2D" parent="LapisObjek" unique_id=138873266]
+[node name="Prajurit" type="Node2D" parent="LapisObjek" unique_id=1864131174]
+y_sort_enabled = true
 
-[node name="WaveSpawner" parent="." unique_id=827449727 instance=ExtResource("3_1wcvk")]
+[node name="Item" type="Node2D" parent="LapisObjek" unique_id=580411967]
 
-[node name="ItemSpawner" parent="." unique_id=853979304 instance=ExtResource("5_csbet")]
+[node name="WaveSpawner" parent="." unique_id=931835311 instance=ExtResource("3_1wcvk")]
 
-[node name="HUD" parent="." unique_id=1697084813 instance=ExtResource("7_omvhk")]
+[node name="ItemSpawner" parent="." unique_id=436908630 instance=ExtResource("5_csbet")]
+
+[node name="HUD" parent="." unique_id=847871653 instance=ExtResource("7_omvhk")]
+
+[node name="MenuSlot" parent="." unique_id=768108052 instance=ExtResource("9_menu")]

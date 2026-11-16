@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/EfekHitBesi.gd" id="1_jv3y8"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_hit_besi.tres" id="2_53bk0"]
+
+[node name="EfekHitBesi" type="Node2D" unique_id=1700355698]
+z_index = 16
+script = ExtResource("1_jv3y8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1244911846]
+texture_filter = 1
+sprite_frames = ExtResource("2_53bk0")
+autoplay = "default"

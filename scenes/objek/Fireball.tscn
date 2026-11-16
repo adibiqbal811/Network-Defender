@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Fireball.gd" id="1_lynir"]
+[ext_resource type="Texture2D" path="res://resources/texture_fireball.tres" id="2_6mb6j"]
+
+[sub_resource type="Curve" id="Curve_tcro8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fhq81"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.8, 0.2, 0.9, 1, 0.4, 0.05, 0.6, 0.7, 0.1, 0, 0)
+
+[node name="Fireball" type="Node2D" unique_id=279034392]
+z_index = 15
+script = ExtResource("1_lynir")
+
+[node name="Ekor" type="Line2D" parent="." unique_id=2137327374]
+width = 12.0
+width_curve = SubResource("Curve_tcro8")
+gradient = SubResource("Gradient_fhq81")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=288646249]
+texture = ExtResource("2_6mb6j")

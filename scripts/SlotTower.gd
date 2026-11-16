@@ -1,6 +1,8 @@
 extends Node2D
 
 var terisi: bool = false
+var punya_tower: bool = false
+var punya_prajurit: bool = false
 
 signal slot_diklik(slot: Node2D)
 

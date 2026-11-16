@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/TombolPilihan.gd" id="1_1qhtj"]
+[ext_resource type="Texture2D" path="res://resources/menu/papan_bersih.png" id="2_6u4bc"]
+[ext_resource type="Texture2D" path="res://resources/texture_packet.tres" id="3_gekij"]
+
+[node name="TombolPilihan" type="Control" unique_id=1108762817]
+custom_minimum_size = Vector2(64, 72)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 72.0
+pivot_offset = Vector2(32, 36)
+script = ExtResource("1_1qhtj")
+
+[node name="Ikon" type="TextureRect" parent="." unique_id=341508558]
+texture_filter = 1
+layout_mode = 0
+offset_left = 13.0
+offset_top = 5.0
+offset_right = 51.0
+offset_bottom = 43.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PapanHarga" type="TextureRect" parent="." unique_id=545258544]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 44.0
+offset_right = 62.0
+offset_bottom = 70.0
+pivot_offset = Vector2(30, 13)
+mouse_filter = 2
+texture = ExtResource("2_6u4bc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBox" type="HBoxContainer" parent="PapanHarga" unique_id=745372887]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 58.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="IkonPacketKecil" type="TextureRect" parent="PapanHarga/HBox" unique_id=1715935919]
+custom_minimum_size = Vector2(12, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_gekij")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelHarga" type="Label" parent="PapanHarga/HBox" unique_id=366742595]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.35, 0.95, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 3
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1

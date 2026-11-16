@@ -3,40 +3,55 @@
 [ext_resource type="Script" path="res://scripts/Enemy.gd" id="1_44l1q"]
 [ext_resource type="SpriteFrames" path="res://resources/frames_phishing.tres" id="2_2uwxc"]
 
-[node name="Enemy" type="PathFollow2D" unique_id=2022140340]
+[node name="Enemy" type="PathFollow2D" unique_id=880079853 node_paths=PackedStringArray("titik_sasaran")]
+y_sort_enabled = true
 rotates = false
 loop = false
 script = ExtResource("1_44l1q")
+titik_sasaran = NodePath("Badan/TitikSasaran")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=428201909]
+[node name="Badan" type="Node2D" parent="." unique_id=245779263]
+y_sort_enabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Badan" unique_id=237038805]
 texture_filter = 1
+scale = Vector2(0.625, 0.625)
 sprite_frames = ExtResource("2_2uwxc")
 animation = &"jalan"
 autoplay = "jalan"
-offset = Vector2(0, -32)
+speed_scale = 0.667
+offset = Vector2(0, -64)
 
-[node name="BarHP" type="Node2D" parent="." unique_id=399392862]
-position = Vector2(0, -50)
+[node name="TitikSasaran" type="Marker2D" parent="Badan" unique_id=1881102207]
+position = Vector2(0, -20)
 
-[node name="Latar" type="ColorRect" parent="BarHP" unique_id=1591653695]
-offset_left = -18.0
-offset_right = 18.0
+[node name="TitikBusur" type="Marker2D" parent="Badan" unique_id=1881102208]
+position = Vector2(14, -20)
+
+[node name="BarHP" type="Node2D" parent="Badan" unique_id=191959450]
+position = Vector2(0, -44)
+
+[node name="Latar" type="ColorRect" parent="Badan/BarHP" unique_id=1347001706]
+offset_left = -17.0
+offset_right = 17.0
 offset_bottom = 4.0
 color = Color(0.15, 0.15, 0.15, 0.85)
 
-[node name="Isi" type="ColorRect" parent="BarHP" unique_id=1180555529]
-offset_left = -18.0
-offset_right = 18.0
+[node name="Isi" type="ColorRect" parent="Badan/BarHP" unique_id=1845744798]
+offset_left = -17.0
+offset_right = 17.0
 offset_bottom = 4.0
 color = Color(0.2, 0.9, 0.3, 0.9)
 
-[node name="LabelNama" type="Label" parent="." unique_id=931827995]
-offset_left = -35.0
-offset_top = -68.0
-offset_right = 35.0
-offset_bottom = -45.0
+[node name="LabelNama" type="Label" parent="Badan" unique_id=521109372]
+offset_left = -30.0
+offset_top = -58.0
+offset_right = 36.0
+offset_bottom = -35.0
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.85, 0.85, 0.9)
+theme_override_colors/font_color = Color(1, 0.9, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.12, 0.95)
+theme_override_constants/outline_size = 3
 text = "Phishing"
 horizontal_alignment = 1
 vertical_alignment = 1

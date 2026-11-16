@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Prajurit.gd" id="1_it8op"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_prajurit.tres" id="2_wadjt"]
+
+[node name="Prajurit" type="Node2D" unique_id=2039075292]
+z_index = 9
+y_sort_enabled = true
+script = ExtResource("1_it8op")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1865518117]
+texture_filter = 1
+scale = Vector2(0.6666667, 0.6666667)
+sprite_frames = ExtResource("2_wadjt")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -64)
+
+[node name="BarHP" type="Node2D" parent="." unique_id=1076653848]
+position = Vector2(0, -48)
+
+[node name="Latar" type="ColorRect" parent="BarHP" unique_id=1749270803]
+offset_left = -17.0
+offset_top = -3.0
+offset_right = 17.0
+offset_bottom = 3.0
+color = Color(0.08, 0.08, 0.12, 0.85)
+
+[node name="Isi" type="ColorRect" parent="BarHP/Latar" unique_id=1534001804]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 33.0
+offset_bottom = 5.0
+color = Color(0.2, 0.85, 0.3, 1)
+
+[node name="TitikSasaran" type="Marker2D" parent="." unique_id=570081672]
+position = Vector2(0, -22)

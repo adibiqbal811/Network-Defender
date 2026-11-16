@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/41.png" id="1_mgmts"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/42.png" id="2_42oxu"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/43.png" id="3_edbht"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/44.png" id="4_470bo"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mgmts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_42oxu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_edbht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_470bo")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 14.0
+}]
