@@ -12,7 +12,7 @@ y_sort_enabled = true
 script = ExtResource("1_k6ysl")
 
 [node name="TowerFirewall" parent="." instance=ExtResource("2_firewall")]
-position = Vector2(0, 21)
+position = Vector2(0, 12)
 scale = Vector2(0.4, 0.4)
 
 [node name="AreaJangkauan" type="Area2D" parent="." unique_id=1326446473]

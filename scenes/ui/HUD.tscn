@@ -1,24 +1,124 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cih81600uhvcf"]
 
 [ext_resource type="Script" path="res://scripts/HUD.gd" id="1_ig75s"]
-[ext_resource type="Texture2D" path="res://assets/heart/heart.png" id="2_heart"]
-[ext_resource type="SpriteFrames" path="res://resources/frames_item.tres" id="3_item"]
+[ext_resource type="Texture2D" path="res://assets/border-heart/border-heart.png" id="2_4ed8p"]
+[ext_resource type="Texture2D" path="res://assets/heart/heart.png" id="3_rnyu1"]
+[ext_resource type="Texture2D" path="res://resources/texture_packet.tres" id="4_jlufg"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l20r4"]
-content_margin_left = 24.0
-content_margin_top = 24.0
-content_margin_right = 24.0
-content_margin_bottom = 24.0
-bg_color = Color(0.04, 0.05, 0.08, 0.88)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_capsule_resources"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.03, 0.07, 0.12, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.85, 1, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0.7, 1, 0.3)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_capsule_center"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+bg_color = Color(0.04, 0.08, 0.14, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9, 1, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0.8, 1, 0.35)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pause_normal"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.04, 0.12, 0.18, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.85, 0.95, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+shadow_color = Color(0, 0.6, 0.8, 0.35)
+shadow_size = 6
 
-[node name="HUD" type="CanvasLayer" unique_id=809385060]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pause_hover"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.25, 0.36, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0.9, 1, 0.7)
+shadow_size = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_label_btn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.02, 0.06, 0.1, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8, 0.2, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(1, 0.7, 0.1, 0.3)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_server_down"]
+content_margin_left = 32.0
+content_margin_top = 18.0
+content_margin_right = 32.0
+content_margin_bottom = 18.0
+bg_color = Color(0.12, 0.02, 0.03, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.2, 0.25, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(1, 0.15, 0.2, 0.6)
+shadow_size = 16
+
+[node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_ig75s")
 
-[node name="HUDContainer" type="Control" parent="." unique_id=203205807]
+[node name="HUDContainer" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,96 +127,241 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MarginTopLeft" type="MarginContainer" parent="HUDContainer" unique_id=1096176561]
-layout_mode = 0
+[node name="MarginTopLeft" type="MarginContainer" parent="HUDContainer"]
+layout_mode = 1
+offset_right = 180.0
+offset_bottom = 65.0
 mouse_filter = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 
-[node name="BarInfo" type="HBoxContainer" parent="HUDContainer/MarginTopLeft" unique_id=29303250]
+[node name="PanelResources" type="PanelContainer" parent="HUDContainer/MarginTopLeft"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 28
+theme_override_styles/panel = SubResource("StyleBoxFlat_capsule_resources")
+
+[node name="HBoxResources" type="HBoxContainer" parent="HUDContainer/MarginTopLeft/PanelResources"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
 alignment = 1
 
-[node name="PanelNyawa" type="HBoxContainer" parent="HUDContainer/MarginTopLeft/BarInfo" unique_id=2053874386]
+[node name="GrupNyawa" type="HBoxContainer" parent="HUDContainer/MarginTopLeft/PanelResources/HBoxResources"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 10
-alignment = 1
+theme_override_constants/separation = 6
 
-[node name="Hati" type="TextureRect" parent="HUDContainer/MarginTopLeft/BarInfo/PanelNyawa" unique_id=1697596108]
-custom_minimum_size = Vector2(38, 34)
+[node name="BingkaiHatiContainer" type="Control" parent="HUDContainer/MarginTopLeft/PanelResources/HBoxResources/GrupNyawa"]
+custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_heart")
+
+[node name="Bingkai" type="TextureRect" parent="HUDContainer/MarginTopLeft/PanelResources/HBoxResources/GrupNyawa/BingkaiHatiContainer"]
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 28.0
+mouse_filter = 2
+texture = ExtResource("2_4ed8p")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LabelNyawa" type="Label" parent="HUDContainer/MarginTopLeft/BarInfo/PanelNyawa" unique_id=376316831]
+[node name="Hati" type="TextureRect" parent="HUDContainer/MarginTopLeft/PanelResources/HBoxResources/GrupNyawa/BingkaiHatiContainer"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("3_rnyu1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelNyawa" type="Label" parent="HUDContainer/MarginTopLeft/PanelResources/HBoxResources/GrupNyawa"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-theme_override_colors/font_color = Color(1, 0.96, 0.94, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.12, 0.95)
-theme_override_constants/outline_size = 5
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_colors/font_color = Color(1, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
 text = "5"
-horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PanelItem" type="HBoxContainer" parent="HUDContainer/MarginTopLeft/BarInfo" unique_id=881102628]
+[node name="PemisahRes" type="ColorRect" parent="HUDContainer/MarginTopLeft/PanelResources/HBoxResources"]
+custom_minimum_size = Vector2(1, 20)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 0.8, 1, 0.35)
+
+[node name="GrupPacket" type="HBoxContainer" parent="HUDContainer/MarginTopLeft/PanelResources/HBoxResources"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 6
+
+[node name="PacketContainer" type="Control" parent="HUDContainer/MarginTopLeft/PanelResources/HBoxResources/GrupPacket"]
+custom_minimum_size = Vector2(26, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="IkonPacket" type="TextureRect" parent="HUDContainer/MarginTopLeft/PanelResources/HBoxResources/GrupPacket/PacketContainer"]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 24.0
+offset_bottom = 26.0
+mouse_filter = 2
+texture = ExtResource("4_jlufg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelPacket" type="Label" parent="HUDContainer/MarginTopLeft/PanelResources/HBoxResources/GrupPacket"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "60"
+vertical_alignment = 1
+
+[node name="MarginTopCenter" type="MarginContainer" parent="HUDContainer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_right = 220.0
+offset_bottom = 65.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 16
+
+[node name="PanelStatusWave" type="PanelContainer" parent="HUDContainer/MarginTopCenter"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_capsule_center")
+
+[node name="GrupWaveAktif" type="HBoxContainer" parent="HUDContainer/MarginTopCenter/PanelStatusWave"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
 alignment = 1
 
-[node name="WadahIkonItem" type="Control" parent="HUDContainer/MarginTopLeft/BarInfo/PanelItem" unique_id=1218304438]
-custom_minimum_size = Vector2(30, 38)
+[node name="LabelWave" type="Label" parent="HUDContainer/MarginTopCenter/PanelStatusWave/GrupWaveAktif"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "⚔️ WAVE 1"
+vertical_alignment = 1
+
+[node name="Pemisah1" type="ColorRect" parent="HUDContainer/MarginTopCenter/PanelStatusWave/GrupWaveAktif"]
+custom_minimum_size = Vector2(1, 18)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 0.8, 1, 0.35)
+
+[node name="LabelMusuhSisa" type="Label" parent="HUDContainer/MarginTopCenter/PanelStatusWave/GrupWaveAktif"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "👾 Musuh: 10/10"
+vertical_alignment = 1
+
+[node name="Pemisah2" type="ColorRect" parent="HUDContainer/MarginTopCenter/PanelStatusWave/GrupWaveAktif"]
+custom_minimum_size = Vector2(1, 18)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 0.8, 1, 0.35)
+
+[node name="LabelPrajurit" type="Label" parent="HUDContainer/MarginTopCenter/PanelStatusWave/GrupWaveAktif"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "🛡️ 5/5"
+vertical_alignment = 1
+
+[node name="GrupWaveJeda" type="HBoxContainer" parent="HUDContainer/MarginTopCenter/PanelStatusWave"]
+visible = false
 layout_mode = 2
 mouse_filter = 2
+alignment = 1
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HUDContainer/MarginTopLeft/BarInfo/PanelItem/WadahIkonItem" unique_id=568521961]
-position = Vector2(15, 19)
-scale = Vector2(0.22, 0.22)
-sprite_frames = ExtResource("3_item")
-animation = &"melayang"
-autoplay = "melayang"
-
-[node name="LabelPacket" type="Label" parent="HUDContainer/MarginTopLeft/BarInfo/PanelItem" unique_id=1621609941]
+[node name="TombolStartWave" type="Button" parent="HUDContainer/MarginTopCenter/PanelStatusWave/GrupWaveJeda"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-theme_override_colors/font_color = Color(0.25, 0.9, 1, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.12, 0.95)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 1)
+theme_override_colors/font_disabled_color = Color(1, 0.85, 0.25, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_label_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_label_btn")
+text = "⏳ PERSIAPAN WAVE 1..."
+
+[node name="MarginTopRight" type="MarginContainer" parent="HUDContainer"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -75.0
+offset_bottom = 65.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+
+[node name="TombolPause" type="Button" parent="HUDContainer/MarginTopRight"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
+theme_override_colors/font_hover_color = Color(0.6, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_pause_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_pause_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_pause_hover")
+text = "⏸"
+
+[node name="BannerNotifikasi" type="Label" parent="HUDContainer"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 75.0
+offset_right = 300.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
-text = "3"
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_toast")
+text = "GELOMBANG SIAP DIMULAI!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PesanServerDown" type="CenterContainer" parent="HUDContainer" unique_id=1268152956]
+[node name="PesanServerDown" type="CenterContainer" parent="HUDContainer"]
 visible = false
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PanelPesan" type="PanelContainer" parent="HUDContainer/PesanServerDown" unique_id=450163877]
+[node name="PanelPesan" type="PanelContainer" parent="HUDContainer/PesanServerDown"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_l20r4")
+theme_override_styles/panel = SubResource("StyleBoxFlat_server_down")
 
-[node name="LabelServerDown" type="Label" parent="HUDContainer/PesanServerDown/PanelPesan" unique_id=788325254]
+[node name="LabelServerDown" type="Label" parent="HUDContainer/PesanServerDown/PanelPesan"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
 theme_override_colors/font_color = Color(1, 0.25, 0.25, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-text = "SERVER DOWN"
+theme_override_font_sizes/font_size = 44
+text = "⚠️ SERVER DOWN ⚠️"
 horizontal_alignment = 1
 vertical_alignment = 1

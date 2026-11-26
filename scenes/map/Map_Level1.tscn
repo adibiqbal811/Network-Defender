@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://nbhjfvikqhv8" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/17.png" id="20_013tq"]
 [ext_resource type="Texture2D" uid="uid://dfybr25tvb85t" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/19.png" id="21_er31l"]
 [ext_resource type="Texture2D" uid="uid://bxrg0idq2rg7s" path="res://assets/Tilemap-tower/TAILS/PNG/tail_3/16.png" id="22_4a5ff"]
-[ext_resource type="PackedScene" uid="uid://cbwmwstmt2rxk" path="res://scenes/map/JalurMusuh.tscn" id="23_3r7kh"]
+[ext_resource type="PackedScene" path="res://scenes/map/JalurMusuh.tscn" id="23_3r7kh"]
 [ext_resource type="PackedScene" path="res://scenes/objek/PintuInternet.tscn" id="24_ejh4a"]
 [ext_resource type="PackedScene" path="res://scenes/objek/PintuServer.tscn" id="25_7jxma"]
 [ext_resource type="PackedScene" path="res://scenes/objek/SlotTower.tscn" id="26_8px05"]

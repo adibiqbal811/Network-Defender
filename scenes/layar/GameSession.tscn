@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b0y77pulniygy" path="res://scenes/map/Map_Level1.tscn" id="2_ftsy0"]
 [ext_resource type="PackedScene" path="res://scenes/objek/WaveSpawner.tscn" id="3_1wcvk"]
 [ext_resource type="PackedScene" path="res://scenes/objek/ItemSpawner.tscn" id="5_csbet"]
-[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="7_omvhk"]
+[ext_resource type="PackedScene" uid="uid://cih81600uhvcf" path="res://scenes/ui/HUD.tscn" id="7_omvhk"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MenuSlot.tscn" id="9_menu"]
 
 [node name="GameSession" type="Node2D" unique_id=273057025]

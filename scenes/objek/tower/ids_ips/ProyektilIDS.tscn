@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objek/tower/ids_ips/ProyektilIDS.gd" id="1_script"]
+[ext_resource type="Material" path="res://resources/mat_additive.tres" id="2_mat_add"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/35.png" id="3_tex"]
+
+[node name="ProyektilIDS" type="Node2D"]
+z_index = 16
+script = ExtResource("1_script")
+
+[node name="AuraGlow" type="Sprite2D" parent="."]
+material = ExtResource("2_mat_add")
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("3_tex")
+modulate = Color(1.0, 0.45, 0.15, 0.85)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("3_tex")
+modulate = Color(1.4, 1.2, 1.05, 1)

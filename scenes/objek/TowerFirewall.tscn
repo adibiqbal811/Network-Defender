@@ -1,20 +1,43 @@
-[gd_scene format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/3.png" id="1_ccmn5"]
-[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/1.png" id="2_4d50o"]
+[ext_resource type="Script" path="res://scripts/TowerFirewall.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/1.png" id="2_belakang"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/3.png" id="3_badan"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/2.png" id="4_depan"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/40.png" id="5_peluru"]
 
 [node name="TowerFirewall" type="Node2D" unique_id=1395180557]
 y_sort_enabled = true
+script = ExtResource("1_script")
 
 [node name="Badan" type="Sprite2D" parent="." unique_id=910677132]
+z_index = 1
+z_as_relative = false
 texture_filter = 1
 position = Vector2(0, -88.5)
-texture = ExtResource("1_ccmn5")
+texture = ExtResource("3_badan")
 
 [node name="Pelat" type="Sprite2D" parent="." unique_id=1744198151]
+z_index = 3
+z_as_relative = false
 texture_filter = 1
-position = Vector2(0, -177)
-texture = ExtResource("2_4d50o")
+position = Vector2(-4, -42)
+texture = ExtResource("4_depan")
 
-[node name="TitikTembak" type="Marker2D" parent="." unique_id=1892793521]
-position = Vector2(0, -190)
+[node name="Belakang" type="Sprite2D" parent="Pelat" unique_id=1122334455]
+z_index = 0
+z_as_relative = false
+texture_filter = 1
+position = Vector2(0.5, -33)
+texture = ExtResource("2_belakang")
+
+[node name="PeluruSiaga" type="Sprite2D" parent="Pelat" unique_id=998877665]
+z_index = 2
+z_as_relative = false
+texture_filter = 1
+position = Vector2(-1, -36)
+scale = Vector2(1, 1)
+texture = ExtResource("5_peluru")
+
+[node name="TitikTembak" type="Marker2D" parent="Pelat" unique_id=1892793521]
+position = Vector2(-1, -36)

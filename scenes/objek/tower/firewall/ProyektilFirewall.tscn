@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objek/tower/firewall/ProyektilFirewall.gd" id="1_script"]
+[ext_resource type="Material" path="res://resources/mat_additive.tres" id="2_mat_add"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/40.png" id="3_tex"]
+
+[node name="ProyektilFirewall" type="Node2D"]
+z_index = 16
+script = ExtResource("1_script")
+
+[node name="AuraGlow" type="Sprite2D" parent="."]
+material = ExtResource("2_mat_add")
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("3_tex")
+modulate = Color(1.0, 0.65, 0.2, 0.75)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("3_tex")
+modulate = Color(1.35, 1.25, 1.1, 1)

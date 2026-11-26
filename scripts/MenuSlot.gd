@@ -1,28 +1,27 @@
 extends Node2D
 
-signal bangun_tower_diminta(slot: Node2D)
-signal panggil_prajurit_diminta(slot: Node2D)
+## MenuSlot: Radial Menu Seleksi Tower & Upgrade / Panggilan Prajurit
+## Menggunakan tampilan kartu ganda resolusi tinggi berbasis aset tower asli (3.png & 12.png).
+## Fitur:
+## 1. Memilih Tower: HANYA 2 pilihan (FIREWALL vs Antivirus) seharga 5 Data Packet.
+## 2. Upgrade Tower (Level 1 -> 2 -> 3) saat tower diklik.
+## 3. Panggil Prajurit (Cyber Guard) tak terhingga seharga 1 Data Packet per prajurit.
+## 4. Jual Tower untuk refund sebagian packet.
+
+signal bangun_firewall_diminta(slot: Node2D)
+signal bangun_ids_diminta(slot: Node2D)
+signal upgrade_tower_diminta(tower: Node2D)
+signal spawn_prajurit_diminta(tower: Node2D, slot: Node2D)
+signal jual_tower_diminta(tower: Node2D, slot: Node2D)
 signal menu_ditutup
 
-@export var biaya_tower: int = 3:
-	set(val):
-		biaya_tower = val
-		if tombol_tower:
-			tombol_tower.biaya = val
-
-@export var biaya_prajurit: int = 5:
-	set(val):
-		biaya_prajurit = val
-		if tombol_prajurit:
-			tombol_prajurit.biaya = val
-
-@export var warna_cincin: Color = Color(0.68, 0.50, 0.24, 0.85)
-@export var tebal_cincin: float = 3.0
-@export var radius_cincin: float = 58.0
-
+@export var biaya_firewall: int = 5
+@export var biaya_ids: int = 5
+@export var biaya_prajurit: int = 1
 @export var scene_teks_melayang: PackedScene = preload("res://scenes/ui/TeksMelayang.tscn")
 
 var slot_aktif: Node2D = null
+var tower_aktif: Node2D = null
 var is_open: bool = false
 
 var GameState: Node:
@@ -34,197 +33,275 @@ var GameState: Node:
 			return ml.root.get_node_or_null("GameState")
 		return null
 
-@onready var tombol_tower: Control = $TombolTower
-@onready var tombol_prajurit: Control = $TombolPrajurit
-@onready var palu_tengah: Sprite2D = get_node_or_null("PaluTengah")
+# Referensi Node UI Panel Bangun
+@onready var panel_bangun: Control = $PanelBangun
+@onready var btn_firewall: Button = get_node_or_null("PanelBangun/HBoxPilihan/TombolFirewall")
+@onready var btn_ids: Button = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS")
+@onready var btn_batal: Button = get_node_or_null("PanelBangun/TombolBatal")
+@onready var lbl_harga_fw: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolFirewall/BadgeHarga/LabelHarga")
+@onready var lbl_harga_ids: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS/BadgeHarga/LabelHarga")
+
+# Referensi Node UI Panel Upgrade
+@onready var panel_upgrade: Control = $PanelUpgrade
+@onready var lbl_judul_tower: Label = get_node_or_null("PanelUpgrade/LabelJudulTower")
+@onready var btn_upgrade: Button = get_node_or_null("PanelUpgrade/TombolUpgrade")
+@onready var btn_prajurit: Button = get_node_or_null("PanelUpgrade/TombolPrajurit")
+@onready var btn_jual: Button = get_node_or_null("PanelUpgrade/HBoxBawah/TombolJual")
+@onready var btn_tutup: Button = get_node_or_null("PanelUpgrade/HBoxBawah/TombolTutup")
 
 func _ready() -> void:
-	z_index = 25
+	z_index = 35
 	hide()
-	if palu_tengah:
-		palu_tengah.hide()
 	
-	if tombol_tower:
-		tombol_tower.nama_pilihan = "Tower"
-		tombol_tower.biaya = biaya_tower
-		tombol_tower.ikon = load("res://resources/menu/ikon_tower.png")
-		if not tombol_tower.tombol_diklik.is_connected(_on_tombol_tower_diklik):
-			tombol_tower.tombol_diklik.connect(_on_tombol_tower_diklik)
+	# Sambungkan klik tombol bangun
+	if btn_firewall:
+		btn_firewall.pressed.connect(_on_btn_firewall_pressed)
+	if btn_ids:
+		btn_ids.pressed.connect(_on_btn_ids_pressed)
+	if btn_batal:
+		btn_batal.pressed.connect(tutup)
 		
-	if tombol_prajurit:
-		tombol_prajurit.nama_pilihan = "Prajurit"
-		tombol_prajurit.biaya = biaya_prajurit
-		tombol_prajurit.ikon = load("res://resources/texture_ikon_prajurit.tres")
-		if not tombol_prajurit.tombol_diklik.is_connected(_on_tombol_prajurit_diklik):
-			tombol_prajurit.tombol_diklik.connect(_on_tombol_prajurit_diklik)
+	# Sambungkan klik tombol aksi tower
+	if btn_upgrade:
+		btn_upgrade.pressed.connect(_on_btn_upgrade_pressed)
+	if btn_prajurit:
+		btn_prajurit.pressed.connect(_on_btn_prajurit_pressed)
+	if btn_jual:
+		btn_jual.pressed.connect(_on_btn_jual_pressed)
+	if btn_tutup:
+		btn_tutup.pressed.connect(tutup)
 		
 	if GameState:
 		if not GameState.packet_berubah.is_connected(_on_packet_berubah):
 			GameState.packet_berubah.connect(_on_packet_berubah)
 
-func _draw() -> void:
-	if not is_open:
-		return
-		
-	# 1. Lingkaran jangkauan pucat di sekitar bantalan (radius jangkauan tower 200 px)
-	draw_arc(Vector2.ZERO, 200.0, 0.0, TAU, 64, Color(0.85, 0.75, 0.50, 0.12), 1.0, true)
-	
-	# 2. Cincin melingkar perunggu/emas gelap menghubungkan kedua tombol di sekitar bantalan
-	var warna_dasar_cincin = Color(0.25, 0.18, 0.12, 0.70)
-	draw_arc(Vector2.ZERO, radius_cincin + 1.0, 0.0, TAU, 48, warna_dasar_cincin, tebal_cincin + 1.5, true)
-	draw_arc(Vector2.ZERO, radius_cincin, 0.0, TAU, 48, warna_cincin, tebal_cincin, true)
-	
-	# 3. Highlight busur atas cincin (kilap keemasan)
-	var warna_kilap = Color(0.95, 0.85, 0.50, 0.65)
-	draw_arc(Vector2.ZERO, radius_cincin, -PI * 0.80, -PI * 0.20, 24, warna_kilap, 1.5, true)
-	
-	# 4. Batang radial perunggu ke tombol yang aktif
-	var warna_batang = Color(0.60, 0.44, 0.22, 0.80)
-	var warna_rivet = Color(0.90, 0.75, 0.40, 0.90)
-	
-	for btn in [tombol_tower, tombol_prajurit]:
-		if btn and btn.visible:
-			var pos_pusat = btn.position + Vector2(32.0, 24.0)
-			var arah = pos_pusat.normalized()
-			draw_line(arah * (radius_cincin - 6.0), pos_pusat * 0.72, warna_batang, 2.0, true)
-			draw_circle(arah * radius_cincin, 3.0, warna_rivet)
-			draw_circle(arah * radius_cincin, 1.5, Color(0.30, 0.20, 0.10, 0.90))
-
 func buka_pada_slot(slot: Node2D) -> bool:
 	if not slot:
-		return false
-		
-	var punya_t = bool(slot.get("punya_tower")) or bool(slot.get("terisi"))
-	var punya_p = bool(slot.get("punya_prajurit"))
-	
-	# Jika slot sudah punya tower dan prajurit sekaligus, jangan buka menu
-	if punya_t and punya_p:
 		return false
 		
 	slot_aktif = slot
 	global_position = slot.global_position
 	
-	# Tentukan visibilitas tombol
-	tombol_tower.visible = not punya_t
-	tombol_prajurit.visible = not punya_p
+	# Cari apakah sudah ada tower di slot ini
+	tower_aktif = _cari_tower_pada_slot(slot)
+	var punya_tower = (tower_aktif != null) or bool(slot.get("terisi")) or bool(slot.get("punya_tower"))
 	
-	# Tampilkan palu tengah HANYA jika kedua pilihan tersedia
-	if palu_tengah:
-		palu_tengah.visible = (tombol_tower.visible and tombol_prajurit.visible)
-	
-	# Tentukan arah Y (jika dekat tepi atas layar, posisikan tombol di bawah bantalan)
-	var batas_atas_layar = 140.0
-	var arah_y = 1.0 if global_position.y < batas_atas_layar else -1.0
-	
-	if tombol_tower.visible and tombol_prajurit.visible:
-		# Dua pilihan: kiri-atas dan kanan-atas
-		tombol_tower.position = Vector2(-64.0 - 32.0, arah_y * 62.0 - 36.0)
-		tombol_prajurit.position = Vector2(64.0 - 32.0, arah_y * 62.0 - 36.0)
-	elif tombol_tower.visible:
-		# Hanya tower: di tengah-atas
-		tombol_tower.position = Vector2(-32.0, arah_y * 70.0 - 36.0)
-	elif tombol_prajurit.visible:
-		# Hanya prajurit: di tengah-atas
-		tombol_prajurit.position = Vector2(-32.0, arah_y * 70.0 - 36.0)
+	if not punya_tower:
+		# Mode 1: Slot Kosong -> 2 Pilihan Tower (Firewall vs Antivirus)
+		panel_bangun.visible = true
+		panel_upgrade.visible = false
+		_perbarui_status_tombol_bangun()
+	else:
+		# Mode 2: Slot Ada Tower -> Panel Upgrade & Rekrut Prajurit
+		panel_bangun.visible = false
+		panel_upgrade.visible = true
+		_perbarui_tampilan_upgrade()
 		
-	# Jepit tombol agar tidak keluar layar 1280x720 (memperhitungkan tinggi papan harga)
 	_jepit_posisi_ke_viewport()
 	
-	_perbarui_status_tombol()
-	
-	# Animasi scale-pop singkat (0.12 detik)
+	# Animasi pop-up scale halus
 	scale = Vector2(0.2, 0.2)
 	modulate.a = 0.0
 	show()
 	is_open = true
-	queue_redraw()
 	
 	var tw = create_tween()
 	tw.set_parallel(true)
-	tw.tween_property(self, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(self, "modulate:a", 1.0, 0.12)
+	tw.tween_property(self, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "modulate:a", 1.0, 0.14)
 	
 	return true
 
-func _jepit_posisi_ke_viewport() -> void:
-	var margin_layar = 36.0
-	var batas_kanan = 1280.0 - margin_layar
-	var batas_bawah = 720.0 - margin_layar
-	
-	for btn in [tombol_tower, tombol_prajurit]:
-		if btn and btn.visible:
-			var btn_size = btn.size
-			var g_pos_min = global_position + btn.position
-			var g_pos_max = g_pos_min + btn_size
-			var offset_x = 0.0
-			var offset_y = 0.0
-			
-			if g_pos_min.x < margin_layar:
-				offset_x = margin_layar - g_pos_min.x
-			elif g_pos_max.x > batas_kanan:
-				offset_x = batas_kanan - g_pos_max.x
-				
-			if g_pos_min.y < margin_layar:
-				offset_y = margin_layar - g_pos_min.y
-			elif g_pos_max.y > batas_bawah:
-				offset_y = batas_bawah - g_pos_max.y
-				
-			btn.position += Vector2(offset_x, offset_y)
+func _cari_tower_pada_slot(slot: Node2D) -> Node2D:
+	if "tower_terpasang" in slot and is_instance_valid(slot.tower_terpasang):
+		return slot.tower_terpasang
+		
+	var towers_node = get_tree().current_scene.find_child("Towers", true, false)
+	if towers_node:
+		for t in towers_node.get_children():
+			if is_instance_valid(t) and t is Node2D:
+				if t.global_position.distance_to(slot.global_position) < 15.0:
+					return t
+	return null
 
-func _perbarui_status_tombol() -> void:
+func _perbarui_status_tombol_bangun() -> void:
 	if not GameState:
 		return
 	var pkt = GameState.data_packet
-	if tombol_tower:
-		tombol_tower.bisa_dipakai = (pkt >= tombol_tower.biaya)
-	if tombol_prajurit:
-		tombol_prajurit.bisa_dipakai = (pkt >= tombol_prajurit.biaya)
+	if lbl_harga_fw:
+		lbl_harga_fw.text = "🪙 %d Packet" % biaya_firewall
+		lbl_harga_fw.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_firewall else Color(1.0, 0.35, 0.35))
+	if lbl_harga_ids:
+		lbl_harga_ids.text = "🪙 %d Packet" % biaya_ids
+		lbl_harga_ids.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_ids else Color(1.0, 0.35, 0.35))
+		
+	if btn_firewall:
+		btn_firewall.modulate = Color.WHITE if pkt >= biaya_firewall else Color(0.8, 0.8, 0.8, 0.7)
+	if btn_ids:
+		btn_ids.modulate = Color.WHITE if pkt >= biaya_ids else Color(0.8, 0.8, 0.8, 0.7)
 
-func _on_packet_berubah(_nilai: int) -> void:
-	if is_open:
-		_perbarui_status_tombol()
-
-func _on_tombol_tower_diklik(_nama: String, biaya: int) -> void:
-	if not is_open or not slot_aktif:
+func _perbarui_tampilan_upgrade() -> void:
+	if not tower_aktif or not is_instance_valid(tower_aktif):
 		return
 		
-	if GameState and GameState.data_packet >= biaya:
-		GameState.pakai_packet(biaya)
-		bangun_tower_diminta.emit(slot_aktif)
-		tutup()
-	else:
-		_tampilkan_teks_kurang(biaya)
-		if tombol_tower:
-			tombol_tower.getar()
+	var t_name = tower_aktif.get("tower_name") if "tower_name" in tower_aktif else "Tower"
+	var t_lvl = tower_aktif.get("level") if "level" in tower_aktif else 1
+	var t_can_up = tower_aktif.has_method("can_upgrade") and tower_aktif.can_upgrade()
+	var up_cost = tower_aktif.get_upgrade_cost() if tower_aktif.has_method("get_upgrade_cost") else 5
+	var pkt = GameState.data_packet if GameState else 0
+	
+	if lbl_judul_tower:
+		lbl_judul_tower.text = "%s (LEVEL %d)" % [t_name.to_upper(), t_lvl]
+		
+	if btn_upgrade:
+		if t_can_up:
+			btn_upgrade.disabled = false
+			btn_upgrade.text = "▲ UPGRADE (Lv. %d) [%d Packet]" % [t_lvl + 1, up_cost]
+			btn_upgrade.modulate = Color(1.0, 1.0, 1.0) if pkt >= up_cost else Color(1.0, 0.6, 0.6)
+		else:
+			btn_upgrade.disabled = true
+			btn_upgrade.text = "★ MAX (LEVEL %d) ★" % t_lvl
+			btn_upgrade.modulate = Color(0.7, 0.7, 0.7, 0.85)
+			
+	if btn_prajurit:
+		var tipe = tower_aktif.get("tower_type") if "tower_type" in tower_aktif else ""
+		var is_wizard = (tipe == "IDS" or tipe == "ANTIVIRUS")
+		var nama_unit = "WIZARD" if is_wizard else "GUARD"
+		var icon_unit = "🧙" if is_wizard else "🛡️"
+		
+		var jumlah_prajurit = 0
+		var can_spawn = true
+		if tower_aktif.has_method("get_jumlah_prajurit_hidup"):
+			jumlah_prajurit = tower_aktif.get_jumlah_prajurit_hidup()
+			can_spawn = tower_aktif.can_spawn_prajurit()
+			
+		if not can_spawn:
+			btn_prajurit.disabled = true
+			btn_prajurit.text = "%s %s PENUH (%d/7)" % [icon_unit, nama_unit, jumlah_prajurit]
+			btn_prajurit.modulate = Color(0.7, 0.7, 0.7, 0.8)
+		else:
+			btn_prajurit.disabled = false
+			btn_prajurit.text = "%s REKRUT %s (%d/7) [1 Packet]" % [icon_unit, nama_unit, jumlah_prajurit]
+			btn_prajurit.modulate = Color(1.0, 1.0, 1.0) if pkt >= biaya_prajurit else Color(1.0, 0.6, 0.6)
+			
+	if btn_jual:
+		var refund = maxi(1, int(round(float(tower_aktif.get("cost")) * 0.5)))
+		btn_jual.text = "JUAL (+%d)" % refund
 
-func _on_tombol_prajurit_diklik(_nama: String, biaya: int) -> void:
+func _on_btn_firewall_pressed() -> void:
 	if not is_open or not slot_aktif:
 		return
-		
-	if GameState and GameState.data_packet >= biaya:
-		GameState.pakai_packet(biaya)
-		panggil_prajurit_diminta.emit(slot_aktif)
+	if GameState and GameState.data_packet >= biaya_firewall:
+		GameState.pakai_packet(biaya_firewall)
+		bangun_firewall_diminta.emit(slot_aktif)
 		tutup()
 	else:
-		_tampilkan_teks_kurang(biaya)
-		if tombol_prajurit:
-			tombol_prajurit.getar()
+		_tampilkan_teks_kurang(biaya_firewall)
+
+func _on_btn_ids_pressed() -> void:
+	if not is_open or not slot_aktif:
+		return
+	if GameState and GameState.data_packet >= biaya_ids:
+		GameState.pakai_packet(biaya_ids)
+		bangun_ids_diminta.emit(slot_aktif)
+		tutup()
+	else:
+		_tampilkan_teks_kurang(biaya_ids)
+
+func _on_btn_upgrade_pressed() -> void:
+	if not tower_aktif or not is_instance_valid(tower_aktif):
+		return
+	if tower_aktif.has_method("upgrade"):
+		if tower_aktif.upgrade():
+			upgrade_tower_diminta.emit(tower_aktif)
+			_perbarui_tampilan_upgrade()
+			tutup()
+		else:
+			var cost = tower_aktif.get_upgrade_cost() if tower_aktif.has_method("get_upgrade_cost") else 20
+			_tampilkan_teks_kurang(cost)
+
+func _on_btn_prajurit_pressed() -> void:
+	if not tower_aktif or not is_instance_valid(tower_aktif):
+		return
+	if not GameState:
+		return
+		
+	# Cek batas maksimal 7 prajurit / wizard per tower
+	if tower_aktif.has_method("can_spawn_prajurit") and not tower_aktif.can_spawn_prajurit():
+		var jlh = tower_aktif.get_jumlah_prajurit_hidup() if tower_aktif.has_method("get_jumlah_prajurit_hidup") else 7
+		_tampilkan_teks_pesan("Kapasitas Penuh (%d/7)!" % jlh, Color(1.0, 0.35, 0.35))
+		_perbarui_tampilan_upgrade()
+		return
+		
+	if GameState.data_packet >= biaya_prajurit:
+		GameState.pakai_packet(biaya_prajurit)
+		spawn_prajurit_diminta.emit(tower_aktif, slot_aktif)
+		_perbarui_tampilan_upgrade()
+	else:
+		_tampilkan_teks_kurang(biaya_prajurit)
+
+func _on_btn_jual_pressed() -> void:
+	if not tower_aktif or not is_instance_valid(tower_aktif):
+		return
+		
+	var refund = maxi(1, int(round(float(tower_aktif.get("cost")) * 0.5)))
+	if GameState and GameState.has_method("tambah_packet"):
+		GameState.tambah_packet(refund)
+		
+	jual_tower_diminta.emit(tower_aktif, slot_aktif)
+	
+	if slot_aktif:
+		slot_aktif.terisi = false
+		slot_aktif.punya_tower = false
+		if "tower_terpasang" in slot_aktif:
+			slot_aktif.tower_terpasang = null
+			
+	tower_aktif.queue_free()
+	tutup()
+
+func _tampilkan_teks_pesan(pesan: String, warna: Color = Color(1.0, 0.35, 0.35)) -> void:
+	if scene_teks_melayang and slot_aktif:
+		var teks = scene_teks_melayang.instantiate() as Node2D
+		teks.global_position = slot_aktif.global_position + Vector2(0, -65)
+		get_tree().current_scene.add_child(teks)
+		if teks.has_method("set_teks"):
+			teks.set_teks(pesan, warna)
 
 func _tampilkan_teks_kurang(biaya: int) -> void:
 	if scene_teks_melayang and slot_aktif:
 		var teks = scene_teks_melayang.instantiate() as Node2D
-		teks.global_position = slot_aktif.global_position + Vector2(0, -45)
+		teks.global_position = slot_aktif.global_position + Vector2(0, -65)
 		get_tree().current_scene.add_child(teks)
 		if teks.has_method("set_teks"):
 			teks.set_teks("Data packet kurang (butuh %d)" % biaya)
+
+func _on_packet_berubah(_pkt: int) -> void:
+	if is_open:
+		if panel_bangun.visible:
+			_perbarui_status_tombol_bangun()
+		elif panel_upgrade.visible:
+			_perbarui_tampilan_upgrade()
+
+func _jepit_posisi_ke_viewport() -> void:
+	var margin_layar = 60.0
+	var batas_kanan = 1280.0 - margin_layar
+	var batas_bawah = 720.0 - margin_layar
+	
+	if global_position.x < margin_layar + 60.0:
+		global_position.x = margin_layar + 60.0
+	elif global_position.x > batas_kanan - 60.0:
+		global_position.x = batas_kanan - 60.0
+		
+	if global_position.y < margin_layar + 30.0:
+		global_position.y = margin_layar + 30.0
+	elif global_position.y > batas_bawah - 30.0:
+		global_position.y = batas_bawah - 30.0
 
 func tutup() -> void:
 	if not is_open:
 		return
 	is_open = false
-	if palu_tengah:
-		palu_tengah.visible = false
-		
+	
 	var tw = create_tween()
 	tw.set_parallel(true)
 	tw.tween_property(self, "scale", Vector2(0.2, 0.2), 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
@@ -232,6 +309,7 @@ func tutup() -> void:
 	tw.chain().tween_callback(func():
 		hide()
 		slot_aktif = null
+		tower_aktif = null
 		menu_ditutup.emit()
 	)
 
@@ -247,16 +325,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	if diklik:
 		var mouse_g = get_global_mouse_position()
-		# Cek apakah tap di dalam salah satu tombol yang aktif (termasuk papan harga)
-		var kena_tombol = false
-		for btn in [tombol_tower, tombol_prajurit]:
-			if btn and btn.visible:
-				var rect = Rect2(btn.global_position, btn.size)
-				if rect.has_point(mouse_g):
-					kena_tombol = true
-					break
-					
-		if not kena_tombol:
-			# Jika tap di luar bantalan yang sama, tutup menu
-			if slot_aktif and mouse_g.distance_to(slot_aktif.global_position) > 45.0:
-				tutup()
+		if mouse_g.distance_to(global_position) > 150.0:
+			tutup()

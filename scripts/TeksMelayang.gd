@@ -10,12 +10,16 @@ func _ready() -> void:
 	tw.tween_property(self, "modulate:a", 0.0, 1.0).set_ease(Tween.EASE_IN)
 	tw.chain().tween_callback(queue_free)
 
-func set_teks(teks: String) -> void:
+func set_teks(teks: String, warna: Color = Color.WHITE) -> void:
 	if label:
 		label.text = teks
+		if warna != Color.WHITE:
+			label.add_theme_color_override("font_color", warna)
 	else:
-		call_deferred("_set_teks_deferred", teks)
+		call_deferred("_set_teks_deferred", teks, warna)
 
-func _set_teks_deferred(teks: String) -> void:
+func _set_teks_deferred(teks: String, warna: Color = Color.WHITE) -> void:
 	if label:
 		label.text = teks
+		if warna != Color.WHITE:
+			label.add_theme_color_override("font_color", warna)

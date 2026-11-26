@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://b5v1ox8q7d2mw"]
+
+[ext_resource type="Script" path="res://scripts/DialogBox.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog_panel"]
+bg_color = Color(0.03, 0.07, 0.12, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0.85, 1, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0.6, 0.9, 0.35)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avatar_box"]
+bg_color = Color(0.02, 0.04, 0.08, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8, 0.95, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_lanjut"]
+bg_color = Color(0, 0.45, 0.65, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_lewati"]
+bg_color = Color(0.12, 0.15, 0.2, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.6, 0.7, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DialogBox" type="CanvasLayer"]
+process_mode = 3
+layer = 85
+script = ExtResource("1_script")
+
+[node name="Vignette" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.03, 0.06, 0.45)
+
+[node name="PusatBawah" type="CenterContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -240.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PanelDialog" type="PanelContainer" parent="PusatBawah"]
+custom_minimum_size = Vector2(1040, 205)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialog_panel")
+
+[node name="Margin" type="MarginContainer" parent="PusatBawah/PanelDialog"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="HBoxUtama" type="HBoxContainer" parent="PusatBawah/PanelDialog/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="AvatarBox" type="PanelContainer" parent="PusatBawah/PanelDialog/Margin/HBoxUtama"]
+custom_minimum_size = Vector2(136, 136)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_avatar_box")
+
+[node name="AvatarTokoh" type="TextureRect" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/AvatarBox"]
+texture_filter = 4
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxKonten" type="VBoxContainer" parent="PusatBawah/PanelDialog/Margin/HBoxUtama"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="HBoxHeader" type="HBoxContainer" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LabelNamaTokoh" type="Label" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten/HBoxHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.2, 0.3, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "Nama Tokoh"
+
+[node name="LabelRoleTokoh" type="Label" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten/HBoxHeader"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.7, 0.85, 0.95, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "[ Network Security Lead ]"
+
+[node name="Spacer" type="Control" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten/HBoxHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LabelIndikator" type="Label" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten/HBoxHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.85, 1, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "1 / 9"
+
+[node name="GarisPemisah" type="ColorRect" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0, 0.8, 1, 0.45)
+
+[node name="TextDialog" type="RichTextLabel" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.95, 0.98, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "Teks dialog percakapan akan muncul di sini..."
+scroll_active = false
+
+[node name="HBoxBawah" type="HBoxContainer" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LabelPetunjuk" type="Label" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten/HBoxBawah"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.7, 0.8, 0.75)
+theme_override_font_sizes/font_size = 12
+text = "⌨️ [SPASI / ENTER] Lanjut   |   [ESC] Lewati"
+
+[node name="Spacer" type="Control" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten/HBoxBawah"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TombolLewati" type="Button" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten/HBoxBawah"]
+custom_minimum_size = Vector2(90, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 0.8)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_lewati")
+text = "LEWATI"
+
+[node name="TombolLanjut" type="Button" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten/HBoxBawah"]
+custom_minimum_size = Vector2(105, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_lanjut")
+text = "LANJUT ▶"

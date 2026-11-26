@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objek/enemy/WaveManager.gd" id="1_wave"]
+
+[node name="WaveManager" type="Node"]
+script = ExtResource("1_wave")
+enemies_per_wave = 10
+spawn_interval = 1.0
+spawn_mode = 0

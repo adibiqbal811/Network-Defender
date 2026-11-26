@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objek/soldier/Wizard.gd" id="1_wiz"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_wizard.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wizard"]
+radius = 16.0
+
+[node name="Wizard" type="CharacterBody2D"]
+z_index = 11
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_wiz")
+wizard_name = "Fire Wizard"
+max_hp = 100
+attack_damage = 25
+attack_cooldown = 1.1
+move_speed = 90.0
+guard_radius = 190.0
+attack_range = 175.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("CircleShape2D_wizard")
+
+[node name="TitikSasaran" type="Marker2D" parent="."]
+position = Vector2(0, -22)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.55, 0.55)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -32)
+
+[node name="BarHP" type="Node2D" parent="."]
+position = Vector2(0, -56)
+
+[node name="Latar" type="ColorRect" parent="BarHP"]
+offset_left = -14.0
+offset_right = 14.0
+offset_bottom = 3.0
+color = Color(0.15, 0.15, 0.15, 0.85)
+
+[node name="Isi" type="ColorRect" parent="BarHP"]
+offset_left = -14.0
+offset_right = 14.0
+offset_bottom = 3.0
+color = Color(1, 0.6, 0.1, 0.9)
+
+[node name="LabelNama" type="Label" parent="."]
+offset_left = -40.0
+offset_top = -72.0
+offset_right = 40.0
+offset_bottom = -54.0
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(1, 0.8, 0.4, 0.9)
+text = "Fire Wizard"
+horizontal_alignment = 1
+vertical_alignment = 1

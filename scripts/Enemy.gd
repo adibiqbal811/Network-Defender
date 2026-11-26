@@ -301,17 +301,8 @@ func terima_damage(jumlah: int) -> void:
 	hp -= jumlah
 	perbarui_bar_hp()
 	
-	var tw = create_tween()
-	tw.tween_property(sprite, "modulate", Color(2.5, 2.5, 2.5, 1.0), 0.05)
-	tw.tween_property(sprite, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.05)
-	
 	if hp <= 0:
 		mati()
-	else:
-		if waktu_cd_hurt <= 0.0 and sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("hurt"):
-			waktu_cd_hurt = 0.8
-			sprite.speed_scale = 1.0
-			sprite.play("hurt")
 
 func mati() -> void:
 	status = Status.MATI

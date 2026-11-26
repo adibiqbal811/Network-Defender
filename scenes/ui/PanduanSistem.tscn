@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://dg82ks8qw4e1x"]
+
+[ext_resource type="Script" path="res://scripts/PanduanSistem.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.03, 0.07, 0.12, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0.88, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0.7, 1, 0.35)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_btn"]
+bg_color = Color(0.06, 0.15, 0.22, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.75, 0.95, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sprite_frame"]
+bg_color = Color(0.02, 0.04, 0.08, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.8, 1, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_next"]
+bg_color = Color(0, 0.45, 0.65, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0.8, 1, 0.5)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_prev"]
+bg_color = Color(0.08, 0.18, 0.25, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.7, 0.85, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_skip"]
+bg_color = Color(0.12, 0.15, 0.2, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.6, 0.7, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="PanduanSistem" type="CanvasLayer"]
+process_mode = 3
+layer = 95
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.03, 0.06, 0.68)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(920, 540)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/DialogPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterContainer/DialogPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopHBox" type="HBoxContainer" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LabelKategori" type="Label" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/TopHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.9, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "● TOWER PERTAHANAN"
+
+[node name="SpacerLeft" type="Control" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/TopHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxTabs" type="HBoxContainer" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/TopHBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TabTower" type="Button" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/TopHBox/HBoxTabs"]
+custom_minimum_size = Vector2(100, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_btn")
+text = "🛡️ TOWER"
+
+[node name="TabPasukan" type="Button" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/TopHBox/HBoxTabs"]
+custom_minimum_size = Vector2(100, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_btn")
+text = "⚔️ PASUKAN"
+
+[node name="TabMusuh" type="Button" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/TopHBox/HBoxTabs"]
+custom_minimum_size = Vector2(100, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_btn")
+text = "⚠️ ANCAMAN"
+
+[node name="SpacerRight" type="Control" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/TopHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ProgressLabel" type="Label" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/TopHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.85, 1, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "1 / 7"
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.95, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.2, 0.35, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "PANDUAN SISTEM: TOWER FIREWALL"
+
+[node name="DividerTop" type="ColorRect" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0, 0.85, 1, 0.4)
+
+[node name="ContentHBox" type="HBoxContainer" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+
+[node name="VisualPanel" type="PanelContainer" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sprite_frame")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox/VisualPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="UnitSprite" type="TextureRect" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox/VisualPanel/VBox"]
+texture_filter = 4
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UnitNameLabel" type="Label" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 17
+text = "Nama Unit"
+horizontal_alignment = 1
+
+[node name="VisualCaption" type="Label" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.75, 0.9, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Caption Role Unit"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="InformationVBox" type="VBoxContainer" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="DescriptionText" type="RichTextLabel" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox/InformationVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+text = "Deskripsi edukasi keamanan siber dan kemampuan operasional unit."
+scroll_active = false
+
+[node name="StatsTitle" type="Label" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox/InformationVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.85, 1, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "SPESIFIKASI & STATISTIK TEKNIS"
+
+[node name="StatsDivider" type="ColorRect" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox/InformationVBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0, 0.85, 1, 0.3)
+
+[node name="StatsContainer" type="VBoxContainer" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox/InformationVBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DividerBottom" type="ColorRect" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0, 0.8, 1, 0.35)
+
+[node name="ButtonsHBox" type="HBoxContainer" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LabelPetunjuk" type="Label" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ButtonsHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.7, 0.8, 0.75)
+theme_override_font_sizes/font_size = 11
+text = "⌨️ [SPASI / ENTER] Lanjut   |   [PANAH] Geser   |   [ESC] Mulai"
+
+[node name="Spacer" type="Control" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ButtonsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PrevButton" type="Button" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ButtonsHBox"]
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_prev")
+text = "◀ SEBELUMNYA"
+
+[node name="SkipButton" type="Button" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ButtonsHBox"]
+custom_minimum_size = Vector2(130, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_skip")
+text = "LEWATI PANDUAN"
+
+[node name="NextButton" type="Button" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ButtonsHBox"]
+custom_minimum_size = Vector2(165, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_next")
+text = "LANJUT ▶"

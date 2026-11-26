@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <linearGradient id="trophyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="25%" stop-color="#FFD54F"/>
+      <stop offset="65%" stop-color="#FFA000"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="cupInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="baseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="100%" stop-color="#212121"/>
+    </linearGradient>
+    <filter id="trophyGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <!-- Handles -->
+  <path d="M 22 24 C 10 24 10 50 26 54 L 28 46 C 18 44 18 30 25 30 Z" fill="url(#trophyGrad)" stroke="#FFA000" stroke-width="1.5"/>
+  <path d="M 74 24 C 86 24 86 50 70 54 L 68 46 C 78 44 78 30 71 30 Z" fill="url(#trophyGrad)" stroke="#FFA000" stroke-width="1.5"/>
+  <!-- Main Cup -->
+  <path d="M 24 16 L 72 16 C 72 44 58 58 48 58 C 38 58 24 44 24 16 Z" fill="url(#cupInner)" stroke="#FFD54F" stroke-width="2" filter="url(#trophyGlow)"/>
+  <!-- Cup Rim -->
+  <ellipse cx="48" cy="16" rx="24" ry="5" fill="#FFF59D" stroke="#FFA000" stroke-width="1.5"/>
+  <!-- Stem -->
+  <path d="M 44 56 L 52 56 L 54 72 L 42 72 Z" fill="url(#trophyGrad)" stroke="#FF8F00" stroke-width="1.5"/>
+  <!-- Node ring -->
+  <ellipse cx="48" cy="64" rx="8" ry="3" fill="#FFE082"/>
+  <!-- Base -->
+  <path d="M 32 72 L 64 72 L 68 84 L 28 84 Z" fill="url(#baseGrad)" stroke="#00BCD4" stroke-width="1.5"/>
+  <!-- Star on cup -->
+  <path d="M 48 26 L 50.5 32 L 56 32.5 L 52 36 L 53 41.5 L 48 38.5 L 43 41.5 L 44 36 L 40 32.5 L 45.5 32 Z" fill="#FFFFFF" opacity="0.9"/>
+</svg>

@@ -1,0 +1,370 @@
+[gd_scene format=3 uid="uid://d3yq8wv7rblm5"]
+
+[ext_resource type="Script" path="res://scripts/LevelSelect.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/main menu/2.jpeg" id="2_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card1_normal"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0.85, 1, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0.6, 0.9, 0.3)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card1_hover"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0.95, 1, 0.85)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_locked_normal"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.4, 0.2, 0.3)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_locked_hover"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.5, 0.2, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(1, 0.4, 0.1, 0.6)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_open"]
+bg_color = Color(0.02, 0.12, 0.18, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.9, 1, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_locked"]
+bg_color = Color(0.12, 0.06, 0.02, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.5, 0.2, 0.7)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.04, 0.08, 0.14, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.45, 0.2, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(1, 0.25, 0, 0.4)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_kembali_normal"]
+bg_color = Color(0.03, 0.09, 0.14, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0.9, 0.95, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0.6, 0.8, 0.35)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_kembali_hover"]
+bg_color = Color(0.05, 0.22, 0.32, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0.95, 1, 0.8)
+shadow_size = 8
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AreaKartu" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TombolLevel1" type="Button" parent="AreaKartu"]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 172.0
+offset_right = 485.0
+offset_bottom = 492.0
+focus_neighbor_right = NodePath("../TombolLevel2")
+focus_neighbor_bottom = NodePath("../../TombolKembali")
+focus_next = NodePath("../TombolLevel2")
+focus_previous = NodePath("../../TombolKembali")
+theme_override_styles/normal = SubResource("StyleBoxFlat_card1_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card1_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_card1_hover")
+flat = true
+
+[node name="Badge" type="PanelContainer" parent="AreaKartu/TombolLevel1"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -85.0
+offset_top = -54.0
+offset_right = 85.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_open")
+
+[node name="VBox" type="VBoxContainer" parent="AreaKartu/TombolLevel1/Badge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="LabelLevel" type="Label" parent="AreaKartu/TombolLevel1/Badge/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.3, 0.5, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "LEVEL 1"
+horizontal_alignment = 1
+
+[node name="LabelNama" type="Label" parent="AreaKartu/TombolLevel1/Badge/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 11
+text = "ICE FOREST"
+horizontal_alignment = 1
+
+[node name="TombolLevel2" type="Button" parent="AreaKartu"]
+layout_mode = 0
+offset_left = 531.0
+offset_top = 172.0
+offset_right = 749.0
+offset_bottom = 492.0
+focus_neighbor_left = NodePath("../TombolLevel1")
+focus_neighbor_right = NodePath("../TombolLevel3")
+focus_neighbor_bottom = NodePath("../../TombolKembali")
+focus_next = NodePath("../TombolLevel3")
+focus_previous = NodePath("../TombolLevel1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_card_locked_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_locked_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_card_locked_hover")
+flat = true
+
+[node name="Badge" type="PanelContainer" parent="AreaKartu/TombolLevel2"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -85.0
+offset_top = -54.0
+offset_right = 85.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_locked")
+
+[node name="VBox" type="VBoxContainer" parent="AreaKartu/TombolLevel2/Badge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="LabelLevel" type="Label" parent="AreaKartu/TombolLevel2/Badge/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.1, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "🔒 LEVEL 2"
+horizontal_alignment = 1
+
+[node name="LabelNama" type="Label" parent="AreaKartu/TombolLevel2/Badge/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.7, 0.6, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "TERKUNCI"
+horizontal_alignment = 1
+
+[node name="TombolLevel3" type="Button" parent="AreaKartu"]
+layout_mode = 0
+offset_left = 796.0
+offset_top = 172.0
+offset_right = 1014.0
+offset_bottom = 492.0
+focus_neighbor_left = NodePath("../TombolLevel2")
+focus_neighbor_bottom = NodePath("../../TombolKembali")
+focus_next = NodePath("../../TombolKembali")
+focus_previous = NodePath("../TombolLevel2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_card_locked_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_locked_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_card_locked_hover")
+flat = true
+
+[node name="Badge" type="PanelContainer" parent="AreaKartu/TombolLevel3"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -85.0
+offset_top = -54.0
+offset_right = 85.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_locked")
+
+[node name="VBox" type="VBoxContainer" parent="AreaKartu/TombolLevel3/Badge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="LabelLevel" type="Label" parent="AreaKartu/TombolLevel3/Badge/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.1, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "🔒 LEVEL 3"
+horizontal_alignment = 1
+
+[node name="LabelNama" type="Label" parent="AreaKartu/TombolLevel3/Badge/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.7, 0.6, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "TERKUNCI"
+horizontal_alignment = 1
+
+[node name="LabelToast" type="Label" parent="."]
+visible = false
+z_index = 10
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -182.0
+offset_right = 310.0
+offset_bottom = -142.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_toast")
+text = "🔒 LEVEL MASIH TERKUNCI!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TombolKembali" type="Button" parent="."]
+custom_minimum_size = Vector2(228, 46)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -114.0
+offset_top = -131.0
+offset_right = 114.0
+offset_bottom = -85.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_neighbor_top = NodePath("../AreaKartu/TombolLevel1")
+focus_next = NodePath("../AreaKartu/TombolLevel1")
+focus_previous = NodePath("../AreaKartu/TombolLevel3")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.4, 0.5, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_kembali_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_kembali_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_kembali_hover")
+text = "◀  KEMBALI"

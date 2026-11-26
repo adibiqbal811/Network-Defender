@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/objek/enemy/boss/EnemyBoss.gd" id="1_boss"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_boss.tres" id="2_frames_boss"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_boss"]
+radius = 32.0
+
+[node name="EnemyBoss" type="PathFollow2D"]
+rotates = false
+loop = false
+script = ExtResource("1_boss")
+attack_type = "MAMA_PISHING_ANTI"
+enemy_type = "MAMA_PISHING_ANTI"
+max_hp = 3000
+speed = 26.0
+damage_to_server = 5
+melee_damage = 45
+reward_packet = 50
+display_height = 80.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("CircleShape2D_boss")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+scale = Vector2(1.25, 1.25)
+sprite_frames = ExtResource("2_frames_boss")
+animation = &"walk"
+autoplay = "walk"
+offset = Vector2(0, -40)
+
+[node name="BarHP" type="Node2D" parent="."]
+position = Vector2(0, -82)
+
+[node name="Latar" type="ColorRect" parent="BarHP"]
+offset_left = -27.0
+offset_right = 27.0
+offset_bottom = 5.0
+color = Color(0.1, 0.1, 0.1, 0.9)
+
+[node name="Isi" type="ColorRect" parent="BarHP"]
+offset_left = -27.0
+offset_right = 27.0
+offset_bottom = 5.0
+color = Color(0.9, 0.2, 0.2, 0.95)
+
+[node name="LabelNama" type="Label" parent="."]
+offset_left = -70.0
+offset_top = -104.0
+offset_right = 70.0
+offset_bottom = -84.0
+theme_override_colors/font_color = Color(1, 0.25, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "★ MAMA PISHING ANTI ★"
+horizontal_alignment = 1
+vertical_alignment = 1

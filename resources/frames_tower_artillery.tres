@@ -1,0 +1,36 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/24.png" id="1_tex24"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/25.png" id="2_tex25"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/26.png" id="3_tex26"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tex24")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tex24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tex25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tex26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tex25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_tex24")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 8.0
+}]

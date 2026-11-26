@@ -1,32 +1,365 @@
-[gd_scene format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/MenuSlot.gd" id="1_v0pij"]
-[ext_resource type="Texture2D" path="res://resources/menu/palu_tengah.png" id="2_sg3mx"]
-[ext_resource type="PackedScene" path="res://scenes/ui/TombolPilihan.tscn" id="3_hx37f"]
-[ext_resource type="Script" path="res://scripts/TombolPilihan.gd" id="4_yulpk"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/3.png" id="2_fw_tex"]
+[ext_resource type="Texture2D" path="res://assets/tower-baru/PNG/12.png" id="3_ids_tex"]
 
-[node name="MenuSlot" type="Node2D" unique_id=1650919036]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_main"]
+bg_color = Color(0.1, 0.08, 0.07, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.68, 0.25, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_fw"]
+bg_color = Color(0.18, 0.12, 0.1, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.5, 0.31, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_ids"]
+bg_color = Color(0.14, 0.12, 0.2, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.65, 0.5, 0.9, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+bg_color = Color(0.12, 0.08, 0.06, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.65, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_wood"]
+bg_color = Color(0.2, 0.14, 0.1, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.65, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_soldier"]
+bg_color = Color(0.12, 0.2, 0.26, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.85, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 3
+
+[node name="MenuSlot" type="Node2D"]
+z_index = 35
 script = ExtResource("1_v0pij")
 
-[node name="PaluTengah" type="Sprite2D" parent="." unique_id=234745028]
-texture_filter = 1
-scale = Vector2(0.38, 0.38)
-texture = ExtResource("2_sg3mx")
-
-[node name="TombolTower" type="Control" parent="." unique_id=1108762817 instance=ExtResource("3_hx37f")]
-custom_minimum_size = Vector2(64, 72)
+[node name="PanelBangun" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 64.0
-offset_bottom = 72.0
-pivot_offset = Vector2(32, 36)
-script = ExtResource("4_yulpk")
+offset_left = -135.0
+offset_top = -90.0
+offset_right = 135.0
+offset_bottom = 85.0
+mouse_filter = 1
 
-[node name="TombolPrajurit" type="Control" parent="." unique_id=308686450 instance=ExtResource("3_hx37f")]
-custom_minimum_size = Vector2(64, 72)
+[node name="Background" type="Panel" parent="PanelBangun"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_main")
+
+[node name="LabelJudul" type="Label" parent="PanelBangun"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 6.0
+offset_bottom = 26.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "⚔️ PILIH TOWER PERTAHANAN ⚔️"
+horizontal_alignment = 1
+
+[node name="HBoxPilihan" type="HBoxContainer" parent="PanelBangun"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 12.0
+offset_top = -58.0
+offset_right = -12.0
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="TombolFirewall" type="Button" parent="PanelBangun/HBoxPilihan"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_card_fw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_fw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_fw")
+
+[node name="Icon" type="TextureRect" parent="PanelBangun/HBoxPilihan/TombolFirewall"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 4.0
+offset_bottom = 54.0
+grow_horizontal = 2
+texture = ExtResource("2_fw_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelNama" type="Label" parent="PanelBangun/HBoxPilihan/TombolFirewall"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 56.0
+offset_bottom = 76.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.65, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "FIREWALL"
+horizontal_alignment = 1
+
+[node name="BadgeHarga" type="Panel" parent="PanelBangun/HBoxPilihan/TombolFirewall"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -24.0
+offset_right = -14.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="LabelHarga" type="Label" parent="PanelBangun/HBoxPilihan/TombolFirewall/BadgeHarga"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 11
+text = "🪙 5 Packet"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TombolIDS" type="Button" parent="PanelBangun/HBoxPilihan"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_card_ids")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_ids")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_ids")
+
+[node name="Icon" type="TextureRect" parent="PanelBangun/HBoxPilihan/TombolIDS"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 4.0
+offset_bottom = 54.0
+grow_horizontal = 2
+texture = ExtResource("3_ids_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelNama" type="Label" parent="PanelBangun/HBoxPilihan/TombolIDS"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 56.0
+offset_bottom = 76.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.85, 0.75, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "Antivirus"
+horizontal_alignment = 1
+
+[node name="BadgeHarga" type="Panel" parent="PanelBangun/HBoxPilihan/TombolIDS"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -24.0
+offset_right = -14.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="LabelHarga" type="Label" parent="PanelBangun/HBoxPilihan/TombolIDS/BadgeHarga"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 11
+text = "🪙 5 Packet"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TombolBatal" type="Button" parent="PanelBangun"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 85.0
+offset_top = -28.0
+offset_right = -85.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_wood")
+text = "✕ Batal"
+
+[node name="PanelUpgrade" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_right = 64.0
+offset_left = -120.0
+offset_top = -98.0
+offset_right = 120.0
+offset_bottom = 98.0
+mouse_filter = 1
+
+[node name="Background" type="Panel" parent="PanelUpgrade"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_main")
+
+[node name="LabelJudulTower" type="Label" parent="PanelUpgrade"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 30.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "FIREWALL (LEVEL 1)"
+horizontal_alignment = 1
+
+[node name="TombolUpgrade" type="Button" parent="PanelUpgrade"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 34.0
+offset_right = -10.0
 offset_bottom = 72.0
-pivot_offset = Vector2(32, 36)
-script = ExtResource("4_yulpk")
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.3, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_wood")
+text = "▲ UPGRADE (Lv. 2) [20]"
+
+[node name="TombolPrajurit" type="Button" parent="PanelUpgrade"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 78.0
+offset_right = -10.0
+offset_bottom = 116.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.4, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_soldier")
+text = "🛡️ REKRUT GUARD (0/7) [1]"
+
+[node name="HBoxBawah" type="HBoxContainer" parent="PanelUpgrade"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -36.0
+offset_right = -12.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="TombolJual" type="Button" parent="PanelUpgrade/HBoxBawah"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_wood")
+text = "JUAL (+2)"
+
+[node name="TombolTutup" type="Button" parent="PanelUpgrade/HBoxBawah"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_wood")
+text = "TUTUP"

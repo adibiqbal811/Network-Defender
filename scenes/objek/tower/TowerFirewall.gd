@@ -1,0 +1,2 @@
+class_name TowerFirewallAlias
+extends TowerFirewall

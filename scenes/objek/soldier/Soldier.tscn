@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objek/soldier/Soldier.gd" id="1_soldier"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_soldier.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_soldier"]
+radius = 16.0
+
+[node name="Soldier" type="CharacterBody2D"]
+z_index = 11
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_soldier")
+soldier_name = "Cyber Guard"
+max_hp = 150
+attack_damage = 20
+attack_cooldown = 1.0
+move_speed = 95.0
+guard_radius = 190.0
+attack_range = 160.0
+respawn_duration = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("CircleShape2D_soldier")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -32)
+
+[node name="BarHP" type="Node2D" parent="."]
+position = Vector2(0, -56)
+
+[node name="Latar" type="ColorRect" parent="BarHP"]
+offset_left = -14.0
+offset_right = 14.0
+offset_bottom = 3.0
+color = Color(0.15, 0.15, 0.15, 0.85)
+
+[node name="Isi" type="ColorRect" parent="BarHP"]
+offset_left = -14.0
+offset_right = 14.0
+offset_bottom = 3.0
+color = Color(0.2, 0.9, 0.3, 0.9)
+
+[node name="LabelNama" type="Label" parent="."]
+offset_left = -40.0
+offset_top = -72.0
+offset_right = 40.0
+offset_bottom = -54.0
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.8, 1, 0.85, 0.9)
+text = "Cyber Guard"
+horizontal_alignment = 1
+vertical_alignment = 1

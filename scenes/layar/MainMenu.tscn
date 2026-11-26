@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://cg060v1c7kly8"]
+
+[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_menu_script"]
+[ext_resource type="Texture2D" path="res://assets/main menu/1.jpeg" id="2_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.03, 0.09, 0.14, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0.9, 0.95, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0.6, 0.8, 0.35)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.05, 0.22, 0.32, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0.95, 1, 0.8)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0, 0.45, 0.65, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_focus"]
+bg_color = Color(0.04, 0.16, 0.24, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0.9, 1, 0.65)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_about_panel"]
+bg_color = Color(0.04, 0.08, 0.14, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0.9, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0.8, 1, 0.35)
+shadow_size = 14
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MenuTombol" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -190.0
+offset_right = 125.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="TombolStart" type="Button" parent="MenuTombol"]
+custom_minimum_size = Vector2(250, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../TombolAbout")
+focus_neighbor_bottom = NodePath("../TombolAbout")
+focus_next = NodePath("../TombolAbout")
+focus_previous = NodePath("../TombolAbout")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.85, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.4, 0.5, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
+text = "START"
+
+[node name="TombolAbout" type="Button" parent="MenuTombol"]
+custom_minimum_size = Vector2(250, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../TombolStart")
+focus_neighbor_bottom = NodePath("../TombolStart")
+focus_next = NodePath("../TombolStart")
+focus_previous = NodePath("../TombolStart")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.85, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.4, 0.5, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
+text = "ABOUT"
+
+[node name="PanelAbout" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="PanelAbout"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="CardContainer" type="PanelContainer" parent="PanelAbout"]
+custom_minimum_size = Vector2(620, 420)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -210.0
+offset_right = 310.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_about_panel")
+
+[node name="Margin" type="MarginContainer" parent="PanelAbout/CardContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="PanelAbout/CardContainer/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="JudulAbout" type="Label" parent="PanelAbout/CardContainer/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.8, 0, 0.8, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "★ NETWORK DEFENDER ★"
+horizontal_alignment = 1
+
+[node name="SubjudulAbout" type="Label" parent="PanelAbout/CardContainer/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "THE LAST BASTION — Versi 1.0"
+horizontal_alignment = 1
+
+[node name="GarisPemisah" type="ColorRect" parent="PanelAbout/CardContainer/Margin/VBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+color = Color(0, 0.8, 0.9, 0.6)
+
+[node name="Deskripsi" type="RichTextLabel" parent="PanelAbout/CardContainer/Margin/VBox"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+theme_override_colors/default_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "[b]Konteks Misi:[/b]
+Server Sentral berada di bawah ancaman invasi siber masif (Phishing, DDoS, Malware, Mama Pishing Anti). Sebagai Network Defense Commander, bangun menara pertahanan Firewall & Antivirus IDS/IPS, serta kerahkan Cyber Guard dan Fire Wizard untuk melindungi integritas sistem!
+
+[b]Fitur Pertahanan:[/b]
+• [color=#00e5ff]Tower Firewall[/color]: Menembakkan proyektil anti-intrusi & kerahkan Cyber Guard.
+• [color=#ffaa00]Tower Antivirus[/color]: Ledakan artileri area & panggil Fire Wizard sihir api proaktif.
+• [color=#00ff88]Sistem Ekonomi[/color]: Ambil Data Packet dari musuh untuk upgrade benteng pertahanan."
+
+[node name="Kontrol" type="Label" parent="PanelAbout/CardContainer/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "🎮 Navigasi: Mouse / Sentuh  |  ⌨️ Keyboard: Panah Atas/Bawah & Enter / Spasi"
+horizontal_alignment = 1
+
+[node name="TombolTutupAbout" type="Button" parent="PanelAbout/CardContainer/Margin/VBox"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.4, 0.5, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
+text = "TUTUP"
