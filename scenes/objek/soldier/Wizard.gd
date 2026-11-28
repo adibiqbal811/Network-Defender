@@ -35,6 +35,12 @@ signal hp_changed(current: int, total: int)
 var current_hp: int = 100
 var current_state: State = State.IDLE
 var home_position: Vector2 = Vector2.ZERO
+var GameState: Node:
+	get:
+		if is_inside_tree() and get_tree() and get_tree().root:
+			return get_tree().root.get_node_or_null("GameState")
+		return null
+
 var target_enemy: Node2D = null
 var can_attack: bool = true
 var sudah_di_jalur: bool = false # Hanya bisa menyerang ketika sudah berada di jalur!
@@ -219,8 +225,8 @@ func scan_enemy_in_guard_area() -> Node2D:
 		if not node or not is_instance_valid(node) or is_enemy_dead(node):
 			continue
 			
-		# Jangan mendeteksi musuh di jalur seberang yang terhalang pohon / beda jalur vertikal
-		if abs(node.global_position.y - home_position.y) > 75.0:
+		# Jangan mendeteksi musuh di jalur seberang yang terhalang pohon / beda jalur vertikal (khusus Level 1)
+		if GameState and GameState.level_saat_ini == 1 and abs(node.global_position.y - home_position.y) > 75.0:
 			continue
 			
 		var dist_pos = home_position.distance_to(node.global_position)
@@ -273,6 +279,10 @@ func perform_magic_attack() -> void:
 						
 					if fb.has_method("setup"):
 						fb.setup(target_enemy, attack_damage)
+						
+					var am = get_tree().root.get_node_or_null("AudioManager") if is_inside_tree() else null
+					if am and am.has_method("putar_sfx_fire_wizard"):
+						am.putar_sfx_fire_wizard()
 		)
 
 func take_damage(amount: int) -> void:

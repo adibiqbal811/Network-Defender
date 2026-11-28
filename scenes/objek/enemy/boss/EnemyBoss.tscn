@@ -12,10 +12,10 @@ loop = false
 script = ExtResource("1_boss")
 attack_type = "MAMA_PISHING_ANTI"
 enemy_type = "MAMA_PISHING_ANTI"
-max_hp = 3000
-speed = 26.0
+max_hp = 4000
+speed = 22.0
 damage_to_server = 5
-melee_damage = 45
+melee_damage = 160
 reward_packet = 50
 display_height = 80.0
 

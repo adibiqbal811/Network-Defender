@@ -8,7 +8,7 @@ extends PathFollow2D
 # --- EXPORT VARIABLES ---
 @export var attack_type: String = "PHISHING" # "PHISHING" atau "DDOS"
 @export var enemy_type: String = "PHISHING"
-@export var max_hp: int = 100
+@export var max_hp: int = 200
 @export var speed: float = 45.0 # piksel per detik (dioptimalkan lebih lambat & pas)
 @export var damage_to_server: int = 1
 @export var melee_damage: int = 10 # Scaling sesuai wave (Wave 1: 10, Wave 2: 20, Wave 3: 40, Wave 4: 60, Wave 5: 80)
@@ -330,6 +330,7 @@ func attack_soldier(soldier: Node2D) -> void:
 				break
 				
 	# Seluruh musuh menyerang jarak dekat (melee fisik)
+	putar_suara_serang()
 	if soldier.has_method("take_damage"):
 		soldier.take_damage(melee_damage)
 	elif soldier.has_method("terima_damage"):
@@ -349,8 +350,23 @@ func attack_target_tower(tower: Node2D) -> void:
 				sprite.play(a_name)
 				break
 				
+	putar_suara_serang()
 	if tower.has_method("take_damage"):
 		tower.take_damage(melee_damage)
+
+func putar_suara_serang() -> void:
+	var am = get_tree().root.get_node_or_null("AudioManager") if is_inside_tree() else null
+	if not am:
+		return
+	if self is EnemyBoss:
+		if am.has_method("putar_sfx_enemy_boss"):
+			am.putar_sfx_enemy_boss()
+	elif enemy_type == "DDOS" or attack_type == "DDOS":
+		if am.has_method("putar_sfx_enemy_ddos"):
+			am.putar_sfx_enemy_ddos()
+	else:
+		if am.has_method("putar_sfx_enemy_phishing"):
+			am.putar_sfx_enemy_phishing()
 
 func reach_server() -> void:
 	if is_dead:

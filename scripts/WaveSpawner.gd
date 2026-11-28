@@ -2,11 +2,11 @@ extends Node
 
 ## Pengatur gelombang musuh (Wave System) untuk Network Defender.
 ## - Maksimal 5 Wave.
-## - Wave 1: 15 musuh
-## - Wave 2: 25 musuh
-## - Wave 3: 35 musuh
-## - Wave 4: 45 musuh
-## - Wave 5 (Final Wave): 55 musuh tebal + FINAL BOSS (Mama Pishing Anti)!
+## - Wave 1: 10 musuh
+## - Wave 2: 15 musuh
+## - Wave 3: 20 musuh
+## - Wave 4: 25 musuh
+## - Wave 5 (Final Wave): 29 musuh tebal + FINAL BOSS (Mama Pishing Anti)!
 ## - Setelah Wave 5 & Final Boss dikalahkan -> Kemenangan Total (Victory).
 
 const MAKS_WAVE: int = 5
@@ -19,6 +19,7 @@ const MAKS_WAVE: int = 5
 
 @export var scene_phishing: PackedScene = preload("res://scenes/objek/enemy/EnemyPhishing.tscn")
 @export var scene_ddos: PackedScene = preload("res://scenes/objek/enemy/EnemyDDoS.tscn")
+@export var scene_malware: PackedScene = preload("res://scenes/objek/enemy/EnemyMalware.tscn")
 @export var scene_boss: PackedScene = preload("res://scenes/objek/enemy/boss/EnemyBoss.tscn")
 
 # Signals
@@ -48,6 +49,14 @@ var sedang_berjalan: bool = false
 var sedang_spawning: bool = false
 var stop_spawning: bool = false
 var node_jalur: Path2D = null
+var daftar_jalur: Array[Path2D] = []
+
+# Sistem Batch Spawning (Rombongan Musuh Bertahap)
+# Musuh keluar berkelompok (misal: 5 musuh -> jeda istirahat -> 6 musuh -> jeda istirahat -> 3 musuh)
+var musuh_di_batch_ini: int = 0
+var target_ukuran_batch: int = 5
+@export var jeda_antar_musuh_batch: float = 1.35 ## Jeda detik antar musuh dalam 1 rombongan
+@export var jeda_istirahat_batch: float = 4.5 ## Jeda detik istirahat antar rombongan
 
 # Sistem Jeda Otomatis Antar Gelombang (Auto Intermission)
 var timer_jeda: Timer = null
@@ -72,8 +81,16 @@ func _ready() -> void:
 
 func _cari_jalur_dan_siapkan() -> void:
 	var nodes = get_tree().get_nodes_in_group("jalur_musuh")
-	if nodes.size() > 0:
+	daftar_jalur.clear()
+	for n in nodes:
+		if n is Path2D and n.curve:
+			daftar_jalur.append(n)
+			
+	if daftar_jalur.size() > 0:
+		node_jalur = daftar_jalur[0]
+	elif nodes.size() > 0:
 		node_jalur = nodes[0] as Path2D
+		daftar_jalur.append(node_jalur)
 	else:
 		printerr("WaveSpawner: Node dengan grup 'jalur_musuh' tidak ditemukan!")
 		return
@@ -92,29 +109,52 @@ func _cari_jalur_dan_siapkan() -> void:
 		mulai_wave()
 
 ## Perhitungan jumlah musuh per wave sesuai balancing:
-## Wave 1: 15 musuh
-## Wave 2: 25 musuh
-## Wave 3: 35 musuh
-## Wave 4: 45 musuh
-## Wave 5: 55 musuh (musuh ke-55 adalah FINAL BOSS)
+## Wave 1: 10 musuh
+## Wave 2: 15 musuh
+## Wave 3: 20 musuh
+## Wave 4: 25 musuh
+## Wave 5: 30 musuh (musuh ke-30 adalah FINAL BOSS)
 func hitung_total_musuh_wave(no_wave: int) -> int:
 	match no_wave:
-		1: return 15
-		2: return 25
-		3: return 35
-		4: return 45
-		5: return 55
-		_: return 15 + (no_wave - 1) * 10
+		1: return 10
+		2: return 15
+		3: return 20
+		4: return 25
+		5: return 30
+		_: return 30
 
-## Skala peningkatan HP musuh: di wave 4 dan 5 bernilai 3x lipat (kelipatan 3) dari base HP
-func get_hp_multiplier_for_wave(no_wave: int) -> float:
+## Skala peningkatan HP musuh per wave (base HP = 100 untuk Phishing & DDoS):
+## Phishing: W1=100, W2=150, W3=200, W4=300, W5=380
+## DDoS:     W1=100, W2=170, W3=200, W4=250, W5=300
+## Malware (base 180) memakai kurva lama: W2=270, W3=360, W4=450, W5=540.
+func get_hp_multiplier_for_wave(no_wave: int, tipe_musuh: String = "") -> float:
+	var clean = tipe_musuh.strip_edges().to_upper()
+	# DDoS memiliki kurva HP sendiri (mulai lebih tebal di wave awal)
+	if clean == "DDOS":
+		match no_wave:
+			1: return 1.0
+			2: return 1.7
+			3: return 2.0
+			4: return 2.5
+			5: return 3.0
+			_: return 3.0
+	# Malware memakai kurva lama (tetap W4=2.5, W5=3.0)
+	if clean == "MALWARE":
+		match no_wave:
+			1: return 1.0
+			2: return 1.5
+			3: return 2.0
+			4: return 2.5
+			5: return 3.0
+			_: return 3.0
+	# Phishing & lainnya (W4=3.0, W5=3.8)
 	match no_wave:
 		1: return 1.0
 		2: return 1.5
 		3: return 2.0
-		4: return 3.0 # Kelipatan 3 dari nyawanya
-		5: return 3.0 # Kelipatan 3 dari nyawanya
-		_: return 3.0
+		4: return 3.0
+		5: return 3.8
+		_: return 3.8
 
 ## Interval antar spawn musuh disesuaikan agar alur permainan mengalir seru dan seimbang
 func get_interval_for_wave(no_wave: int) -> float:
@@ -131,8 +171,18 @@ func siapkan_wave(no: int) -> void:
 	total_musuh_wave_ini = hitung_total_musuh_wave(nomor_wave)
 	musuh_terspawn_wave_ini = 0
 	musuh_aktif_count = 0
+	musuh_di_batch_ini = 0
+	target_ukuran_batch = _hitung_ukuran_batch_berikutnya()
 	wave_siap.emit(nomor_wave)
 	musuh_tersisa_berubah.emit(total_musuh_wave_ini, total_musuh_wave_ini)
+
+func _hitung_ukuran_batch_berikutnya() -> int:
+	var sisa_belum_spawn = total_musuh_wave_ini - musuh_terspawn_wave_ini
+	if sisa_belum_spawn <= 4:
+		return sisa_belum_spawn
+	# Membagi rombongan secara acak bervariasi antara 3 hingga 6 musuh per batch
+	var ukuran = randi_range(3, 6)
+	return mini(ukuran, sisa_belum_spawn)
 
 ## Memulai hitung mundur jeda antar gelombang musuh (Auto Intermission)
 func mulai_jeda_menuju_wave(no_wave: int, durasi_detik: float) -> void:
@@ -192,12 +242,14 @@ func mulai_wave() -> void:
 	sedang_spawning = true
 	musuh_terspawn_wave_ini = 0
 	musuh_aktif_count = 0
+	musuh_di_batch_ini = 0
 	total_musuh_wave_ini = hitung_total_musuh_wave(nomor_wave)
+	target_ukuran_batch = _hitung_ukuran_batch_berikutnya()
 	
 	wave_dimulai.emit(nomor_wave, total_musuh_wave_ini)
 	musuh_tersisa_berubah.emit(total_musuh_wave_ini, total_musuh_wave_ini)
 	
-	timer_spawn.start(0.4)
+	timer_spawn.start(0.5)
 
 func _on_spawn_timer_timeout() -> void:
 	if stop_spawning or not node_jalur:
@@ -205,12 +257,19 @@ func _on_spawn_timer_timeout() -> void:
 		
 	spawn_satu_musuh()
 	musuh_terspawn_wave_ini += 1
+	musuh_di_batch_ini += 1
 	
 	update_musuh_tersisa()
 	
 	if musuh_terspawn_wave_ini < total_musuh_wave_ini and not stop_spawning:
-		var interval = get_interval_for_wave(nomor_wave)
-		timer_spawn.start(interval)
+		# Jika batch saat ini sudah tuntas, berikan jeda istirahat (pause) sebelum batch berikutnya
+		if musuh_di_batch_ini >= target_ukuran_batch:
+			musuh_di_batch_ini = 0
+			target_ukuran_batch = _hitung_ukuran_batch_berikutnya()
+			timer_spawn.start(jeda_istirahat_batch)
+		else:
+			# Masih dalam batch yang sama, spawn dengan interval teratur
+			timer_spawn.start(jeda_antar_musuh_batch)
 	else:
 		sedang_spawning = false
 		timer_spawn.stop()
@@ -219,15 +278,30 @@ func spawn_satu_musuh() -> void:
 	var scene_pilihan: PackedScene = null
 	var is_boss_spawn = false
 	
-	# Pada Wave 5: Musuh terakhir (ke-55) adalah FINAL BOSS!
+	# Pada Wave 5: Musuh terakhir (ke-40) adalah FINAL BOSS!
 	if nomor_wave == 5 and musuh_terspawn_wave_ini == (total_musuh_wave_ini - 1):
 		scene_pilihan = scene_boss
 		is_boss_spawn = true
 	else:
-		if randf() < 0.5:
-			scene_pilihan = scene_phishing
+		var lvl = GameState.level_saat_ini if GameState else 1
+		if lvl >= 2 and nomor_wave >= 2:
+			# Musuh MALWARE hanya keluar di Level 2 mulai Wave 2
+			# Musuh pertama Wave 2 dijamin Malware agar tutorial langsung aktif
+			if nomor_wave == 2 and musuh_terspawn_wave_ini == 0:
+				scene_pilihan = scene_malware
+			else:
+				var r = randf()
+				if r < 0.40:
+					scene_pilihan = scene_malware
+				elif r < 0.70:
+					scene_pilihan = scene_phishing
+				else:
+					scene_pilihan = scene_ddos
 		else:
-			scene_pilihan = scene_ddos
+			if randf() < 0.5:
+				scene_pilihan = scene_phishing
+			else:
+				scene_pilihan = scene_ddos
 		
 	if not scene_pilihan:
 		return
@@ -238,17 +312,25 @@ func spawn_satu_musuh() -> void:
 		
 	# Terapkan penguatan HP musuh seiring wave meningkat
 	if not is_boss_spawn:
-		var hp_mult = get_hp_multiplier_for_wave(nomor_wave)
+		var tipe_musuh = ""
+		if "enemy_type" in musuh:
+			tipe_musuh = str(musuh.enemy_type)
+		elif "attack_type" in musuh:
+			tipe_musuh = str(musuh.attack_type)
+		var hp_mult = get_hp_multiplier_for_wave(nomor_wave, tipe_musuh)
 		if "max_hp" in musuh:
 			musuh.max_hp = int(round(musuh.max_hp * hp_mult))
 			musuh.hp = musuh.max_hp
 		if "wave_level" in musuh:
 			musuh.wave_level = nomor_wave
-		if "melee_damage" in musuh:
-			musuh.melee_damage = 20 * nomor_wave
 			
 	musuh.z_index = 10 if not is_boss_spawn else 12
-	node_jalur.add_child(musuh)
+	var jalur_target: Path2D = node_jalur
+	if is_boss_spawn:
+		jalur_target = daftar_jalur[0] if daftar_jalur.size() > 0 else node_jalur
+	elif daftar_jalur.size() > 1:
+		jalur_target = daftar_jalur[randi() % daftar_jalur.size()]
+	jalur_target.add_child(musuh)
 	
 	musuh_aktif_count += 1
 	musuh.tree_exited.connect(_on_musuh_tree_exited)

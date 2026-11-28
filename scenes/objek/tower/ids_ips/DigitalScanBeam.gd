@@ -19,6 +19,9 @@ func _ready() -> void:
 	tw.tween_property(self, "modulate:a", 0.0, duration)
 	tw.chain().tween_callback(queue_free)
 	
+	if points.size() >= 2 and is_instance_valid(target):
+		set_point_position(1, to_local(target.global_position))
+		
 	if is_instance_valid(target):
 		if target.has_method("take_damage"):
 			target.take_damage(damage)

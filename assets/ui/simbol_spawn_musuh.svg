@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Dark deep void background -->
+    <radialGradient id="portalCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3c0952" />
+      <stop offset="60%" stop-color="#190326" />
+      <stop offset="100%" stop-color="#0a0012" />
+    </radialGradient>
+    
+    <!-- Neon Danger Rim Gradient -->
+    <linearGradient id="neonBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff0055" />
+      <stop offset="50%" stop-color="#d0006f" />
+      <stop offset="100%" stop-color="#7900c4" />
+    </linearGradient>
+
+    <linearGradient id="skullFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="35%" stop-color="#ff70a6" />
+      <stop offset="100%" stop-color="#d0006f" />
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow drop -->
+  <circle cx="32" cy="34" r="27" fill="#000000" opacity="0.5" />
+
+  <!-- Outer Cyber Threat Shield / Disc -->
+  <circle cx="32" cy="32" r="27" fill="url(#portalCore)" stroke="url(#neonBorder)" stroke-width="3" />
+  
+  <!-- Inner Glowing Ring -->
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#ff0055" stroke-width="1.5" stroke-opacity="0.8" />
+  
+  <!-- Outer Directional Pointers / Danger Teeth -->
+  <!-- Top, Right, Bottom, Left -->
+  <polygon points="32,7 28,12 36,12" fill="#ff0055" />
+  <polygon points="57,32 52,28 52,36" fill="#ff0055" />
+  <polygon points="32,57 36,52 28,52" fill="#ff0055" />
+  <polygon points="7,32 12,36 12,28" fill="#ff0055" />
+  
+  <!-- Diagonal Hazard Ticks -->
+  <line x1="17" y1="17" x2="20" y2="20" stroke="#b5179e" stroke-width="2" stroke-linecap="round" />
+  <line x1="47" y1="17" x2="44" y2="20" stroke="#b5179e" stroke-width="2" stroke-linecap="round" />
+  <line x1="17" y1="47" x2="20" y2="44" stroke="#b5179e" stroke-width="2" stroke-linecap="round" />
+  <line x1="47" y1="47" x2="44" y2="44" stroke="#b5179e" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Center Menacing Cyber Skull / Threat Demon Emblem -->
+  <!-- Horns -->
+  <path d="M 22 21 C 18 13 13 15 11 18 C 16 23 20 25 22 25 Z" fill="#ff0055" stroke="#7900c4" stroke-width="1" />
+  <path d="M 42 21 C 46 13 51 15 53 18 C 48 23 44 25 42 25 Z" fill="#ff0055" stroke="#7900c4" stroke-width="1" />
+  
+  <!-- Skull Forehead & Cranium -->
+  <path d="M 22 23 C 22 17 42 17 42 23 C 44 28 44 34 41 38 C 39 40 37 41 37 45 L 27 45 C 27 41 25 40 23 38 C 20 34 20 28 22 23 Z" 
+        fill="url(#skullFill)" stroke="#4a005c" stroke-width="1.5" />
+  
+  <!-- Menacing Angled Eye Sockets -->
+  <polygon points="25,29 30,31 29,36 24,34" fill="#14021e" />
+  <polygon points="39,29 34,31 35,36 40,34" fill="#14021e" />
+  
+  <!-- Glowing Cyan Pupils -->
+  <circle cx="27" cy="32.5" r="1.5" fill="#00f5d4" />
+  <circle cx="37" cy="32.5" r="1.5" fill="#00f5d4" />
+  
+  <!-- Nose cavity -->
+  <polygon points="32,37 31,40 33,40" fill="#14021e" />
+
+  <!-- Fangs / Jaw Teeth -->
+  <path d="M 27 45 L 29 42 L 31 45 L 33 42 L 35 45 L 37 42 L 37 46 L 27 46 Z" fill="#ffffff" stroke="#14021e" stroke-width="0.8" />
+</svg>

@@ -11,8 +11,8 @@ rotates = false
 loop = false
 script = ExtResource("1_phishing")
 enemy_type = "PHISHING"
-max_hp = 80
-speed = 45.0
+max_hp = 100
+speed = 38.0
 display_height = 46.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

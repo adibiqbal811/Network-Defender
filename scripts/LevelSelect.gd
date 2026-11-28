@@ -17,11 +17,11 @@ var GameState: Node:
 			return ml.root.get_node_or_null("GameState")
 		return null
 
-@onready var btn_level_1: Button = find_child("TombolLevel1", true, false)
-@onready var btn_level_2: Button = find_child("TombolLevel2", true, false)
-@onready var btn_level_3: Button = find_child("TombolLevel3", true, false)
-@onready var btn_kembali: Button = find_child("TombolKembali", true, false)
-@onready var label_toast: Label = find_child("LabelToast", true, false)
+@onready var btn_level_1: Button = get_node_or_null("AreaKartu/TombolLevel1")
+@onready var btn_level_2: Button = get_node_or_null("AreaKartu/TombolLevel2")
+@onready var btn_level_3: Button = get_node_or_null("AreaKartu/TombolLevel3")
+@onready var btn_kembali: Button = get_node_or_null("TombolKembali")
+@onready var label_toast: Label = get_node_or_null("LabelToast")
 
 var tween_toast: Tween = null
 
@@ -41,7 +41,7 @@ func _ready() -> void:
 	call_deferred("_setup_initial_focus")
 
 func _setup_level_cards() -> void:
-	var level_maks_terbuka: int = 1
+	var level_maks_terbuka: int = 3
 	var bintang_data: Dictionary = { 1: 0, 2: 0, 3: 0 }
 	
 	if GameState:

@@ -15,6 +15,7 @@ var GameState: Node:
 
 var stop_spawning: bool = false
 var kurva_jalur: Curve2D = null
+var daftar_kurva: Array[Curve2D] = []
 
 @onready var timer_spawn: Timer = $SpawnTimer
 
@@ -25,12 +26,14 @@ func _ready() -> void:
 	call_deferred("_inisialisasi")
 
 func _inisialisasi() -> void:
-	# Dapatkan kurva jalan dari JalurMusuh
+	# Dapatkan semua kurva jalan dari JalurMusuh
 	var nodes = get_tree().get_nodes_in_group("jalur_musuh")
-	if nodes.size() > 0:
-		var p2d = nodes[0] as Path2D
-		if p2d:
-			kurva_jalur = p2d.curve
+	daftar_kurva.clear()
+	for n in nodes:
+		if n is Path2D and n.curve:
+			daftar_kurva.append(n.curve)
+			if kurva_jalur == null:
+				kurva_jalur = n.curve
 			
 	timer_spawn.wait_time = jeda_spawn
 	timer_spawn.timeout.connect(_on_spawn_timer_timeout)
@@ -56,8 +59,17 @@ func cari_posisi_acak(item_aktif: Array) -> Vector2:
 		var ry = randf_range(120.0, 580.0)
 		var candidate = Vector2(rx, ry)
 		
-		# 1. Jarak ke garis tengah jalan (Curve2D JalurMusuh) > 90 px
-		if kurva_jalur:
+		# 1. Jarak ke garis tengah jalan (semua Curve2D) > 90 px
+		if daftar_kurva.size() > 0:
+			var terlalu_dekat = false
+			for k in daftar_kurva:
+				var titik_terdekat = k.get_closest_point(candidate)
+				if candidate.distance_to(titik_terdekat) <= 90.0:
+					terlalu_dekat = true
+					break
+			if terlalu_dekat:
+				continue
+		elif kurva_jalur:
 			var titik_terdekat = kurva_jalur.get_closest_point(candidate)
 			if candidate.distance_to(titik_terdekat) <= 90.0:
 				continue

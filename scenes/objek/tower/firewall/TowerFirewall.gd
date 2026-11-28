@@ -41,7 +41,7 @@ func _init() -> void:
 	cost = 5
 	color_theme = Color.WHITE
 	level = 1
-	base_damage = 20
+	base_damage = 30
 	attack_range = 160.0
 	fire_rate = 0.85
 	idle_pelontar_y = -22.0
@@ -119,11 +119,11 @@ func terapkan_visual_level() -> void:
 
 func terapkan_upgrade_stats() -> void:
 	if level == 2:
-		base_damage = 35
+		base_damage = 50
 		attack_range = 190.0
 		fire_rate = 0.70
 	elif level == 3:
-		base_damage = 55
+		base_damage = 80
 		attack_range = 250.0
 		fire_rate = 0.60
 	perbarui_jangkauan_shape()

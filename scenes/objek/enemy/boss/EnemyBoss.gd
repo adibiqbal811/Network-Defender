@@ -3,7 +3,7 @@ extends EnemyBase
 
 ## Final Boss Musuh: MAMA PISHING ANTI
 ## Ancaman siber pamungkas di Gelombang ke-5.
-## Memiliki 3 LAPIS NYAWA (3 Layers HP, Total 9000 HP, @3000 HP per lapis),
+## Memiliki 3 LAPIS NYAWA (Lapis 3/Normal=4000, Lapis 2/Enrage=3500, Lapis 1/Overclock=3000; Total 10.500 HP),
 ## Serangan kapak siber berdamage masif (160 - 230 DMG),
 ## dan Transisi Enrage antar lapis nyawa.
 
@@ -11,15 +11,16 @@ signal boss_layer_broken(layer_tersisa: int)
 signal boss_enraged(boss: EnemyBoss)
 
 const TOTAL_LAYERS: int = 3
+## HP tiap lapis. Lapis 3 (fase pertama) paling tebal 4000, lalu 3500, lalu 3000.
+const HP_PER_LAPIS: Dictionary = { 3: 4000, 2: 3500, 1: 3000 }
 var current_layer: int = 3
-var hp_per_layer: int = 3000
 
 func _init() -> void:
 	attack_type = "MAMA_PISHING_ANTI"
 	enemy_type = "MAMA_PISHING_ANTI"
-	max_hp = hp_per_layer
-	hp = hp_per_layer
-	speed = 26.0
+	max_hp = _hp_lapis(current_layer)
+	hp = _hp_lapis(current_layer)
+	speed = 22.0
 	melee_damage = 160 # Serangan sangat mematikan
 	melee_attack_interval = 0.95
 	attack_tower_range = 120.0
@@ -30,8 +31,14 @@ func _init() -> void:
 
 func _ready() -> void:
 	add_to_group("boss")
+	# Sinkronkan HP dengan lapis aktif (aman bila nilai di scene belum diperbarui)
+	max_hp = _hp_lapis(current_layer)
+	hp = max_hp
 	super._ready()
 	_perbarui_label_boss()
+
+func _hp_lapis(layer: int) -> int:
+	return int(HP_PER_LAPIS.get(layer, 3000))
 
 func _perbarui_label_boss() -> void:
 	if label_name:
@@ -65,14 +72,15 @@ func take_damage(amount: int) -> void:
 
 func _transisi_lapis_berikutnya() -> void:
 	current_layer -= 1
-	hp = hp_per_layer
+	max_hp = _hp_lapis(current_layer)
+	hp = max_hp
 	boss_layer_broken.emit(current_layer)
 	_perbarui_label_boss()
 	update_hp_bar()
 	
 	if current_layer == 2:
 		# Fase 2: Peningkatan Kecepatan & Damage
-		speed = 34.0
+		speed = 30.0
 		melee_damage = 190
 		tampilkan_teks_melayang("⚡ MAMA PISHING ANTI ENRAGE: LAPIS 2/3! (+DMG)", Color(1.0, 0.6, 0.2), -90.0)
 				
@@ -83,7 +91,7 @@ func _transisi_lapis_berikutnya() -> void:
 			
 	elif current_layer == 1:
 		# Fase 3: Overclock Terakhir (Amuk Maksimal)
-		speed = 42.0
+		speed = 38.0
 		melee_damage = 230
 		melee_attack_interval = 0.85
 		boss_enraged.emit(self)

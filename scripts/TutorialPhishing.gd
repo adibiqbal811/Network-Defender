@@ -96,6 +96,7 @@ func _tampilkan_halaman(page: int) -> void:
 				visual_caption.text = "Paket Serangan Jaringan"
 			if description_text:
 				description_text.text = "Phishing adalah serangan yang menyamar sebagai pesan, paket, atau permintaan yang terlihat sah.\n\nTujuannya adalah menipu sistem atau pengguna agar memberikan akses, kredensial, atau data penting.\n\nDalam game ini, phishing digambarkan sebagai paket data berbahaya yang bergerak menuju server.\n\nJika phishing berhasil mencapai server, pertahanan jaringan akan menerima kerusakan.\n\n[color=#ff5555][b]Hentikan phishing sebelum mencapai server.[/b][/color]"
+				description_text.scroll_to_line(0)
 			
 			_tambah_stat_item("Nama", "Phishing")
 			_tambah_stat_item("Tipe", "Paket serangan jaringan")
@@ -118,9 +119,10 @@ func _tampilkan_halaman(page: int) -> void:
 				visual_caption.text = "Pertahanan Garis Depan"
 			if description_text:
 				description_text.text = "Tower Firewall adalah sistem pertahanan jaringan yang menyaring dan menghentikan paket berbahaya.\n\nGunakan Tower Firewall untuk menyerang phishing sebelum mencapai server.\n\nTempatkan tower di dekat jalur musuh agar jangkauannya dapat mencakup area yang sering dilewati phishing."
+				description_text.scroll_to_line(0)
 			
 			_tambah_stat_item("Biaya", "5 Data Packet")
-			_tambah_stat_item("Damage", "15 per tembakan (Level 1)")
+			_tambah_stat_item("Damage", "30 per tembakan (Level 1)")
 			_tambah_stat_item("Jangkauan", "150 px")
 			_tambah_stat_item("Jeda Tembak", "0.8 detik")
 			_tambah_stat_item("Jenis Proyektil", "Sinyal Laser Anti-Intrusi")
@@ -140,6 +142,7 @@ func _tampilkan_halaman(page: int) -> void:
 				visual_caption.text = "Panduan Strategis"
 			if description_text:
 				description_text.text = "Perhatikan jalur musuh dan tempatkan Tower Firewall di lokasi strategis.\n\nPrioritaskan phishing yang paling dekat dengan server.\n\nJangan biarkan phishing mencapai server.\n\nGunakan slot tower yang tersedia jika jumlah musuh bertambah."
+				description_text.scroll_to_line(0)
 			
 			_tambah_stat_item("Taktik 1", "Bangun tower di persimpangan atau dekat tikungan jalur.")
 			_tambah_stat_item("Taktik 2", "Kumpulkan Data Packet dari musuh yang hancur.")

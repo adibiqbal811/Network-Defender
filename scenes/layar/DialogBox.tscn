@@ -152,7 +152,8 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "Teks dialog percakapan akan muncul di sini..."
-scroll_active = false
+scroll_active = true
+scroll_horizontal = false
 
 [node name="HBoxBawah" type="HBoxContainer" parent="PusatBawah/PanelDialog/Margin/HBoxUtama/VBoxKonten"]
 layout_mode = 2

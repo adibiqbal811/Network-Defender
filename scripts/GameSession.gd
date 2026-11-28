@@ -2,12 +2,13 @@ extends Node2D
 
 ## GameSession: Pengendali Sesi Gameplay Utama Network Defender
 ## Mengintegrasikan Tower (Firewall & IDS seharga 5 Packet dengan 3 Level Upgrade),
-## Wave System (Maks 5 Wave, Wave 5 = 50 musuh),
+## Wave System (Maks 5 Wave, Wave 5 = 29 musuh + Final Boss),
 ## serta Menu Popup Seleksi & Upgrade Tower di Slot.
 
 # --- REFERENSI SCENE TOWER, PRAJURIT, & UI ---
 @export var scene_firewall: PackedScene = preload("res://scenes/objek/tower/firewall/TowerFirewall.tscn")
 @export var scene_ids: PackedScene = preload("res://scenes/objek/tower/ids_ips/TowerIDS.tscn")
+@export var scene_ids_ips: PackedScene = preload("res://scenes/objek/tower/ids_ips/TowerIDS_IPS.tscn")
 @export var scene_soldier: PackedScene = preload("res://scenes/objek/soldier/Soldier.tscn")
 @export var scene_wizard: PackedScene = preload("res://scenes/objek/soldier/Wizard.tscn")
 @export var scene_teks_melayang: PackedScene = preload("res://scenes/ui/TeksMelayang.tscn")
@@ -16,6 +17,8 @@ extends Node2D
 @export var scene_pause_menu: PackedScene = preload("res://scenes/ui/PauseMenu.tscn")
 @export var scene_dialog: PackedScene = preload("res://scenes/layar/DialogBox.tscn")
 @export var scene_panduan_sistem: PackedScene = preload("res://scenes/ui/PanduanSistem.tscn")
+@export var scene_map_level1: PackedScene = preload("res://scenes/map/Map_Level1.tscn")
+@export var scene_map_level2: PackedScene = preload("res://scenes/map/Map_Level2.tscn")
 
 const BIAYA_TOWER: int = 5
 
@@ -39,9 +42,11 @@ var layar_panduan: CanvasLayer = null
 var dialog_awal_selesai: bool = false
 var panduan_sistem_selesai: bool = false
 
-# Flag status tutorial phishing
+# Flag status tutorial phishing & malware
 var tutorial_phishing_sudah_muncul: bool = false
 var tutorial_phishing_sedang_tampil: bool = false
+var tutorial_malware_sudah_muncul: bool = false
+var tutorial_malware_sedang_tampil: bool = false
 
 @onready var wadah_towers: Node2D = find_child("Towers", true, false)
 @onready var lapis_objek: Node2D = find_child("LapisObjek", true, false)
@@ -68,6 +73,9 @@ func _ready() -> void:
 		add_child(layar_pause_menu)
 		if hud and hud.has_signal("pause_ditekan"):
 			hud.pause_ditekan.connect(layar_pause_menu.toggle_pause)
+		
+	# Inisialisasi Map dinamis sesuai Level saat ini (Level 1 atau Level 2)
+	_setup_map_aktif()
 		
 	call_deferred("_cari_jalur_musuh")
 		
@@ -100,6 +108,8 @@ func _ready() -> void:
 			menu_slot.bangun_firewall_diminta.connect(_on_bangun_firewall)
 		if not menu_slot.bangun_ids_diminta.is_connected(_on_bangun_ids):
 			menu_slot.bangun_ids_diminta.connect(_on_bangun_ids)
+		if not menu_slot.bangun_ids_ips_diminta.is_connected(_on_bangun_ids_ips):
+			menu_slot.bangun_ids_ips_diminta.connect(_on_bangun_ids_ips)
 		if not menu_slot.upgrade_tower_diminta.is_connected(_on_upgrade_tower):
 			menu_slot.upgrade_tower_diminta.connect(_on_upgrade_tower)
 		if not menu_slot.spawn_prajurit_diminta.is_connected(_on_spawn_prajurit):
@@ -111,6 +121,26 @@ func _ready() -> void:
 	
 	# Inisialisasi percakapan dialog awal di dalam arena permainan
 	_inisialisasi_dialog_awal()
+
+## Memuat Map secara dinamis sesuai Level yang dipilih (Level 1 atau Level 2)
+func _setup_map_aktif() -> void:
+	var level = GameState.level_saat_ini if GameState else 1
+	var map_bawaan = get_node_or_null("Map_Level1")
+	if level == 2:
+		if map_bawaan:
+			remove_child(map_bawaan)
+			map_bawaan.queue_free()
+		if scene_map_level2:
+			var map2 = scene_map_level2.instantiate()
+			map2.name = "Map_Level2"
+			add_child(map2)
+			move_child(map2, 0)
+	elif level == 1:
+		if not map_bawaan and scene_map_level1:
+			var map1 = scene_map_level1.instantiate()
+			map1.name = "Map_Level1"
+			add_child(map1)
+			move_child(map1, 0)
 
 func _cari_jalur_musuh() -> void:
 	var nodes = get_tree().get_nodes_in_group("jalur_musuh")
@@ -126,15 +156,18 @@ func _sambungkan_slot_tower() -> void:
 
 ## Menyiapkan overlay percakapan 3 tokoh langsung di atas arena permainan
 func _inisialisasi_dialog_awal() -> void:
-	# Jika bukan Level 1 (misal Level 2 atau 3), lewati dialog cerita pengantar dan langsung mulai aksi tempur
-	if GameState and GameState.level_saat_ini > 1:
+	# Lewati intro (dialog + panduan) jika bukan Level 1,
+	# atau jika intro sudah pernah ditampilkan pada sesi game ini.
+	# Dengan begitu intro hanya muncul sekali saat game baru dimulai, bukan saat retry.
+	if GameState and (GameState.level_saat_ini > 1 or GameState.intro_awal_sudah_ditampilkan):
 		dialog_awal_selesai = true
 		panduan_sistem_selesai = true
 		tutorial_phishing_sudah_muncul = true
 		_mulai_gameplay_resmi()
-		var nama_lvl = "ZERO-DAY OUTPOST" if GameState.level_saat_ini == 2 else "CORE MAINFRAME"
-		if hud:
-			hud.tampilkan_notifikasi("LEVEL %d: %s\nPERSIAPKAN PERTAHANAN ANDA!" % [GameState.level_saat_ini, nama_lvl])
+		if GameState.level_saat_ini > 1:
+			var nama_lvl = "ZERO-DAY OUTPOST" if GameState.level_saat_ini == 2 else "CORE MAINFRAME"
+			if hud:
+				hud.tampilkan_notifikasi("LEVEL %d: %s\nPERSIAPKAN PERTAHANAN ANDA!" % [GameState.level_saat_ini, nama_lvl])
 		return
 
 	if not scene_dialog:
@@ -187,6 +220,10 @@ func _on_panduan_sistem_selesai() -> void:
 func _mulai_gameplay_resmi() -> void:
 	get_tree().paused = false
 	
+	# Tandai intro sudah ditampilkan agar tidak muncul lagi pada retry dalam sesi yang sama
+	if GameState:
+		GameState.intro_awal_sudah_ditampilkan = true
+	
 	# Mulai persiapan wave 1 secara resmi setelah pemain menyelesaikan percakapan & panduan
 	if wave_spawner and wave_spawner.has_method("mulai_jeda_menuju_wave"):
 		var jeda: float = wave_spawner.jeda_persiapan_awal if "jeda_persiapan_awal" in wave_spawner else 4.0
@@ -208,6 +245,12 @@ func _on_bangun_ids(slot: Node2D) -> void:
 	if not slot or not scene_ids:
 		return
 	_pasang_tower_di_slot(slot, scene_ids)
+
+## Membangun IDS/IPS Tower seharga 5 Data Packet
+func _on_bangun_ids_ips(slot: Node2D) -> void:
+	if not slot or not scene_ids_ips:
+		return
+	_pasang_tower_di_slot(slot, scene_ids_ips)
 
 func _pasang_tower_di_slot(slot: Node2D, scene_tower: PackedScene) -> void:
 	var tower = scene_tower.instantiate() as Node2D
@@ -359,9 +402,26 @@ func _perbarui_hud_prajurit() -> void:
 ## Menentukan pos jaga prajurit di jalur yang dekat dengan towernya
 ## Untuk tower bagian tengah (diapit 2 jalur), prajurit ditempatkan di jalur bagian atasnya!
 func cari_titik_patroli_tower(pos_tower: Vector2) -> Vector2:
+	var semua_jalur = get_tree().get_nodes_in_group("jalur_musuh")
+	if semua_jalur.size() > 0:
+		var titik_terbaik = Vector2.ZERO
+		var jarak_terpendek = 999999.0
+		for j in semua_jalur:
+			if j is Path2D and j.curve:
+				var probe_pos = pos_tower
+				if GameState and GameState.level_saat_ini == 1:
+					probe_pos += Vector2(0, -35.0)
+				var pos_lokal = j.to_local(probe_pos)
+				var titik_lokal = j.curve.get_closest_point(pos_lokal)
+				var titik_global = j.to_global(titik_lokal)
+				var dist = pos_tower.distance_to(titik_global)
+				if dist < jarak_terpendek:
+					jarak_terpendek = dist
+					titik_terbaik = titik_global
+		if jarak_terpendek < 999990.0:
+			return titik_terbaik
+			
 	if node_jalur and node_jalur.curve:
-		# Probe offset -35px ke arah atas memastikan untuk tower tengah (Slot 04 di y ~ 428),
-		# kurva selalu memilih jalur bagian atasnya (Y=340), bukan jalur bawah (Y=530)!
 		var probe_pos = pos_tower + Vector2(0, -35.0)
 		var pos_lokal = node_jalur.to_local(probe_pos)
 		var titik_lokal = node_jalur.curve.get_closest_point(pos_lokal)
@@ -449,9 +509,9 @@ func _on_wave_siap(nomor: int) -> void:
 	if hud:
 		hud.set_wave(nomor)
 		hud.set_status_start_wave(false, nomor)
-		var total_target = wave_spawner.hitung_total_musuh_wave(nomor) if wave_spawner else (55 if nomor == 5 else 15 + (nomor - 1) * 10)
+		var total_target = wave_spawner.hitung_total_musuh_wave(nomor) if wave_spawner else (10 + (nomor - 1) * 5)
 		if nomor == 5:
-			hud.tampilkan_notifikasi("⚠️ PERINGATAN: GELOMBANG TERAKHIR (WAVE 5)!\n55 MUSUH TEBAL + FINAL BOSS AKAN MENYERBU!")
+			hud.tampilkan_notifikasi("⚠️ PERINGATAN: GELOMBANG TERAKHIR (WAVE 5)!\n29 MUSUH TEBAL + FINAL BOSS AKAN MENYERBU!")
 		else:
 			hud.tampilkan_notifikasi("GELOMBANG %d SEGERA TIBA! (%d MUSUH)\nPERSIAPKAN PERTAHANAN!" % [nomor, total_target])
 
@@ -463,7 +523,7 @@ func _on_wave_dimulai(nomor: int, total_musuh: int) -> void:
 		hud.set_musuh_tersisa(total_musuh, total_musuh)
 		hud.set_status_start_wave(true, nomor)
 		if nomor == 5:
-			hud.tampilkan_notifikasi("🔥 FINAL RUSH DIMULAI! 55 MUSUH + FINAL BOSS!")
+			hud.tampilkan_notifikasi("🔥 FINAL RUSH DIMULAI! 29 MUSUH + FINAL BOSS!")
 		else:
 			hud.tampilkan_notifikasi("GELOMBANG %d DIMULAI! (%d MUSUH)" % [nomor, total_musuh])
 
@@ -493,7 +553,7 @@ func _on_semua_wave_selesai() -> void:
 	# 2. Catat dan hitung skor bintang kemenangan di GameState
 	var no_level = GameState.level_saat_ini if GameState else 1
 	var sisa_nyawa = GameState.nyawa if GameState else 5
-	var sisa_packet = GameState.data_packet if GameState else 10
+	var sisa_packet = GameState.data_packet if GameState else 20
 	var bintang = 3
 	if GameState and GameState.has_method("selesaikan_level"):
 		bintang = GameState.selesaikan_level(no_level, sisa_nyawa)
@@ -545,23 +605,30 @@ func _on_game_over(info: Dictionary) -> void:
 		layar_game_over.tampilkan(info)
 
 ## ==================================================
-## SISTEM TUTORIAL MUSUH PHISHING
+## SISTEM TUTORIAL MUSUH (PHISHING & MALWARE)
 ## ==================================================
 
 func _on_musuh_muncul(musuh: Node2D, _ke: int, _dari: int) -> void:
-	if tutorial_phishing_sudah_muncul or tutorial_phishing_sedang_tampil:
-		return
 	if musuh == null or not is_instance_valid(musuh):
 		return
-	if not musuh_is_phishing(musuh):
-		return
 		
-	tutorial_phishing_sudah_muncul = true
-	# Tunggu 1 frame agar musuh sudah ter-render dan terlihat jelas di arena
-	await get_tree().process_frame
-	if not is_instance_valid(musuh):
-		return
-	_tampilkan_tutorial_phishing()
+	# 1. Tutorial Phishing (Pertama kali muncul di Level 1)
+	if not tutorial_phishing_sudah_muncul and not tutorial_phishing_sedang_tampil:
+		if musuh_is_phishing(musuh):
+			tutorial_phishing_sudah_muncul = true
+			await get_tree().process_frame
+			if is_instance_valid(musuh):
+				_tampilkan_tutorial_phishing()
+			return
+			
+	# 2. Tutorial Malware (Pertama kali muncul di Level 2 Wave 2)
+	if not tutorial_malware_sudah_muncul and not tutorial_malware_sedang_tampil:
+		if musuh_is_malware(musuh):
+			tutorial_malware_sudah_muncul = true
+			await get_tree().process_frame
+			if is_instance_valid(musuh):
+				_tampilkan_tutorial_malware()
+			return
 
 func musuh_is_phishing(musuh: Node) -> bool:
 	if not musuh or not is_instance_valid(musuh):
@@ -571,6 +638,17 @@ func musuh_is_phishing(musuh: Node) -> bool:
 	if "attack_type" in musuh and musuh.attack_type == "PHISHING":
 		return true
 	if "phishing" in musuh.name.to_lower():
+		return true
+	return false
+
+func musuh_is_malware(musuh: Node) -> bool:
+	if not musuh or not is_instance_valid(musuh):
+		return false
+	if "enemy_type" in musuh and musuh.enemy_type == "MALWARE":
+		return true
+	if "attack_type" in musuh and musuh.attack_type == "MALWARE":
+		return true
+	if "malware" in musuh.name.to_lower():
 		return true
 	return false
 
@@ -593,4 +671,25 @@ func _tampilkan_tutorial_phishing() -> void:
 	await tut.tutorial_finished
 	
 	tutorial_phishing_sedang_tampil = false
+	get_tree().paused = false
+
+func _tampilkan_tutorial_malware() -> void:
+	if tutorial_malware_sedang_tampil or get_tree().paused:
+		return
+	tutorial_malware_sedang_tampil = true
+	get_tree().paused = true
+	
+	var path_tut := "res://scenes/ui/TutorialMalware.tscn"
+	if not ResourceLoader.exists(path_tut):
+		get_tree().paused = false
+		tutorial_malware_sedang_tampil = false
+		return
+		
+	var scene_tut := load(path_tut) as PackedScene
+	var tut := scene_tut.instantiate()
+	add_child(tut)
+	
+	await tut.tutorial_finished
+	
+	tutorial_malware_sedang_tampil = false
 	get_tree().paused = false

@@ -232,7 +232,8 @@ theme_override_font_sizes/normal_font_size = 14
 theme_override_font_sizes/bold_font_size = 14
 bbcode_enabled = true
 text = "Deskripsi edukasi keamanan siber dan kemampuan operasional unit."
-scroll_active = false
+scroll_active = true
+scroll_horizontal = false
 
 [node name="StatsTitle" type="Label" parent="CenterContainer/DialogPanel/MarginContainer/MainVBox/ContentHBox/InformationVBox"]
 layout_mode = 2

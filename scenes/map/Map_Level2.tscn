@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://1163rqqnffv2"]
+
+[ext_resource type="Texture2D" uid="uid://v0w16qtrywya" path="res://assets/tilemap level 2/map-jadi-level-2.jpeg" id="1_map_img"]
+[ext_resource type="PackedScene" path="res://scenes/objek/SlotTower_Level2.tscn" id="2_slot_lvl2"]
+[ext_resource type="PackedScene" path="res://scenes/map/JalurMusuh.tscn" id="3_jalur_base"]
+[ext_resource type="PackedScene" path="res://scenes/objek/PintuInternet.tscn" id="4_pintu_in"]
+[ext_resource type="PackedScene" path="res://scenes/objek/PintuServer.tscn" id="5_pintu_srv"]
+
+[sub_resource type="Curve2D" id="Curve2D_utara_kastil"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 580, 0, 0, 0, 0, 0, 585, 45, 0, 0, 0, 0, 625, 95, 0, 0, 0, 0, 760, 140, 0, 0, 0, 0, 780, 180, 0, 0, 0, 0, 770, 240, 0, 0, 0, 0, 740, 280, 0, 0, 0, 0, 850, 290, 0, 0, 0, 0, 970, 305, 0, 0, 0, 0, 1070, 305, 0, 0, 0, 0, 1150, 315)
+}
+point_count = 11
+
+[sub_resource type="Curve2D" id="Curve2D_barat_kastil"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 365, 0, 0, 0, 0, 80, 365, 0, 0, 0, 0, 180, 400, 0, 0, 0, 0, 300, 425, 0, 0, 0, 0, 410, 430, 0, 0, 0, 0, 470, 470, 0, 0, 0, 0, 600, 430, 0, 0, 0, 0, 620, 370, 0, 0, 0, 0, 710, 290, 0, 0, 0, 0, 850, 290, 0, 0, 0, 0, 970, 305, 0, 0, 0, 0, 1070, 305, 0, 0, 0, 0, 1150, 315)
+}
+point_count = 13
+
+[sub_resource type="Curve2D" id="Curve2D_selatan_kastil"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 850, 720, 0, 0, 0, 0, 790, 690, 0, 0, 0, 0, 690, 665, 0, 0, 0, 0, 590, 675, 0, 0, 0, 0, 490, 640, 0, 0, 0, 0, 470, 560, 0, 0, 0, 0, 490, 490, 0, 0, 0, 0, 600, 430, 0, 0, 0, 0, 620, 370, 0, 0, 0, 0, 710, 290, 0, 0, 0, 0, 850, 290, 0, 0, 0, 0, 970, 305, 0, 0, 0, 0, 1070, 305, 0, 0, 0, 0, 1150, 315)
+}
+point_count = 14
+
+[node name="Map" type="Node2D" unique_id=1535385337]
+
+[node name="Tanah" type="Node2D" parent="." unique_id=1469897025]
+
+[node name="GroundSprite" type="Sprite2D" parent="Tanah" unique_id=1997511225]
+position = Vector2(640, 360)
+scale = Vector2(1.25, 1.2609457)
+texture = ExtResource("1_map_img")
+
+[node name="JalurMusuh" parent="." unique_id=1658744850 instance=ExtResource("3_jalur_base")]
+curve = SubResource("Curve2D_utara_kastil")
+
+[node name="JalurMusuh_2" parent="." unique_id=1658744851 instance=ExtResource("3_jalur_base")]
+curve = SubResource("Curve2D_barat_kastil")
+
+[node name="JalurMusuh_3" parent="." unique_id=1658744852 instance=ExtResource("3_jalur_base")]
+curve = SubResource("Curve2D_selatan_kastil")
+
+[node name="PintuInternet" parent="." unique_id=891745955 instance=ExtResource("4_pintu_in")]
+position = Vector2(580, 20)
+script = null
+
+[node name="PintuInternet_Barat" parent="." unique_id=891745956 instance=ExtResource("4_pintu_in")]
+position = Vector2(30, 365)
+script = null
+
+[node name="PintuInternet_Selatan" parent="." unique_id=891745957 instance=ExtResource("4_pintu_in")]
+position = Vector2(850, 700)
+script = null
+
+[node name="PintuServer" parent="." unique_id=1759286268 instance=ExtResource("5_pintu_srv")]
+position = Vector2(1150, 315)
+
+[node name="DaftarSlotTower" type="Node2D" parent="." unique_id=1475696624]
+
+[node name="Slot_01" parent="DaftarSlotTower" unique_id=905865682 instance=ExtResource("2_slot_lvl2")]
+position = Vector2(503, 367)
+
+[node name="Slot_02" parent="DaftarSlotTower" unique_id=584844989 instance=ExtResource("2_slot_lvl2")]
+position = Vector2(531, 108)
+
+[node name="Slot_03" parent="DaftarSlotTower" unique_id=2258678 instance=ExtResource("2_slot_lvl2")]
+position = Vector2(905, 221)
+
+[node name="Slot_04" parent="DaftarSlotTower" unique_id=1140513980 instance=ExtResource("2_slot_lvl2")]
+position = Vector2(105, 458)
+
+[node name="Slot_05" parent="DaftarSlotTower" unique_id=1757218242 instance=ExtResource("2_slot_lvl2")]
+position = Vector2(758, 344)
+
+[node name="Slot_06" parent="DaftarSlotTower" unique_id=958458863 instance=ExtResource("2_slot_lvl2")]
+position = Vector2(608, 560)

@@ -1,17 +1,17 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://cv5bkend85431"]
 
-[ext_resource type="Script" path="res://scripts/Tower.gd" id="1_k6ysl"]
+[ext_resource type="Script" uid="uid://b6ivi4h05hd2c" path="res://scripts/Tower.gd" id="1_k6ysl"]
 [ext_resource type="PackedScene" path="res://scenes/objek/TowerFirewall.tscn" id="2_firewall"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rnfv6"]
-radius = 200.0
+radius = 119.104996
 
 [node name="Tower" type="Node2D" unique_id=424732987]
 z_index = 8
 y_sort_enabled = true
 script = ExtResource("1_k6ysl")
 
-[node name="TowerFirewall" parent="." instance=ExtResource("2_firewall")]
+[node name="TowerFirewall" parent="." unique_id=1917424314 instance=ExtResource("2_firewall")]
 position = Vector2(0, 12)
 scale = Vector2(0.4, 0.4)
 

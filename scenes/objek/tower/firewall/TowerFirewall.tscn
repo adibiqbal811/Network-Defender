@@ -18,7 +18,7 @@ tower_name = "Firewall"
 cost = 5
 color_theme = Color(1, 0.498, 0.314, 1)
 attack_range = 150.0
-base_damage = 20
+base_damage = 30
 fire_rate = 0.85
 projectile_scene = ExtResource("6_proj_fw")
 

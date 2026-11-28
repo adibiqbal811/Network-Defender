@@ -10,6 +10,7 @@ extends Node2D
 
 signal bangun_firewall_diminta(slot: Node2D)
 signal bangun_ids_diminta(slot: Node2D)
+signal bangun_ids_ips_diminta(slot: Node2D)
 signal upgrade_tower_diminta(tower: Node2D)
 signal spawn_prajurit_diminta(tower: Node2D, slot: Node2D)
 signal jual_tower_diminta(tower: Node2D, slot: Node2D)
@@ -17,7 +18,8 @@ signal menu_ditutup
 
 @export var biaya_firewall: int = 5
 @export var biaya_ids: int = 5
-@export var biaya_prajurit: int = 1
+@export var biaya_ids_ips: int = 5
+@export var biaya_prajurit: int = 2
 @export var scene_teks_melayang: PackedScene = preload("res://scenes/ui/TeksMelayang.tscn")
 
 var slot_aktif: Node2D = null
@@ -37,9 +39,11 @@ var GameState: Node:
 @onready var panel_bangun: Control = $PanelBangun
 @onready var btn_firewall: Button = get_node_or_null("PanelBangun/HBoxPilihan/TombolFirewall")
 @onready var btn_ids: Button = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS")
+@onready var btn_ids_ips: Button = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS_IPS")
 @onready var btn_batal: Button = get_node_or_null("PanelBangun/TombolBatal")
 @onready var lbl_harga_fw: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolFirewall/BadgeHarga/LabelHarga")
 @onready var lbl_harga_ids: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS/BadgeHarga/LabelHarga")
+@onready var lbl_harga_ids_ips: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS_IPS/BadgeHarga/LabelHarga")
 
 # Referensi Node UI Panel Upgrade
 @onready var panel_upgrade: Control = $PanelUpgrade
@@ -58,6 +62,8 @@ func _ready() -> void:
 		btn_firewall.pressed.connect(_on_btn_firewall_pressed)
 	if btn_ids:
 		btn_ids.pressed.connect(_on_btn_ids_pressed)
+	if btn_ids_ips:
+		btn_ids_ips.pressed.connect(_on_btn_ids_ips_pressed)
 	if btn_batal:
 		btn_batal.pressed.connect(tutup)
 		
@@ -74,6 +80,16 @@ func _ready() -> void:
 	if GameState:
 		if not GameState.packet_berubah.is_connected(_on_packet_berubah):
 			GameState.packet_berubah.connect(_on_packet_berubah)
+			
+	_perbarui_ketersediaan_tower()
+
+## Menampilkan/menyembunyikan opsi Tower IDS/IPS sesuai Level saat ini:
+## Tower IDS/IPS hanya tersedia mulai Level 2 sebagai penangkal musuh Malware.
+func _perbarui_ketersediaan_tower() -> void:
+	if not btn_ids_ips:
+		return
+	var level = GameState.level_saat_ini if GameState else 1
+	btn_ids_ips.visible = level >= 2
 
 func buka_pada_slot(slot: Node2D) -> bool:
 	if not slot:
@@ -81,6 +97,7 @@ func buka_pada_slot(slot: Node2D) -> bool:
 		
 	slot_aktif = slot
 	global_position = slot.global_position
+	_perbarui_ketersediaan_tower()
 	
 	# Cari apakah sudah ada tower di slot ini
 	tower_aktif = _cari_tower_pada_slot(slot)
@@ -134,11 +151,16 @@ func _perbarui_status_tombol_bangun() -> void:
 	if lbl_harga_ids:
 		lbl_harga_ids.text = "🪙 %d Packet" % biaya_ids
 		lbl_harga_ids.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_ids else Color(1.0, 0.35, 0.35))
+	if lbl_harga_ids_ips:
+		lbl_harga_ids_ips.text = "🪙 %d Packet" % biaya_ids_ips
+		lbl_harga_ids_ips.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_ids_ips else Color(1.0, 0.35, 0.35))
 		
 	if btn_firewall:
 		btn_firewall.modulate = Color.WHITE if pkt >= biaya_firewall else Color(0.8, 0.8, 0.8, 0.7)
 	if btn_ids:
 		btn_ids.modulate = Color.WHITE if pkt >= biaya_ids else Color(0.8, 0.8, 0.8, 0.7)
+	if btn_ids_ips:
+		btn_ids_ips.modulate = Color.WHITE if pkt >= biaya_ids_ips else Color(0.8, 0.8, 0.8, 0.7)
 
 func _perbarui_tampilan_upgrade() -> void:
 	if not tower_aktif or not is_instance_valid(tower_aktif):
@@ -181,7 +203,7 @@ func _perbarui_tampilan_upgrade() -> void:
 			btn_prajurit.modulate = Color(0.7, 0.7, 0.7, 0.8)
 		else:
 			btn_prajurit.disabled = false
-			btn_prajurit.text = "%s REKRUT %s (%d/7) [1 Packet]" % [icon_unit, nama_unit, jumlah_prajurit]
+			btn_prajurit.text = "%s REKRUT %s (%d/7) [%d Packet]" % [icon_unit, nama_unit, jumlah_prajurit, biaya_prajurit]
 			btn_prajurit.modulate = Color(1.0, 1.0, 1.0) if pkt >= biaya_prajurit else Color(1.0, 0.6, 0.6)
 			
 	if btn_jual:
@@ -207,6 +229,16 @@ func _on_btn_ids_pressed() -> void:
 		tutup()
 	else:
 		_tampilkan_teks_kurang(biaya_ids)
+
+func _on_btn_ids_ips_pressed() -> void:
+	if not is_open or not slot_aktif:
+		return
+	if GameState and GameState.data_packet >= biaya_ids_ips:
+		GameState.pakai_packet(biaya_ids_ips)
+		bangun_ids_ips_diminta.emit(slot_aktif)
+		tutup()
+	else:
+		_tampilkan_teks_kurang(biaya_ids_ips)
 
 func _on_btn_upgrade_pressed() -> void:
 	if not tower_aktif or not is_instance_valid(tower_aktif):

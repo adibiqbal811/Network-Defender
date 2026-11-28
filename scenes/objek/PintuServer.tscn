@@ -2,22 +2,4 @@
 
 [node name="PintuServer" type="Node2D" unique_id=1759286268]
 
-[node name="Placeholder" type="ColorRect" parent="." unique_id=1522292578]
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
-color = Color(0, 0.55, 0.65, 0.85)
-
-[node name="Label" type="Label" parent="." unique_id=372597705]
-offset_left = -32.0
-offset_top = -12.0
-offset_right = 32.0
-offset_bottom = 12.0
-theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "Server"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="TitikTarget" type="Marker2D" parent="." unique_id=786079524]

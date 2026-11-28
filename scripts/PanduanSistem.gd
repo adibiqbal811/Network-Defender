@@ -71,12 +71,12 @@ func _siapkan_data_entitas() -> void:
 		"nama": "Tower Firewall",
 		"caption": "Inspeksi Perimeter & Anti-Paket Jahat",
 		"tekstur": tex_fw,
-		"deskripsi": "Firewall merupakan lini proteksi pertama yang menyaring setiap aliran transmisi di gateway jaringan.\n\nMemancarkan tembakan laser berfrekuensi tinggi untuk memusnahkan paket anomali sebelum mendekati server inti.\n\n[color=#38d9a9][b]Kunci Taktis:[/b] Pasang di dekat titik masuk musuh untuk mencicil gelombang awal.[/color]",
+		"deskripsi": "Firewall merupakan lini proteksi pertama yang menyaring setiap aliran transmisi di gateway jaringan.\n\nMemancarkan tembakan laser berfrekuensi tinggi untuk memusnahkan paket anomali sebelum mendekati server inti.\n\n[color=#38d9a9][b]Kunci Taktis: Pasang di dekat titik masuk musuh untuk mencicil gelombang awal.[/b][/color]",
 		"stats": [
 			{"k": "Tipe Unit", "v": "Menara Keamanan Perimeter"},
-			{"k": "Ketahanan (HP)", "v": "350 HP (Lv 1) / 950 HP (Lv 3)"},
+			{"k": "Ketahanan (HP)", "v": "500 HP (Lv 1) / 1350 HP (Lv 3)"},
 			{"k": "Biaya Bangun", "v": "5 Data Packet"},
-			{"k": "Damage Tembak", "v": "20 Damage (Single Target)"},
+			{"k": "Damage Tembak", "v": "30 Damage (Single Target · ×2 vs Phishing/DDoS)"},
 			{"k": "Jarak Jangkauan", "v": "160 px (Lv 1) s/d 250 px (Lv 3)"},
 			{"k": "Kecepatan Tembak", "v": "0.85 detik / tembakan"},
 			{"k": "Tingkat Upgrade", "v": "Lv 2 (20 Packet) / Lv 3 (40 Packet)"},
@@ -94,10 +94,10 @@ func _siapkan_data_entitas() -> void:
 		"nama": "Tower Antivirus (IDS / IPS)",
 		"caption": "Sistem Deteksi Intrusi & Deep Packet Inspection",
 		"tekstur": tex_ids,
-		"deskripsi": "Intrusion Detection & Prevention System (IDS/IPS) membedah struktur payload secara mendalam.\n\nMenembakkan proyektil digital penetrasi berat yang mampu mengikis armor tebal musuh bervolume tinggi.\n\n[color=#a78bfa][b]Kunci Taktis:[/b] Sangat efektif dipadukan bersama prajurit untuk menumpas musuh berkumpul.[/color]",
+		"deskripsi": "Intrusion Detection & Prevention System (IDS/IPS) membedah struktur payload secara mendalam.\n\nMenembakkan proyektil digital penetrasi berat yang mampu mengikis armor tebal musuh bervolume tinggi.\n\n[color=#a78bfa][b]Kunci Taktis: Sangat efektif dipadukan bersama prajurit untuk menumpas musuh berkumpul.[/b][/color]",
 		"stats": [
 			{"k": "Tipe Unit", "v": "Menara Scanning Mendalam"},
-			{"k": "Ketahanan (HP)", "v": "350 HP (Lv 1) / 950 HP (Lv 3)"},
+			{"k": "Ketahanan (HP)", "v": "500 HP (Lv 1) / 1350 HP (Lv 3)"},
 			{"k": "Biaya Bangun", "v": "5 Data Packet"},
 			{"k": "Damage Tembak", "v": "25 Damage (Penetrasi Berat)"},
 			{"k": "Jarak Jangkauan", "v": "175 px (Lv 1) s/d 280 px (Lv 3)"},
@@ -115,11 +115,12 @@ func _siapkan_data_entitas() -> void:
 		"nama": "Cyber Guard (Prajurit)",
 		"caption": "Unit Tempur Darat Penjaga Jalur",
 		"tekstur": tex_soldier,
-		"deskripsi": "Pasukan keamanan lini darat yang siaga di sepanjang rute transmisi kabel jaringan.\n\nBertugas menghentikan pergerakan musuh secara fisik (Melee), menebas dengan pedang siber, dan dilengkapi protokol darurat pemulihan diri.\n\n[color=#4ade80][b]Kemampuan Khusus:[/b] Otomatis hidup kembali (Auto-Respawn) setelah 10 detik jika gugur.[/color]",
+		"deskripsi": "Pasukan keamanan lini darat yang siaga di sepanjang rute transmisi kabel jaringan.\n\nBertugas menghentikan pergerakan musuh secara fisik (Melee), menebas dengan pedang siber, dan dilengkapi protokol darurat pemulihan diri.\n\n[color=#4ade80][b]Kemampuan Khusus: Otomatis hidup kembali (Auto-Respawn) setelah 10 detik jika gugur.[/b][/color]",
 		"stats": [
 			{"k": "Tipe Petarung", "v": "Melee Defender (Jarak Kontak)"},
+			{"k": "Biaya Rekrut", "v": "2 Data Packet"},
 			{"k": "Kesehatan (HP)", "v": "150 HP"},
-			{"k": "Damage Tebasan", "v": "20 Damage (Melee Fisik)"},
+			{"k": "Damage Tebasan", "v": "30 Damage (Melee Fisik)"},
 			{"k": "Jarak Serang", "v": "160 px (Setara Tower Lv 1)"},
 			{"k": "Radius Patroli", "v": "190 px (Setara Tower Lv 2)"},
 			{"k": "Kecepatan Gerak", "v": "95 px/s"},
@@ -135,7 +136,7 @@ func _siapkan_data_entitas() -> void:
 		"nama": "Fire Wizard (Penyihir Api)",
 		"caption": "Penyerang Bola Api Jarak Jauh",
 		"tekstur": tex_wiz,
-		"deskripsi": "Penyihir siber dengan manipulasi energi panas digital bertegangan tinggi.\n\nMelontarkan bola api (Fireball) membara ke arah musuh dari jarak aman tanpa tersentuh pertempuran fisik.\n\n[color=#fb923c][b]Taktik Panggilan:[/b] Ketika dipanggil dalam kelompok, Wizard menyebar secara dinamis agar tidak menumpuk.[/color]",
+		"deskripsi": "Penyihir siber dengan manipulasi energi panas digital bertegangan tinggi.\n\nMelontarkan bola api (Fireball) membara ke arah musuh dari jarak aman tanpa tersentuh pertempuran fisik.\n\n[color=#fb923c][b]Taktik Panggilan: Ketika dipanggil dalam kelompok, Wizard menyebar secara dinamis agar tidak menumpuk.[/b][/color]",
 		"stats": [
 			{"k": "Tipe Petarung", "v": "Ranged Magic (Jarak Jauh)"},
 			{"k": "Kesehatan (HP)", "v": "100 HP"},
@@ -155,13 +156,13 @@ func _siapkan_data_entitas() -> void:
 		"nama": "Phishing Attack",
 		"caption": "Paket Manipulasi & Pencurian Kredensial",
 		"tekstur": tex_phish,
-		"deskripsi": "Paket anomali yang menyamar menyerupai lalu lintas resmi guna mengelabui verifikasi sistem.\n\nBergerak sangat lincah menuju server inti dan menembakkan panah kode eksploitasi berbahaya dari kejauhan.\n\n[color=#f87171][b]Metode Konter:[/b] Tahan laju pergerakannya dengan Cyber Guard dan eliminasi dengan Firewall.[/color]",
+		"deskripsi": "Paket anomali yang menyamar menyerupai lalu lintas resmi guna mengelabui verifikasi sistem.\n\nBergerak sangat lincah menuju server inti dan menembakkan panah kode eksploitasi berbahaya dari kejauhan.\n\n[color=#f87171][b]Metode Konter: Tahan laju pergerakannya dengan Cyber Guard dan eliminasi dengan Firewall.[/b][/color]",
 		"stats": [
 			{"k": "Tipe Ancaman", "v": "Ranged Infiltrator (Penyusup Cepat)"},
-			{"k": "Kesehatan (HP)", "v": "80 HP"},
+			{"k": "Kesehatan (HP)", "v": "100 HP (base) · W1:100 / W5:380"},
 			{"k": "Damage Tebasan", "v": "W1: 10, W2: 15, W3: 20, W4: 25, W5: 30"},
-			{"k": "Kecepatan Lari", "v": "45 px/s (Lincah Sedang)"},
-			{"k": "Hadiah Bounty", "v": "+2 Data Packet"},
+			{"k": "Kecepatan Lari", "v": "38 px/s (Lincah Sedang)"},
+			{"k": "Hadiah Bounty", "v": "+3 Data Packet"},
 			{"k": "Dampak Server", "v": "-1 Ketahanan Jaringan"},
 			{"k": "Bentuk Serangan", "v": "Panah Kode Phishing"},
 			{"k": "Muncul Di", "v": "Mulai Wave 1"}
@@ -176,13 +177,13 @@ func _siapkan_data_entitas() -> void:
 		"nama": "DDoS Flood Attack",
 		"caption": "Banjir Lalu Lintas & Beban Kapasitas Server",
 		"tekstur": tex_ddos,
-		"deskripsi": "Distributed Denial of Service (DDoS) menyerbu jalur pertahanan dalam gerombolan bervolume raksasa.\n\nBerbadan tebal dan dirancang untuk menghabiskan sumber daya pertahanan agar server kehabisan bandwidth.\n\n[color=#f87171][b]Metode Konter:[/b] Gunakan proyektil penetrasi Tower Antivirus serta bola api Wizard.[/color]",
+		"deskripsi": "Distributed Denial of Service (DDoS) menyerbu jalur pertahanan dalam gerombolan bervolume raksasa.\n\nBerbadan tebal dan dirancang untuk menghabiskan sumber daya pertahanan agar server kehabisan bandwidth.\n\n[color=#f87171][b]Metode Konter: Gunakan proyektil penetrasi Tower Antivirus serta bola api Wizard.[/b][/color]",
 		"stats": [
 			{"k": "Tipe Ancaman", "v": "Heavy Swarm (Banjir Massal)"},
-			{"k": "Kesehatan (HP)", "v": "90 HP"},
+			{"k": "Kesehatan (HP)", "v": "100 HP (base) · W1:100 / W5:300"},
 			{"k": "Damage Tebasan", "v": "W2: 10, W3: 20, W4: 30, W5: 40"},
-			{"k": "Kecepatan Lari", "v": "30 px/s (Lambat Stabil)"},
-			{"k": "Hadiah Bounty", "v": "+2 Data Packet"},
+			{"k": "Kecepatan Lari", "v": "25 px/s (Lambat Stabil)"},
+			{"k": "Hadiah Bounty", "v": "+3 Data Packet"},
 			{"k": "Dampak Server", "v": "-1 Ketahanan Jaringan"},
 			{"k": "Karakteristik", "v": "Gerombolan Beruntun"},
 			{"k": "Muncul Di", "v": "Mulai Wave 2"}
@@ -197,10 +198,10 @@ func _siapkan_data_entitas() -> void:
 		"nama": "Mama Pishing Anti (Final Boss)",
 		"caption": "Malware Tingkat Kernel & Eksploitasi Kritis",
 		"tekstur": tex_boss,
-		"deskripsi": "Ancaman bencana siber paling mematikan. Menginfeksi struktur kernel terdalam dengan jutaan kode mutasi.\n\nMemiliki daya tahan luar biasa, kapak pemusnah prajurit sekali serang, dan mengancam meruntuhkan server seketika.\n\n[color=#ef4444][b]Peringatan Bahaya:[/b] Kerahkan seluruh kapasitas menara dan prajurit di Wave 5 untuk menumbangkannya![/color]",
+		"deskripsi": "Ancaman bencana siber paling mematikan. Menginfeksi struktur kernel terdalam dengan jutaan kode mutasi.\n\nMemiliki daya tahan luar biasa, kapak pemusnah prajurit sekali serang, dan mengancam meruntuhkan server seketika.\n\n[color=#ef4444][b]Peringatan Bahaya: Kerahkan seluruh kapasitas menara dan prajurit di Wave 5 untuk menumbangkannya![/b][/color]",
 		"stats": [
 			{"k": "Tipe Ancaman", "v": "Super Threat (Final Boss)"},
-			{"k": "Kesehatan (HP)", "v": "9000 HP (3 Lapis @ 3000 HP)"},
+			{"k": "Kesehatan (HP)", "v": "10500 HP (3 Lapis: 4000 / 3500 / 3000)"},
 			{"k": "Damage Tebasan", "v": "160 - 230 DMG (Fatal Melee)"},
 			{"k": "Dampak Server", "v": "-5 Kerusakan Sekaligus!"},
 			{"k": "Hadiah Bounty", "v": "+60 Data Packet"},
@@ -285,6 +286,8 @@ func _tampilkan_entitas(idx: int) -> void:
 		
 	if text_deskripsi:
 		text_deskripsi.text = data["deskripsi"]
+		# Reset scroll ke atas agar teks baru dimulai dari awal
+		text_deskripsi.scroll_to_line(0)
 		
 	# Update statistik kartu
 	_update_stats(data["stats"])

@@ -16,7 +16,7 @@ enum State {
 # --- EXPORT STATS ---
 @export var soldier_name: String = "Cyber Guard"
 @export var max_hp: int = 150
-@export var attack_damage: int = 20
+@export var attack_damage: int = 30
 @export var attack_cooldown: float = 1.0 # Jeda antar serangan melee (detik)
 @export var move_speed: float = 95.0
 @export var guard_radius: float = 190.0 # Radius area patroli / deteksi dekat pos jalur (setara Tower Level 2)
@@ -32,6 +32,12 @@ signal hp_changed(current: int, total: int)
 var current_hp: int
 var current_state: State = State.IDLE
 var home_position: Vector2 = Vector2.ZERO # Titik formasi penjagaan unik di jalur
+var GameState: Node:
+	get:
+		if is_inside_tree() and get_tree() and get_tree().root:
+			return get_tree().root.get_node_or_null("GameState")
+		return null
+
 var target_enemy: Node2D = null
 var can_attack: bool = true
 var sudah_di_jalur: bool = false # Hanya bisa menyerang ketika sudah berada di jalur!
@@ -208,8 +214,8 @@ func scan_enemy_in_guard_area() -> Node2D:
 		if not node or not is_instance_valid(node) or is_enemy_dead(node):
 			continue
 			
-		# Jangan mendeteksi musuh di jalur seberang yang terhalang pohon / beda jalur vertikal
-		if abs(node.global_position.y - home_position.y) > 75.0:
+		# Jangan mendeteksi musuh di jalur seberang yang terhalang pohon / beda jalur vertikal (khusus Level 1)
+		if GameState and GameState.level_saat_ini == 1 and abs(node.global_position.y - home_position.y) > 75.0:
 			continue
 			
 		# Hanya mendeteksi musuh di sekitar titik pos jaga di jalur (bukan jalur seberang)
@@ -244,6 +250,10 @@ func perform_melee_attack() -> void:
 	can_attack = false
 	timer_attack.start(attack_cooldown)
 	play_animation("attack")
+	
+	var am = get_tree().root.get_node_or_null("AudioManager") if is_inside_tree() else null
+	if am and am.has_method("putar_sfx_cyber_guard"):
+		am.putar_sfx_cyber_guard()
 	
 	# Berikan damage ke musuh
 	if target_enemy.has_method("take_damage"):

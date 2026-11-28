@@ -5,7 +5,7 @@ extends Node
 
 # Konstanta Nilai Awal
 const NYAWA_AWAL: int = 5
-const DATA_PACKET_AWAL: int = 10
+const DATA_PACKET_AWAL: int = 20
 
 # Variabel State Global
 var nyawa: int = NYAWA_AWAL
@@ -14,14 +14,19 @@ var gelombang_terakhir: int = 1
 var is_server_down: bool = false
 var is_game_over: bool = false
 
-# Sistem Progresi Level & Bintang
+# Sistem Progresi Level & Bintang (Semua level dibuka untuk uji coba)
 var level_saat_ini: int = 1
-var level_terbuka: int = 1
+var level_terbuka: int = 3
 var bintang_level: Dictionary = {
 	1: 0,
 	2: 0,
 	3: 0
 }
+
+# Penanda pembuka (dialog cerita + panduan) sudah pernah ditampilkan.
+# Tidak direset oleh reset() agar intro hanya muncul saat memulai game baru,
+# bukan pada retry / main ulang level.
+var intro_awal_sudah_ditampilkan: bool = false
 
 # Sinyal Global
 signal nyawa_berubah(nilai: int)

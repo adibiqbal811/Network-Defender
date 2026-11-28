@@ -466,7 +466,7 @@ scale = Vector2(0.5263158, 0.5263158)
 texture = ExtResource("3_7q0jo")
 
 [node name="GundukanSalju_04" type="Sprite2D" parent="Tanah/VariasiTanah" unique_id=950857237]
-position = Vector2(424, 256)
+position = Vector2(244, 276)
 scale = Vector2(0.5263158, 0.5263158)
 texture = ExtResource("3_7q0jo")
 
@@ -674,7 +674,7 @@ scale = Vector2(0.55263156, 0.55263156)
 texture = ExtResource("14_ocalf")
 
 [node name="BatuSedangKiri" type="Sprite2D" parent="Dekorasi/Bebatuan" unique_id=490650096]
-position = Vector2(165, 244)
+position = Vector2(149, 312)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("15_uchsh")
 
@@ -709,7 +709,7 @@ scale = Vector2(0.47368422, 0.47368422)
 texture = ExtResource("18_ymluh")
 
 [node name="Kerikil_03" type="Sprite2D" parent="Dekorasi/Bebatuan" unique_id=1198398104]
-position = Vector2(285, 235.99998)
+position = Vector2(265, 50.999985)
 scale = Vector2(0.4473684, 0.4473684)
 texture = ExtResource("17_4fp76")
 
@@ -1016,7 +1016,7 @@ texture = ExtResource("19_j7grr")
 flip_h = true
 
 [node name="PohonKiri_05" type="Sprite2D" parent="Dekorasi/HutanKiri" unique_id=164485837]
-position = Vector2(35, 345)
+position = Vector2(57.000004, 219.00003)
 scale = Vector2(0.47368422, 0.47368422)
 texture = ExtResource("21_er31l")
 
@@ -1027,7 +1027,7 @@ texture = ExtResource("20_013tq")
 flip_h = true
 
 [node name="PohonKiri_07" type="Sprite2D" parent="Dekorasi/HutanKiri" unique_id=1705620380]
-position = Vector2(192.99998, 262)
+position = Vector2(178, 276)
 scale = Vector2(0.56842107, 0.56842107)
 texture = ExtResource("19_j7grr")
 
@@ -1152,10 +1152,10 @@ position = Vector2(1230, 530)
 [node name="DaftarSlotTower" type="Node2D" parent="." unique_id=9812960]
 
 [node name="Slot_01" parent="DaftarSlotTower" unique_id=1699525350 instance=ExtResource("26_8px05")]
-position = Vector2(250, 74)
+position = Vector2(338, 235)
 
 [node name="Slot_02" parent="DaftarSlotTower" unique_id=344990732 instance=ExtResource("26_8px05")]
-position = Vector2(769, 228)
+position = Vector2(774, 235)
 
 [node name="Slot_03" parent="DaftarSlotTower" unique_id=891954631 instance=ExtResource("26_8px05")]
 position = Vector2(137, 423)

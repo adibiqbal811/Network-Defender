@@ -60,7 +60,7 @@ func tampilkan(info: Dictionary = {}) -> void:
 	nomor_level_selesai = info.get("level", 1)
 	jumlah_bintang_didapat = info.get("bintang", 3)
 	var sisa_nyawa = info.get("nyawa", 5)
-	var sisa_packet = info.get("packet", 10)
+	var sisa_packet = info.get("packet", 20)
 	
 	# Nama Level
 	var nama_level = "ICE FOREST"

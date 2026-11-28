@@ -219,6 +219,8 @@ layout_mode = 2
 theme_override_colors/default_color = Color(0.9, 0.95, 1, 1)
 theme_override_font_sizes/normal_font_size = 13
 bbcode_enabled = true
+scroll_active = true
+scroll_horizontal = false
 text = "[b]Konteks Misi:[/b]
 Server Sentral berada di bawah ancaman invasi siber masif (Phishing, DDoS, Malware, Mama Pishing Anti). Sebagai Network Defense Commander, bangun menara pertahanan Firewall & Antivirus IDS/IPS, serta kerahkan Cyber Guard dan Fire Wizard untuk melindungi integritas sistem!
 

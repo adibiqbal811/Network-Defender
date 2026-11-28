@@ -156,7 +156,8 @@ theme_override_constants/outline_size = 2
 theme_override_font_sizes/normal_font_size = 14
 bbcode_enabled = true
 text = "Deskripsi tentang ancaman phishing..."
-scroll_active = false
+scroll_active = true
+scroll_horizontal = false
 
 [node name="StatsContainer" type="VBoxContainer" parent="DialogPanel/MarginContainer/MainVBox/ContentHBox/InformationVBox"]
 layout_mode = 2

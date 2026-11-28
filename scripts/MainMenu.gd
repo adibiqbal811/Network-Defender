@@ -66,6 +66,12 @@ func _on_button_hover(btn: Button, is_hovered: bool) -> void:
 func _on_start_pressed() -> void:
 	if tombol_start:
 		_animasi_klik(tombol_start)
+	
+	# Game baru dimulai: izinkan intro (dialog + panduan) tampil kembali
+	var gs = get_node_or_null("/root/GameState")
+	if gs:
+		gs.intro_awal_sudah_ditampilkan = false
+		gs.reset()
 		
 	# Navigasi ke Layar Pemilihan Level (Level 1, 2, 3)
 	var scene_level_select = "res://scenes/layar/LevelSelect.tscn"

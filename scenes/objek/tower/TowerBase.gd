@@ -15,7 +15,7 @@ extends Node2D
 @export var level: int = 1
 const MAX_LEVEL: int = 3
 
-@export var max_hp: int = 350 # Level 1 = 350 (2x lebih tebal dari musuh 100-150 HP), Level 2 = 600, Level 3 = 950
+@export var max_hp: int = 500 # Level 1 = 500 (Daya tahan mantap menahan gelombang musuh), Level 2 = 850, Level 3 = 1350
 @export var color_theme: Color = Color.WHITE
 @export var attack_range: float = 220.0
 @export var base_damage: int = 20
@@ -29,7 +29,7 @@ signal level_upgraded(new_level: int)
 signal tower_destroyed(tower: TowerBase)
 
 # --- RUNTIME VARIABLES ---
-var current_hp: int = 300
+var current_hp: int = 500
 var is_destroyed: bool = false
 var slot_induk: Node2D = null
 
@@ -236,13 +236,13 @@ func play_attack_animation(target: Node2D) -> void:
 			
 		tween_attack = create_tween()
 		
-		# 1. Fase Recoil / Tarik Ancang-Ancang
+		# 1. Fase Recoil / Tarik Ancang-Ancang Halus
 		if current_atk_tex and pelontar_sprite:
 			pelontar_sprite.texture = current_atk_tex
-		tween_attack.tween_property(node_pelontar_aktif, "position:y", recoil_pelontar_y, 0.09).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		tween_attack.parallel().tween_property(node_pelontar_aktif, "scale", Vector2(0.55, 0.48), 0.09)
+		tween_attack.tween_property(node_pelontar_aktif, "position:y", recoil_pelontar_y, 0.11).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tween_attack.parallel().tween_property(node_pelontar_aktif, "scale", Vector2(0.55, 0.48), 0.11)
 		if peluru_siaga_sprite and peluru_siaga_sprite.get_parent() != node_pelontar_aktif and peluru_siaga_sprite.visible:
-			tween_attack.parallel().tween_property(peluru_siaga_sprite, "position:y", recoil_pelontar_y + peluru_offset_y, 0.09)
+			tween_attack.parallel().tween_property(peluru_siaga_sprite, "position:y", recoil_pelontar_y + peluru_offset_y, 0.11)
 		
 		# 2. Fase Lontaran Melesat Cepat dari Bawah ke Atas
 		tween_attack.chain().tween_property(node_pelontar_aktif, "position:y", launch_pelontar_y, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -258,9 +258,9 @@ func play_attack_animation(target: Node2D) -> void:
 				fire_attack(target)
 		)
 		
-		# 3. Fase Meluncur Turun Kembali ke Bawah (Posisi Idle)
-		tween_attack.tween_property(node_pelontar_aktif, "position:y", idle_pelontar_y, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween_attack.parallel().tween_property(node_pelontar_aktif, "scale", Vector2(0.52, 0.52), 0.22)
+		# 3. Fase Meluncur Turun Kembali ke Bawah (Posisi Idle) dengan Damped Bouncing Halus
+		tween_attack.tween_property(node_pelontar_aktif, "position:y", idle_pelontar_y, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween_attack.parallel().tween_property(node_pelontar_aktif, "scale", Vector2(0.52, 0.52), 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		
 		# 4. Reload Peluru Baru di Mangkuk Pelontar
 		tween_attack.chain().tween_callback(func():
@@ -272,7 +272,7 @@ func play_attack_animation(target: Node2D) -> void:
 				peluru_siaga_sprite.scale = Vector2.ZERO
 				peluru_siaga_sprite.visible = true
 				var reload_tw = create_tween()
-				reload_tw.tween_property(peluru_siaga_sprite, "scale", skala_peluru_siaga, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				reload_tw.tween_property(peluru_siaga_sprite, "scale", skala_peluru_siaga, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			is_animating_attack = false
 		)
 	elif anim_sprite and anim_sprite.sprite_frames:
@@ -310,6 +310,13 @@ func fire_attack(target: Node2D) -> void:
 		if target.has_method("take_damage"):
 			target.take_damage(final_dmg)
 			
+	var am = get_tree().root.get_node_or_null("AudioManager") if is_inside_tree() else null
+	if am:
+		if (tower_type == "FIREWALL" or tower_type == "IDS_IPS") and am.has_method("putar_sfx_tower_firewall"):
+			am.putar_sfx_tower_firewall()
+		elif (tower_type == "ANTIVIRUS" or tower_type == "IDS") and am.has_method("putar_sfx_tower_antivirus"):
+			am.putar_sfx_tower_antivirus()
+			
 	target_attacked.emit(target, final_dmg)
 
 ## Menerima damage dari musuh (vilian)
@@ -324,7 +331,9 @@ func take_damage(amount: int) -> void:
 	if scene_teks_melayang:
 		var teks = scene_teks_melayang.instantiate() as Node2D
 		teks.global_position = global_position + Vector2(randf_range(-15.0, 15.0), -85.0)
-		get_tree().current_scene.add_child(teks)
+		var target_parent = get_tree().current_scene if (get_tree() and get_tree().current_scene) else get_parent()
+		if target_parent:
+			target_parent.add_child(teks)
 		if teks.has_method("set_teks"):
 			teks.set_teks("-%d" % amount, Color(1.0, 0.28, 0.28))
 			
@@ -412,9 +421,9 @@ func upgrade() -> bool:
 		
 	level += 1
 	if level == 2:
-		max_hp = 600
+		max_hp = 850
 	elif level == 3:
-		max_hp = 950
+		max_hp = 1350
 	current_hp = max_hp
 	_perbarui_bar_hp()
 	
@@ -443,6 +452,8 @@ func tampilkan_teks_melayang(pesan: String, warna: Color = Color.WHITE) -> void:
 	if scene_teks_melayang:
 		var teks = scene_teks_melayang.instantiate() as Node2D
 		teks.global_position = global_position + Vector2(0, -85)
-		get_tree().current_scene.add_child(teks)
+		var target_parent = get_tree().current_scene if (get_tree() and get_tree().current_scene) else get_parent()
+		if target_parent:
+			target_parent.add_child(teks)
 		if teks.has_method("set_teks"):
 			teks.set_teks(pesan, warna)
