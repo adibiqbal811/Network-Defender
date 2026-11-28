@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dha3v5m6g20pv"
-path="res://.godot/imported/bangunan.jpeg-a196d31c9f7b0fe496910b4f889c626a.ctex"
+uid="uid://cfos0nw6qegay"
+path="res://.godot/imported/slot_tower_neon.png-68d512f7ba76ec7f40bcc1d6405078a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilemap final/bangunan.jpeg"
-dest_files=["res://.godot/imported/bangunan.jpeg-a196d31c9f7b0fe496910b4f889c626a.ctex"]
+source_file="res://assets/tilemap-level3/slot_tower_neon.png"
+dest_files=["res://.godot/imported/slot_tower_neon.png-68d512f7ba76ec7f40bcc1d6405078a3.ctex"]
 
 [params]
 

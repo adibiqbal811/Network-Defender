@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/LevelSelect.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/main menu/2.jpeg" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/tilemap-level3/map3.jpeg" id="3_map3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card1_normal"]
 draw_center = false
@@ -160,9 +161,10 @@ mouse_filter = 2
 [node name="TombolLevel1" type="Button" parent="AreaKartu"]
 layout_mode = 0
 offset_left = 267.0
-offset_top = 172.0
+offset_top = 195.0
 offset_right = 485.0
-offset_bottom = 492.0
+offset_bottom = 499.0
+focus_neighbor_left = NodePath("../TombolLevel2")
 focus_neighbor_right = NodePath("../TombolLevel2")
 focus_neighbor_bottom = NodePath("../../TombolKembali")
 focus_next = NodePath("../TombolLevel2")
@@ -213,9 +215,9 @@ horizontal_alignment = 1
 [node name="TombolLevel2" type="Button" parent="AreaKartu"]
 layout_mode = 0
 offset_left = 531.0
-offset_top = 172.0
+offset_top = 195.0
 offset_right = 749.0
-offset_bottom = 492.0
+offset_bottom = 499.0
 focus_neighbor_left = NodePath("../TombolLevel1")
 focus_neighbor_right = NodePath("../TombolLevel3")
 focus_neighbor_bottom = NodePath("../../TombolKembali")
@@ -266,11 +268,12 @@ horizontal_alignment = 1
 
 [node name="TombolLevel3" type="Button" parent="AreaKartu"]
 layout_mode = 0
-offset_left = 796.0
-offset_top = 172.0
-offset_right = 1014.0
-offset_bottom = 492.0
+offset_left = 795.0
+offset_top = 195.0
+offset_right = 1015.0
+offset_bottom = 499.0
 focus_neighbor_left = NodePath("../TombolLevel2")
+focus_neighbor_right = NodePath("../TombolLevel1")
 focus_neighbor_bottom = NodePath("../../TombolKembali")
 focus_next = NodePath("../../TombolKembali")
 focus_previous = NodePath("../TombolLevel2")
@@ -278,6 +281,22 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_card_locked_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_card_locked_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_card_locked_hover")
 flat = true
+
+[node name="Thumbnail" type="TextureRect" parent="AreaKartu/TombolLevel3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 18.0
+offset_right = -16.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_map3")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Badge" type="PanelContainer" parent="AreaKartu/TombolLevel3"]
 layout_mode = 1

@@ -44,6 +44,7 @@ var GameState: Node:
 @onready var lbl_harga_fw: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolFirewall/BadgeHarga/LabelHarga")
 @onready var lbl_harga_ids: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS/BadgeHarga/LabelHarga")
 @onready var lbl_harga_ids_ips: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS_IPS/BadgeHarga/LabelHarga")
+@onready var lbl_nama_ids: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS/LabelNama")
 
 # Referensi Node UI Panel Upgrade
 @onready var panel_upgrade: Control = $PanelUpgrade
@@ -83,13 +84,15 @@ func _ready() -> void:
 			
 	_perbarui_ketersediaan_tower()
 
-## Menampilkan/menyembunyikan opsi Tower IDS/IPS sesuai Level saat ini:
-## Tower IDS/IPS hanya tersedia mulai Level 2 sebagai penangkal musuh Malware.
+## Menampilkan/menyembunyikan opsi Tower sesuai Level saat ini:
+## Tower Antivirus hanya tersedia mulai Level 2 (di Level 1 hanya Firewall).
+## Tower IDS/IPS dihapus dari permainan karena hanya 2 tower yang dipakai.
 func _perbarui_ketersediaan_tower() -> void:
-	if not btn_ids_ips:
-		return
 	var level = GameState.level_saat_ini if GameState else 1
-	btn_ids_ips.visible = level >= 2
+	if btn_ids:
+		btn_ids.visible = level >= 2
+	if btn_ids_ips:
+		btn_ids_ips.visible = false
 
 func buka_pada_slot(slot: Node2D) -> bool:
 	if not slot:
@@ -148,19 +151,34 @@ func _perbarui_status_tombol_bangun() -> void:
 	if lbl_harga_fw:
 		lbl_harga_fw.text = "🪙 %d Packet" % biaya_firewall
 		lbl_harga_fw.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_firewall else Color(1.0, 0.35, 0.35))
-	if lbl_harga_ids:
-		lbl_harga_ids.text = "🪙 %d Packet" % biaya_ids
-		lbl_harga_ids.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_ids else Color(1.0, 0.35, 0.35))
 	if lbl_harga_ids_ips:
 		lbl_harga_ids_ips.text = "🪙 %d Packet" % biaya_ids_ips
 		lbl_harga_ids_ips.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_ids_ips else Color(1.0, 0.35, 0.35))
 		
 	if btn_firewall:
 		btn_firewall.modulate = Color.WHITE if pkt >= biaya_firewall else Color(0.8, 0.8, 0.8, 0.7)
-	if btn_ids:
-		btn_ids.modulate = Color.WHITE if pkt >= biaya_ids else Color(0.8, 0.8, 0.8, 0.7)
 	if btn_ids_ips:
 		btn_ids_ips.modulate = Color.WHITE if pkt >= biaya_ids_ips else Color(0.8, 0.8, 0.8, 0.7)
+		
+	# Tower Antivirus TERKUNCI (abu-abu & tidak bisa ditekan) sampai Malware muncul.
+	var antivirus_terbuka: bool = GameState.boleh_bangun_antivirus() if GameState.has_method("boleh_bangun_antivirus") else true
+	if btn_ids:
+		if antivirus_terbuka:
+			btn_ids.disabled = false
+			btn_ids.modulate = Color.WHITE if pkt >= biaya_ids else Color(0.8, 0.8, 0.8, 0.7)
+			if lbl_nama_ids:
+				lbl_nama_ids.text = "Antivirus"
+			if lbl_harga_ids:
+				lbl_harga_ids.text = "🪙 %d Packet" % biaya_ids
+				lbl_harga_ids.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_ids else Color(1.0, 0.35, 0.35))
+		else:
+			btn_ids.disabled = true
+			btn_ids.modulate = Color(0.55, 0.55, 0.60, 0.70)
+			if lbl_nama_ids:
+				lbl_nama_ids.text = "🔒 Antivirus"
+			if lbl_harga_ids:
+				lbl_harga_ids.text = "🔒 Belum Bisa Dibangun"
+				lbl_harga_ids.add_theme_color_override("font_color", Color(0.82, 0.82, 0.88))
 
 func _perbarui_tampilan_upgrade() -> void:
 	if not tower_aktif or not is_instance_valid(tower_aktif):

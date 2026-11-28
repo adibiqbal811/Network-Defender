@@ -2,9 +2,9 @@ extends CanvasLayer
 
 ## PanduanSistem: Ensiklopedia & Panduan Taktis Keamanan Jaringan
 ## Memperkenalkan seluruh unit:
-## 1. Tower Pertahanan (Firewall & Antivirus/IDS)
-## 2. Pasukan Siber (Cyber Guard Prajurit & Fire Wizard)
-## 3. Ancaman Siber (Phishing, DDoS Flood, & Boss Mama Pishing Anti)
+## 1. Tower Pertahanan (Tower Firewall)
+## 2. Pasukan Siber (Cyber Guard Prajurit)
+## 3. Ancaman Siber (Phishing & DDoS Flood)
 ## Bekerja dalam process_mode = PROCESS_MODE_ALWAYS agar dapat dioperasikan saat pause.
 
 signal panduan_selesai
@@ -69,9 +69,9 @@ func _siapkan_data_entitas() -> void:
 		"kategori": "TOWER PERTAHANAN",
 		"warna_kategori": Color(0.1, 0.9, 1.0),
 		"nama": "Tower Firewall",
-		"caption": "Inspeksi Perimeter & Anti-Paket Jahat",
+		"caption": "Tembok Api Digital & Penyaring Lalu Lintas",
 		"tekstur": tex_fw,
-		"deskripsi": "Firewall merupakan lini proteksi pertama yang menyaring setiap aliran transmisi di gateway jaringan.\n\nMemancarkan tembakan laser berfrekuensi tinggi untuk memusnahkan paket anomali sebelum mendekati server inti.\n\n[color=#38d9a9][b]Kunci Taktis: Pasang di dekat titik masuk musuh untuk mencicil gelombang awal.[/b][/color]",
+		"deskripsi": "Firewall adalah tembok api (firewall) digital — garis pertahanan pertama sebuah jaringan. Tugasnya memeriksa setiap paket data yang masuk dan keluar berdasarkan aturan penyaringan (rule), lalu menolak lalu lintas mencurigakan sebelum menyentuh server inti.\n\nDi sini, Tower Firewall memancarkan tembakan laser berfrekuensi tinggi untuk memusnahkan paket anomali. Ia mengamankan jaringan dari dua serangan sekaligus: memblokir paket [b]Phishing[/b] yang menyamar sebagai lalu lintas resmi, dan meredam banjir paket [b]DDoS[/b] agar bandwidth server tidak habis.\n\n[color=#38d9a9][b]Kunci Taktis: Pasang di dekat titik masuk musuh untuk mencicil gelombang awal.[/b][/color]",
 		"stats": [
 			{"k": "Tipe Unit", "v": "Menara Keamanan Perimeter"},
 			{"k": "Ketahanan (HP)", "v": "500 HP (Lv 1) / 1350 HP (Lv 3)"},
@@ -84,30 +84,7 @@ func _siapkan_data_entitas() -> void:
 		]
 	})
 	
-	# 2. TOWER ANTIVIRUS (IDS/IPS)
-	var tex_ids = _muat_tekstur_atlas("res://assets/tower-baru/PNG/12.png", Rect2(0, 0, 160, 160))
-	if not tex_ids:
-		tex_ids = _muat_tekstur("res://assets/tower-baru/PNG/12.png")
-	daftar_entitas.append({
-		"kategori": "TOWER PERTAHANAN",
-		"warna_kategori": Color(0.1, 0.9, 1.0),
-		"nama": "Tower Antivirus (IDS / IPS)",
-		"caption": "Sistem Deteksi Intrusi & Deep Packet Inspection",
-		"tekstur": tex_ids,
-		"deskripsi": "Intrusion Detection & Prevention System (IDS/IPS) membedah struktur payload secara mendalam.\n\nMenembakkan proyektil digital penetrasi berat yang mampu mengikis armor tebal musuh bervolume tinggi.\n\n[color=#a78bfa][b]Kunci Taktis: Sangat efektif dipadukan bersama prajurit untuk menumpas musuh berkumpul.[/b][/color]",
-		"stats": [
-			{"k": "Tipe Unit", "v": "Menara Scanning Mendalam"},
-			{"k": "Ketahanan (HP)", "v": "500 HP (Lv 1) / 1350 HP (Lv 3)"},
-			{"k": "Biaya Bangun", "v": "5 Data Packet"},
-			{"k": "Damage Tembak", "v": "25 Damage (Penetrasi Berat)"},
-			{"k": "Jarak Jangkauan", "v": "175 px (Lv 1) s/d 280 px (Lv 3)"},
-			{"k": "Kecepatan Tembak", "v": "0.75 detik / tembakan"},
-			{"k": "Tingkat Upgrade", "v": "Lv 2 (20 Packet) / Lv 3 (40 Packet)"},
-			{"k": "Kapasitas Pasukan", "v": "Maksimal 7 Fire Wizard per Tower"}
-		]
-	})
-	
-	# 3. PRAJURIT (CYBER GUARD)
+	# 2. PRAJURIT (CYBER GUARD)
 	var tex_soldier = _muat_tekstur_atlas("res://assets/prajurit-tower/ninja/Ninja_Monk/Idle.png", Rect2(0, 0, 96, 96))
 	daftar_entitas.append({
 		"kategori": "PASUKAN SIBER",
@@ -128,38 +105,18 @@ func _siapkan_data_entitas() -> void:
 		]
 	})
 	
-	# 4. WIZARD (FIRE WIZARD)
-	var tex_wiz = _muat_tekstur_atlas("res://assets/prajurit-tower/wizard/Fire Wizard/Idle.png", Rect2(0, 0, 128, 128))
-	daftar_entitas.append({
-		"kategori": "PASUKAN SIBER",
-		"warna_kategori": Color(1.0, 0.65, 0.1),
-		"nama": "Fire Wizard (Penyihir Api)",
-		"caption": "Penyerang Bola Api Jarak Jauh",
-		"tekstur": tex_wiz,
-		"deskripsi": "Penyihir siber dengan manipulasi energi panas digital bertegangan tinggi.\n\nMelontarkan bola api (Fireball) membara ke arah musuh dari jarak aman tanpa tersentuh pertempuran fisik.\n\n[color=#fb923c][b]Taktik Panggilan: Ketika dipanggil dalam kelompok, Wizard menyebar secara dinamis agar tidak menumpuk.[/b][/color]",
-		"stats": [
-			{"k": "Tipe Petarung", "v": "Ranged Magic (Jarak Jauh)"},
-			{"k": "Kesehatan (HP)", "v": "100 HP"},
-			{"k": "Damage Fireball", "v": "25 Damage (Sihir Api)"},
-			{"k": "Jarak Serang", "v": "175 px (Setara Tower Lv 1-2)"},
-			{"k": "Radius Patroli", "v": "190 px (Setara Tower Lv 2)"},
-			{"k": "Jeda Merapal", "v": "1.0 detik"},
-			{"k": "Formasi Spawn", "v": "Menyebar Otomatis (Scatter)"}
-		]
-	})
-	
-	# 5. MUSUH PHISHING
+	# 3. MUSUH PHISHING
 	var tex_phish = _muat_tekstur_atlas("res://assets/musuh/skeleton/Skeleton_Archer/Shot_1.png", Rect2(0, 0, 128, 128))
 	daftar_entitas.append({
 		"kategori": "ANCAMAN SIBER",
 		"warna_kategori": Color(1.0, 0.35, 0.35),
 		"nama": "Phishing Attack",
-		"caption": "Paket Manipulasi & Pencurian Kredensial",
+		"caption": "Rekayasa Sosial & Pencurian Kredensial",
 		"tekstur": tex_phish,
-		"deskripsi": "Paket anomali yang menyamar menyerupai lalu lintas resmi guna mengelabui verifikasi sistem.\n\nBergerak sangat lincah menuju server inti dan menembakkan panah kode eksploitasi berbahaya dari kejauhan.\n\n[color=#f87171][b]Metode Konter: Tahan laju pergerakannya dengan Cyber Guard dan eliminasi dengan Firewall.[/b][/color]",
+		"deskripsi": "Phishing adalah serangan rekayasa sosial (social engineering): penyerang menyamar sebagai pihak tepercaya — lewat surel, tautan, atau situs palsu — untuk mengelabui pengguna agar menyerahkan data rahasia seperti kata sandi atau nomor kartu kredit.\n\nDi sini, paket Phishing meniru lalu lintas resmi agar lolos verifikasi. Ia bergerak sangat lincah menuju server inti dan menembakkan panah kode eksploitasi dari kejauhan.\n\n[color=#f87171][b]Metode Konter: Hadang lajunya dengan Cyber Guard, lalu musnahkan memakai tembakan Tower Firewall yang menyaring paket mencurigakan.[/b][/color]",
 		"stats": [
 			{"k": "Tipe Ancaman", "v": "Ranged Infiltrator (Penyusup Cepat)"},
-			{"k": "Kesehatan (HP)", "v": "100 HP (base) · W1:100 / W5:380"},
+			{"k": "Kesehatan (HP)", "v": "Base 100 · W1:150 / W5:350"},
 			{"k": "Damage Tebasan", "v": "W1: 10, W2: 15, W3: 20, W4: 25, W5: 30"},
 			{"k": "Kecepatan Lari", "v": "38 px/s (Lincah Sedang)"},
 			{"k": "Hadiah Bounty", "v": "+3 Data Packet"},
@@ -169,7 +126,7 @@ func _siapkan_data_entitas() -> void:
 		]
 	})
 	
-	# 6. MUSUH DDOS FLOOD
+	# 4. MUSUH DDOS FLOOD
 	var tex_ddos = _muat_tekstur_atlas("res://assets/musuh/skeleton/Skeleton_Warrior/Idle.png", Rect2(0, 0, 128, 128))
 	daftar_entitas.append({
 		"kategori": "ANCAMAN SIBER",
@@ -177,35 +134,16 @@ func _siapkan_data_entitas() -> void:
 		"nama": "DDoS Flood Attack",
 		"caption": "Banjir Lalu Lintas & Beban Kapasitas Server",
 		"tekstur": tex_ddos,
-		"deskripsi": "Distributed Denial of Service (DDoS) menyerbu jalur pertahanan dalam gerombolan bervolume raksasa.\n\nBerbadan tebal dan dirancang untuk menghabiskan sumber daya pertahanan agar server kehabisan bandwidth.\n\n[color=#f87171][b]Metode Konter: Gunakan proyektil penetrasi Tower Antivirus serta bola api Wizard.[/b][/color]",
+		"deskripsi": "DDoS (Distributed Denial of Service) adalah serangan yang membanjiri server dengan lalu lintas palsu dalam jumlah raksasa dari banyak sumber sekaligus, sehingga sumber daya dan bandwidth habis dan layanan resmi tak dapat diakses.\n\nBerbadan tebal, banjir paket ini menyerbu jalur pertahanan secara beruntun untuk melumpuhkan kapasitas server.\n\n[color=#f87171][b]Metode Konter: Redam gerombolan dengan tembakan beruntun Tower Firewall yang menyaring dan membuang paket banjir.[/b][/color]",
 		"stats": [
 			{"k": "Tipe Ancaman", "v": "Heavy Swarm (Banjir Massal)"},
-			{"k": "Kesehatan (HP)", "v": "100 HP (base) · W1:100 / W5:300"},
+			{"k": "Kesehatan (HP)", "v": "Base 100 · W1:150 / W5:350"},
 			{"k": "Damage Tebasan", "v": "W2: 10, W3: 20, W4: 30, W5: 40"},
 			{"k": "Kecepatan Lari", "v": "25 px/s (Lambat Stabil)"},
 			{"k": "Hadiah Bounty", "v": "+3 Data Packet"},
 			{"k": "Dampak Server", "v": "-1 Ketahanan Jaringan"},
 			{"k": "Karakteristik", "v": "Gerombolan Beruntun"},
 			{"k": "Muncul Di", "v": "Mulai Wave 2"}
-		]
-	})
-	
-	# 7. BOSS MAMA PISHING ANTI
-	var tex_boss = _muat_tekstur_atlas("res://assets/musuh/minotaur/Minotaur_3/Idle.png", Rect2(0, 0, 128, 128))
-	daftar_entitas.append({
-		"kategori": "ANCAMAN SIBER",
-		"warna_kategori": Color(1.0, 0.2, 0.4),
-		"nama": "Mama Pishing Anti (Final Boss)",
-		"caption": "Malware Tingkat Kernel & Eksploitasi Kritis",
-		"tekstur": tex_boss,
-		"deskripsi": "Ancaman bencana siber paling mematikan. Menginfeksi struktur kernel terdalam dengan jutaan kode mutasi.\n\nMemiliki daya tahan luar biasa, kapak pemusnah prajurit sekali serang, dan mengancam meruntuhkan server seketika.\n\n[color=#ef4444][b]Peringatan Bahaya: Kerahkan seluruh kapasitas menara dan prajurit di Wave 5 untuk menumbangkannya![/b][/color]",
-		"stats": [
-			{"k": "Tipe Ancaman", "v": "Super Threat (Final Boss)"},
-			{"k": "Kesehatan (HP)", "v": "10500 HP (3 Lapis: 4000 / 3500 / 3000)"},
-			{"k": "Damage Tebasan", "v": "160 - 230 DMG (Fatal Melee)"},
-			{"k": "Dampak Server", "v": "-5 Kerusakan Sekaligus!"},
-			{"k": "Hadiah Bounty", "v": "+60 Data Packet"},
-			{"k": "Waktu Kemunculan", "v": "Puncak Akhir Wave 5"}
 		]
 	})
 
@@ -257,9 +195,9 @@ func _lompat_ke_kategori(kat: String) -> void:
 		"TOWER":
 			indeks_sekarang = 0
 		"PASUKAN":
-			indeks_sekarang = 2
+			indeks_sekarang = 1
 		"MUSUH":
-			indeks_sekarang = 4
+			indeks_sekarang = 2
 	_tampilkan_entitas(indeks_sekarang)
 
 func _tampilkan_entitas(idx: int) -> void:

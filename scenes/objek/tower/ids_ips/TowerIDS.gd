@@ -133,5 +133,13 @@ func terapkan_upgrade_stats() -> void:
 	perbarui_jangkauan_shape()
 	terapkan_visual_level()
 
-func get_damage_multiplier(_enemy_attack_type: String) -> float:
+## Matriks Efektivitas Tower Antivirus:
+## - SANGAT KUAT vs MALWARE & RANSOMWARE (damage 2x lipat)
+## - LEMAH vs PHISHING & DDOS (damage lebih kecil)
+func get_damage_multiplier(enemy_attack_type: String) -> float:
+	var clean_type = enemy_attack_type.strip_edges().to_upper()
+	if clean_type == "MALWARE" or clean_type == "RANSOMWARE":
+		return 2.0
+	if clean_type == "PHISHING" or clean_type == "DDOS":
+		return 0.5
 	return 1.0

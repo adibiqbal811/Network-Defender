@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4555nfckl6t4"
-path="res://.godot/imported/elemen-jalan.jpeg-f6c57857bd72e74997f3f537545764c1.ctex"
+uid="uid://bhi5yxokrmt0g"
+path="res://.godot/imported/threat_intel.svg-ddf5999159cf3a70369249036459ce90.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilemap final/elemen-jalan.jpeg"
-dest_files=["res://.godot/imported/elemen-jalan.jpeg-f6c57857bd72e74997f3f537545764c1.ctex"]
+source_file="res://assets/item/threat_intel.svg"
+dest_files=["res://.godot/imported/threat_intel.svg-ddf5999159cf3a70369249036459ce90.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

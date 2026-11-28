@@ -17,7 +17,7 @@ const PATH_SFX_CYBER_GUARD: String = "res://assets/audio/sfx/sfx_cyber_guard.wav
 const PATH_SFX_FIRE_WIZARD: String = "res://assets/audio/sfx/sfx_fire_wizard.wav"
 const PATH_SFX_ENEMY_PHISHING: String = "res://assets/audio/sfx/sfx_enemy_phishing.wav"
 const PATH_SFX_ENEMY_DDOS: String = "res://assets/audio/sfx/sfx_enemy_ddos.wav"
-const PATH_SFX_ENEMY_BOSS: String = "res://assets/audio/sfx/sfx_enemy_boss.wav"
+const PATH_SFX_ENEMY_BRUTE: String = "res://assets/audio/sfx/sfx_enemy_boss.wav"
 
 var battle_stream: AudioStream = null
 var sfx_click_stream: AudioStream = null
@@ -30,7 +30,7 @@ var sfx_cyber_guard_stream: AudioStream = null
 var sfx_fire_wizard_stream: AudioStream = null
 var sfx_enemy_phishing_stream: AudioStream = null
 var sfx_enemy_ddos_stream: AudioStream = null
-var sfx_enemy_boss_stream: AudioStream = null
+var sfx_enemy_brute_stream: AudioStream = null
 
 var bgm_player: AudioStreamPlayer = null
 var volume_normal_db: float = -8.0
@@ -99,8 +99,8 @@ func _muat_aset_audio() -> void:
 		sfx_enemy_phishing_stream = load(PATH_SFX_ENEMY_PHISHING)
 	if ResourceLoader.exists(PATH_SFX_ENEMY_DDOS):
 		sfx_enemy_ddos_stream = load(PATH_SFX_ENEMY_DDOS)
-	if ResourceLoader.exists(PATH_SFX_ENEMY_BOSS):
-		sfx_enemy_boss_stream = load(PATH_SFX_ENEMY_BOSS)
+	if ResourceLoader.exists(PATH_SFX_ENEMY_BRUTE):
+		sfx_enemy_brute_stream = load(PATH_SFX_ENEMY_BRUTE)
 
 # --- SISTEM OTOMATISASI SUARA TOMBOL ---
 func _hubungkan_semua_tombol_di_scene() -> void:
@@ -173,10 +173,14 @@ func putar_sfx_enemy_ddos() -> void:
 	if sfx_enemy_ddos_stream:
 		putar_sfx(sfx_enemy_ddos_stream, -1.8, randf_range(0.95, 1.05))
 
-## 7. Final Boss (Mama Pishing Anti): Ayunan kapak raksasa gempa berdamage dahsyat
-func putar_sfx_enemy_boss() -> void:
-	if sfx_enemy_boss_stream:
-		putar_sfx(sfx_enemy_boss_stream, -0.5, randf_range(0.94, 1.04))
+## 7. Brute Force (Karasu Tengu): hantaman berat. Memakai SFX boss yang belum terpakai.
+func putar_sfx_enemy_brute_force() -> void:
+	if sfx_enemy_brute_stream:
+		putar_sfx(sfx_enemy_brute_stream, -1.2, randf_range(0.94, 1.02))
+
+## 8. SQL Injection (Kitsune): semburan api. Memakai SFX Fire Wizard agar beda dari musuh lain.
+func putar_sfx_enemy_sql_injection() -> void:
+	putar_sfx_fire_wizard()
 
 ## Memutar sound effect dari pool
 func putar_sfx(stream: AudioStream, vol_db: float = -2.0, pitch: float = 1.0) -> void:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ibe5a2f6px4l"
-path="res://.godot/imported/Terrain.jpeg-30df8cdc707f9a09a22ea9b608fd244c.ctex"
+uid="uid://pmyptir0j6b5"
+path="res://.godot/imported/map3.jpeg-837eba48dc06af9b6f87f609d6685591.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tilemap final/Terrain.jpeg"
-dest_files=["res://.godot/imported/Terrain.jpeg-30df8cdc707f9a09a22ea9b608fd244c.ctex"]
+source_file="res://assets/tilemap-level3/map3.jpeg"
+dest_files=["res://.godot/imported/map3.jpeg-837eba48dc06af9b6f87f609d6685591.ctex"]
 
 [params]
 

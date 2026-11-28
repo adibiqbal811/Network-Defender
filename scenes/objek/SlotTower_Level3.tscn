@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/SlotTower.gd" id="1_slot"]
+[ext_resource type="Texture2D" path="res://assets/tilemap-level3/slot_tower_neon.png" id="2_neon"]
+
+[node name="SlotTower" type="Node2D" groups=["slot_tower"]]
+script = ExtResource("1_slot")
+
+[node name="Bantalan" type="Sprite2D" parent="."]
+scale = Vector2(0.5263158, 0.5263158)
+texture = ExtResource("2_neon")
+
+[node name="Titik" type="Marker2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="."]

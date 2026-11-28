@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ItemSecurityPatch.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/item/security_patch.svg" id="2_icon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 34.0
+
+[node name="ItemSecurityPatch" type="Node2D"]
+z_index = 22
+script = ExtResource("1_script")
+
+[node name="Halo" type="Sprite2D" parent="."]
+modulate = Color(0.45, 1, 0.35, 0.24)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("2_icon")
+
+[node name="Ikon" type="Sprite2D" parent="."]
+texture = ExtResource("2_icon")
+texture_filter = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+input_pickable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_pickup")

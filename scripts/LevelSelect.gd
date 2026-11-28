@@ -41,7 +41,7 @@ func _ready() -> void:
 	call_deferred("_setup_initial_focus")
 
 func _setup_level_cards() -> void:
-	var level_maks_terbuka: int = 3
+	var level_maks_terbuka: int = 1
 	var bintang_data: Dictionary = { 1: 0, 2: 0, 3: 0 }
 	
 	if GameState:
@@ -67,6 +67,13 @@ func _atur_kartu_level(nomor: int, btn: Button, nama_level: String, is_unlocked:
 		# STATUS TERBUKA (Siap Dimainkan)
 		_setup_button_hover(btn, true)
 		btn.pressed.connect(func(): _on_level_dipilih(nomor, nama_level, btn))
+		if btn_level_1:
+			var s_norm = btn_level_1.get_theme_stylebox("normal")
+			var s_hov = btn_level_1.get_theme_stylebox("hover")
+			var s_foc = btn_level_1.get_theme_stylebox("focus")
+			if s_norm: btn.add_theme_stylebox_override("normal", s_norm)
+			if s_hov: btn.add_theme_stylebox_override("hover", s_hov)
+			if s_foc: btn.add_theme_stylebox_override("focus", s_foc)
 		
 		# Format teks bintang jika sudah pernah menang
 		var bintang_str = ""

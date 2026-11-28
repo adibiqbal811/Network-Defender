@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://1xpo24bx63ux"]
+
+[ext_resource type="Script" uid="uid://d1vysjqvyeyxi" path="res://scripts/ItemThreatIntel.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bhi5yxokrmt0g" path="res://assets/item/threat_intel.svg" id="2_icon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 34.0
+
+[node name="ItemThreatIntel" type="Node2D" unique_id=1111554072]
+z_index = 22
+script = ExtResource("1_script")
+
+[node name="Halo" type="Sprite2D" parent="." unique_id=1073053160]
+modulate = Color(0.16, 0.85, 1, 0.24)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("2_icon")
+
+[node name="Ikon" type="Sprite2D" parent="." unique_id=1187631441]
+texture_filter = 1
+texture = ExtResource("2_icon")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1851120343]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=771070527]
+shape = SubResource("CircleShape2D_pickup")

@@ -34,8 +34,7 @@ var last_global_pos: Vector2 = Vector2.ZERO
 var wave_level: int = 1:
 	set(val):
 		wave_level = maxi(1, val)
-		if not (self is EnemyBoss):
-			perbarui_damage_wave()
+		perbarui_damage_wave()
 
 func perbarui_damage_wave() -> void:
 	var clean_type = (enemy_type if not enemy_type.is_empty() else attack_type).to_upper()
@@ -358,10 +357,7 @@ func putar_suara_serang() -> void:
 	var am = get_tree().root.get_node_or_null("AudioManager") if is_inside_tree() else null
 	if not am:
 		return
-	if self is EnemyBoss:
-		if am.has_method("putar_sfx_enemy_boss"):
-			am.putar_sfx_enemy_boss()
-	elif enemy_type == "DDOS" or attack_type == "DDOS":
+	if enemy_type == "DDOS" or attack_type == "DDOS":
 		if am.has_method("putar_sfx_enemy_ddos"):
 			am.putar_sfx_enemy_ddos()
 	else:

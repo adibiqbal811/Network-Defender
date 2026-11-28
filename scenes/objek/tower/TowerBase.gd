@@ -33,6 +33,12 @@ var current_hp: int = 500
 var is_destroyed: bool = false
 var slot_induk: Node2D = null
 
+# --- EFEK VISUAL BOOSTER DAMAGE (+30%) ---
+const WARNA_EFEK_BOOSTER: Color = Color(1.0, 0.82, 0.32, 1.0) # Pendar emas saat booster aktif
+var efek_booster: Sprite2D = null
+var tween_booster: Tween = null
+var booster_sedang_aktif: bool = false
+
 # Node Referensi Visual
 @onready var base_sprite: Sprite2D = get_node_or_null("BaseSprite")
 @onready var tiang_sprite: Sprite2D = get_node_or_null("TiangSprite")
@@ -69,6 +75,8 @@ var is_animating_attack: bool = false
 var tween_attack: Tween = null
 var float_phase: float = 0.0
 var skala_peluru_siaga: Vector2 = Vector2.ONE
+# Skala dasar visual tower (dipakai untuk restore setelah animasi upgrade).
+var skala_dasar_visual: Vector2 = Vector2.ONE
 
 # UI Bar HP Tower
 var bar_hp_node: Node2D = null
@@ -104,6 +112,7 @@ func _ready() -> void:
 	if peluru_siaga_sprite:
 		skala_peluru_siaga = peluru_siaga_sprite.scale
 	perbarui_jangkauan_shape()
+	_siapkan_efek_booster()
 
 func _buat_bar_hp() -> void:
 	bar_hp_node = Node2D.new()
@@ -149,6 +158,69 @@ func terapkan_visual_level() -> void:
 func perbarui_jangkauan_shape() -> void:
 	if range_shape and range_shape.shape is CircleShape2D:
 		(range_shape.shape as CircleShape2D).radius = attack_range
+
+## Menyiapkan lapisan pendar yang menyala saat booster damage global (+30%) aktif.
+func _siapkan_efek_booster() -> void:
+	_buat_efek_booster()
+	if GameState and GameState.has_signal("booster_damage_berubah"):
+		if not GameState.booster_damage_berubah.is_connected(_on_booster_damage_berubah):
+			GameState.booster_damage_berubah.connect(_on_booster_damage_berubah)
+	_on_booster_damage_berubah(
+		GameState.booster_damage_aktif() if GameState and GameState.has_method("booster_damage_aktif") else false,
+		0
+	)
+
+func _buat_efek_booster() -> void:
+	if not base_sprite or not base_sprite.texture:
+		return
+	efek_booster = Sprite2D.new()
+	efek_booster.name = "EfekBooster"
+	efek_booster.z_index = 1
+	efek_booster.texture_filter = base_sprite.texture_filter
+	efek_booster.modulate = WARNA_EFEK_BOOSTER
+	efek_booster.visible = false
+	# Blend aditif agar tower tampak memancarkan cahaya emas, bukan sekadar berubah warna
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	efek_booster.material = mat
+	_samakan_dengan_base()
+	add_child(efek_booster)
+
+## Menyamakan bentuk pendar dengan body tower aktif (ikut berubah saat upgrade level).
+func _samakan_dengan_base() -> void:
+	if not efek_booster or not base_sprite:
+		return
+	efek_booster.texture = base_sprite.texture
+	efek_booster.position = base_sprite.position
+	efek_booster.scale = base_sprite.scale
+
+func _on_booster_damage_berubah(aktif: bool, _detik_sisa: int) -> void:
+	if aktif == booster_sedang_aktif:
+		return
+	booster_sedang_aktif = aktif
+	_terapkan_efek_booster(aktif)
+
+func _terapkan_efek_booster(aktif: bool) -> void:
+	if tween_booster and tween_booster.is_valid():
+		tween_booster.kill()
+	if not efek_booster or not is_instance_valid(efek_booster):
+		return
+
+	if aktif:
+		_samakan_dengan_base()
+		efek_booster.visible = true
+		efek_booster.modulate = WARNA_EFEK_BOOSTER
+		efek_booster.modulate.a = 0.0
+		tween_booster = create_tween().set_loops()
+		tween_booster.tween_property(efek_booster, "modulate:a", 0.85, 0.5).set_trans(Tween.TRANS_SINE)
+		tween_booster.tween_property(efek_booster, "modulate:a", 0.35, 0.5).set_trans(Tween.TRANS_SINE)
+	else:
+		var tw := create_tween()
+		tw.tween_property(efek_booster, "modulate:a", 0.0, 0.35)
+		tw.tween_callback(func() -> void:
+			if is_instance_valid(efek_booster):
+				efek_booster.visible = false
+		)
 
 func _process(_delta: float) -> void:
 	if is_destroyed:
@@ -200,11 +272,18 @@ func find_furthest_target() -> Node2D:
 func get_damage_multiplier(enemy_attack_type: String) -> float:
 	var clean_type = enemy_attack_type.strip_edges().to_upper()
 	if tower_type.to_upper().begins_with("FIREWALL") or tower_type.to_upper() == "FW":
+		# Firewall: kuat vs Phishing & DDoS, lemah vs Malware & Ransomware
 		if clean_type == "PHISHING" or clean_type == "DDOS":
 			return 2.0
-		else:
+		elif clean_type == "MALWARE" or clean_type == "RANSOMWARE":
 			return 0.5
+		return 1.0
 	elif tower_type.to_upper().begins_with("IDS") or tower_type.to_upper().begins_with("IPS") or tower_type.to_upper().begins_with("ANTIVIRUS"):
+		# Antivirus: kuat vs Malware & Ransomware, lemah vs Phishing & DDoS
+		if clean_type == "MALWARE" or clean_type == "RANSOMWARE":
+			return 2.0
+		elif clean_type == "PHISHING" or clean_type == "DDOS":
+			return 0.5
 		return 1.0
 	return 1.0
 
@@ -219,6 +298,8 @@ func calculate_damage(target: Node2D) -> int:
 		
 	var multiplier = get_damage_multiplier(type_str)
 	var final_damage = int(round(float(base_damage) * multiplier))
+	if GameState and GameState.has_method("booster_damage_aktif") and GameState.booster_damage_aktif():
+		final_damage = int(round(float(final_damage) * GameState.MULTIPLIER_BOOSTER_TOWER))
 	return maxi(1, final_damage)
 
 ## Serangan Menembak: Menggerakkan alat pelontar secara dinamis & meluncurkan proyektil
@@ -435,8 +516,8 @@ func upgrade() -> bool:
 		
 	# Efek pop scale feedback upgrade
 	var tw = create_tween()
-	tw.tween_property(self, "scale", Vector2(1.15, 1.15), 0.08).set_trans(Tween.TRANS_BACK)
-	tw.tween_property(self, "scale", Vector2.ONE, 0.12)
+	tw.tween_property(self, "scale", skala_dasar_visual * 1.15, 0.08).set_trans(Tween.TRANS_BACK)
+	tw.tween_property(self, "scale", skala_dasar_visual, 0.12)
 	
 	if level >= MAX_LEVEL:
 		tampilkan_teks_melayang("★ FINAL LEVEL %d! (HP %d)" % [level, max_hp], Color(1.0, 0.85, 0.2))

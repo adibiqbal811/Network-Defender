@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://diy18pnakmpqp"]
+
+[ext_resource type="Texture2D" uid="uid://pmyptir0j6b5" path="res://assets/tilemap-level3/map3.jpeg" id="1_map"]
+[ext_resource type="Script" uid="uid://dhcx86ju8sgvr" path="res://scripts/SlotTower.gd" id="2_slot"]
+[ext_resource type="PackedScene" path="res://scenes/map/JalurMusuh.tscn" id="3_path"]
+[ext_resource type="PackedScene" path="res://scenes/objek/PintuInternet.tscn" id="4_internet"]
+[ext_resource type="PackedScene" path="res://scenes/objek/PintuServer.tscn" id="5_server"]
+[ext_resource type="Texture2D" uid="uid://cfos0nw6qegay" path="res://assets/tilemap-level3/slot_tower_neon.png" id="6_neon"]
+
+[sub_resource type="Curve2D" id="Curve2D_kiri"]
+_data = {
+"points": PackedVector2Array(0, 0, 80, 0, 69, 572, -4.463135, -0.8210529, 4.463135, 0.8210529, 187, 573, -5.0315685, -0.4420948, 5.0315685, 0.4420948, 243, 602, 0.65501213, 0.7043953, -0.65501213, -0.7043953, 305, 634, 1.3221073, -0.1579094, -1.3221073, 0.1579094, 379, 636, 0.4515791, 5.2610397, -0.4515791, -5.2610397, 448, 634, 0, 0, 0, 0, 509, 624, 0, 0, 0, 0, 541, 603, -2.3884163, -0.7073784, 2.3884163, 0.7073784, 558, 587, 0, 0, 0, 0, 552, 534, 0, 0, 0, 0, 510, 498, 0, 0, 0, 0, 437, 468, -0.21194458, 4.756613, 0.21194458, -4.756613, 407, 409, 0, 0, 0, 0, 426, 362, 0, 0, 0, 0, 487, 350, -2.1275978, 0.130095, 2.1275978, -0.130095, 559, 349, 0, 0, 0, 0, 612, 345, -0.5203781, 1.7373142, 0.5203781, -1.7373142, 639, 320, 0, 0, 0, 0, 648, 284, -0.92866325, 1.072197, 0.92866325, -1.072197, 647, 254, -1.6246243, 1.9290924, 1.6246243, -1.9290924, 622, 217, 2.9789352, -0.26316166, -2.9789352, 0.26316166, 556, 189, 0.04483986, 2.5683956, -0.04483986, -2.5683956, 520, 125)
+}
+point_count = 23
+
+[sub_resource type="Curve2D" id="Curve2D_kanan"]
+_data = {
+"points": PackedVector2Array(0, 0, -80, 0, 1089, 631, 2.464325, -1.2021035, -2.464325, 1.2021035, 1034, 632, 11.341103, 1.1758099, -11.341103, -1.1758099, 924, 626, 0, 2.325325, 0, -2.325325, 829, 589, 0, 5.931637, 0, -5.931637, 816, 522, 0, 3.4000015, 0, -3.4000015, 813, 428, -4.7999997, 12.800001, 4.7999997, -12.800001, 896, 338, -1.2000008, 8.800001, 1.2000008, -8.800001, 947, 278, -1.999999, 6.800001, 1.999999, -6.800001, 918, 229, 2.2000008, 2.4000015, -2.2000008, -2.4000015, 872, 199, 5.000004, 3.9999998, -5.000004, -3.9999998, 814, 194, 4.09568, -4.105264, -4.09568, 4.105264, 701, 200, 7.3062096, 0.37320584, -7.3062096, -0.37320584, 585, 193, 0, 0, 0, 0, 538, 168, 11.937796, 11.789472, -11.937796, -11.789472, 520, 125)
+}
+point_count = 15
+
+[node name="Map" type="Node2D" unique_id=1175944366]
+
+[node name="Tanah" type="Node2D" parent="." unique_id=991890263]
+
+[node name="GroundSprite" type="Sprite2D" parent="Tanah" unique_id=963504898]
+position = Vector2(640, 360)
+scale = Vector2(0.9302326, 0.9375)
+texture = ExtResource("1_map")
+
+[node name="JalurMusuh_Kiri" parent="." unique_id=61468262 instance=ExtResource("3_path")]
+curve = SubResource("Curve2D_kiri")
+
+[node name="JalurMusuh_Kanan" parent="." unique_id=1902736486 instance=ExtResource("3_path")]
+curve = SubResource("Curve2D_kanan")
+
+[node name="PintuInternet_Kiri" parent="." unique_id=1645037079 instance=ExtResource("4_internet")]
+position = Vector2(75, 568)
+script = null
+
+[node name="PintuInternet_Kanan" parent="." unique_id=202592679 instance=ExtResource("4_internet")]
+position = Vector2(1089, 629)
+script = null
+
+[node name="PintuServer" parent="." unique_id=1185253605 instance=ExtResource("5_server")]
+position = Vector2(520, 125)
+
+[node name="DaftarSlotTower" type="Node2D" parent="." unique_id=841000728]
+
+[node name="Slot_01" type="Node2D" parent="DaftarSlotTower" unique_id=1339431436 groups=["slot_tower"]]
+position = Vector2(305, 549)
+script = ExtResource("2_slot")
+
+[node name="Bantalan" type="Sprite2D" parent="DaftarSlotTower/Slot_01" unique_id=46794263]
+position = Vector2(0.31577665, -0.18421374)
+scale = Vector2(0.5287828, 0.52487665)
+texture = ExtResource("6_neon")
+
+[node name="Titik" type="Marker2D" parent="DaftarSlotTower/Slot_01" unique_id=1346648714]
+
+[node name="Area2D" type="Area2D" parent="DaftarSlotTower/Slot_01" unique_id=1432771462]
+
+[node name="Slot_02" type="Node2D" parent="DaftarSlotTower" unique_id=407631782 groups=["slot_tower"]]
+position = Vector2(650, 606)
+script = ExtResource("2_slot")
+
+[node name="Bantalan" type="Sprite2D" parent="DaftarSlotTower/Slot_02" unique_id=27815673]
+scale = Vector2(0.5263158, 0.5263158)
+texture = ExtResource("6_neon")
+
+[node name="Titik" type="Marker2D" parent="DaftarSlotTower/Slot_02" unique_id=1578112905]
+
+[node name="Area2D" type="Area2D" parent="DaftarSlotTower/Slot_02" unique_id=1901488585]
+
+[node name="Slot_03" type="Node2D" parent="DaftarSlotTower" unique_id=1852688251 groups=["slot_tower"]]
+position = Vector2(445, 555)
+script = ExtResource("2_slot")
+
+[node name="Bantalan2" type="Sprite2D" parent="DaftarSlotTower/Slot_03" unique_id=2091154967]
+position = Vector2(1, 2)
+scale = Vector2(0.42722052, 0.47800165)
+texture = ExtResource("6_neon")
+
+[node name="Titik" type="Marker2D" parent="DaftarSlotTower/Slot_03" unique_id=1899101385]
+
+[node name="Area2D" type="Area2D" parent="DaftarSlotTower/Slot_03" unique_id=1711039030]
+
+[node name="Slot_04" type="Node2D" parent="DaftarSlotTower" unique_id=376466665 groups=["slot_tower"]]
+position = Vector2(509, 420)
+script = ExtResource("2_slot")
+
+[node name="Bantalan" type="Sprite2D" parent="DaftarSlotTower/Slot_04" unique_id=1651770537]
+scale = Vector2(0.5263158, 0.5263158)
+texture = ExtResource("6_neon")
+
+[node name="Titik" type="Marker2D" parent="DaftarSlotTower/Slot_04" unique_id=1901722956]
+
+[node name="Area2D" type="Area2D" parent="DaftarSlotTower/Slot_04" unique_id=1113105049]
+
+[node name="Slot_05" type="Node2D" parent="DaftarSlotTower" unique_id=375214335 groups=["slot_tower"]]
+position = Vector2(973, 555)
+script = ExtResource("2_slot")
+
+[node name="Bantalan" type="Sprite2D" parent="DaftarSlotTower/Slot_05" unique_id=2115475690]
+scale = Vector2(0.5263158, 0.5263158)
+texture = ExtResource("6_neon")
+
+[node name="Titik" type="Marker2D" parent="DaftarSlotTower/Slot_05" unique_id=1728486078]
+
+[node name="Area2D" type="Area2D" parent="DaftarSlotTower/Slot_05" unique_id=1155187123]
+
+[node name="Slot_06" type="Node2D" parent="DaftarSlotTower" unique_id=360354789 groups=["slot_tower"]]
+position = Vector2(916, 455)
+script = ExtResource("2_slot")
+
+[node name="Bantalan" type="Sprite2D" parent="DaftarSlotTower/Slot_06" unique_id=989046323]
+position = Vector2(-7.1841917, -3.6842108)
+scale = Vector2(0.4701893, 0.4975329)
+texture = ExtResource("6_neon")
+
+[node name="Titik" type="Marker2D" parent="DaftarSlotTower/Slot_06" unique_id=1787786928]
+
+[node name="Area2D" type="Area2D" parent="DaftarSlotTower/Slot_06" unique_id=991101187]
+
+[node name="Slot_07" type="Node2D" parent="DaftarSlotTower" unique_id=615161867 groups=["slot_tower"]]
+position = Vector2(702, 511)
+script = ExtResource("2_slot")
+
+[node name="Bantalan" type="Sprite2D" parent="DaftarSlotTower/Slot_07" unique_id=1487327206]
+scale = Vector2(0.5263158, 0.5263158)
+texture = ExtResource("6_neon")
+
+[node name="Titik" type="Marker2D" parent="DaftarSlotTower/Slot_07" unique_id=1966241199]
+
+[node name="Area2D" type="Area2D" parent="DaftarSlotTower/Slot_07" unique_id=368345475]
+
+[node name="Slot_08" type="Node2D" parent="DaftarSlotTower" unique_id=694439784 groups=["slot_tower"]]
+position = Vector2(828, 282)
+script = ExtResource("2_slot")
+
+[node name="Bantalan" type="Sprite2D" parent="DaftarSlotTower/Slot_08" unique_id=1903298154]
+scale = Vector2(0.5263158, 0.5263158)
+texture = ExtResource("6_neon")
+
+[node name="Titik" type="Marker2D" parent="DaftarSlotTower/Slot_08" unique_id=1540506585]
+
+[node name="Area2D" type="Area2D" parent="DaftarSlotTower/Slot_08" unique_id=1334349999]
+
+[node name="Slot_09" type="Node2D" parent="DaftarSlotTower" unique_id=152284929 groups=["slot_tower"]]
+position = Vector2(729, 357)
+script = ExtResource("2_slot")
+
+[node name="Bantalan" type="Sprite2D" parent="DaftarSlotTower/Slot_09" unique_id=38928118]
+scale = Vector2(0.5263158, 0.5263158)
+texture = ExtResource("6_neon")
+
+[node name="Titik" type="Marker2D" parent="DaftarSlotTower/Slot_09" unique_id=1821957467]
+
+[node name="Area2D" type="Area2D" parent="DaftarSlotTower/Slot_09" unique_id=155934667]

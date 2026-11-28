@@ -8,19 +8,19 @@
 
 [sub_resource type="Curve2D" id="Curve2D_utara_kastil"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 580, 0, 0, 0, 0, 0, 585, 45, 0, 0, 0, 0, 625, 95, 0, 0, 0, 0, 760, 140, 0, 0, 0, 0, 780, 180, 0, 0, 0, 0, 770, 240, 0, 0, 0, 0, 740, 280, 0, 0, 0, 0, 850, 290, 0, 0, 0, 0, 970, 305, 0, 0, 0, 0, 1070, 305, 0, 0, 0, 0, 1150, 315)
+"points": PackedVector2Array(0, 0, 0, 0, 580, 0, 0, 0, 0, 0, 626, 55, 0, 0, 0, 0, 705, 90, 0, 0, 0, 0, 770, 135, 0, 0, 0, 0, 780, 180, 0, 0, 0, 0, 770, 240, 0, 0, 0, 0, 796, 270, 0, 0, 0, 0, 850, 290, 0, 0, 0, 0, 970, 305, 0, 0, 0, 0, 1070, 305, 0, 0, 0, 0, 1150, 315)
 }
 point_count = 11
 
 [sub_resource type="Curve2D" id="Curve2D_barat_kastil"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 365, 0, 0, 0, 0, 80, 365, 0, 0, 0, 0, 180, 400, 0, 0, 0, 0, 300, 425, 0, 0, 0, 0, 410, 430, 0, 0, 0, 0, 470, 470, 0, 0, 0, 0, 600, 430, 0, 0, 0, 0, 620, 370, 0, 0, 0, 0, 710, 290, 0, 0, 0, 0, 850, 290, 0, 0, 0, 0, 970, 305, 0, 0, 0, 0, 1070, 305, 0, 0, 0, 0, 1150, 315)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 365, 0, 0, 0, 0, 80, 365, 0, 0, 0, 0, 182, 383, 0, 0, 0, 0, 300, 425, 0, 0, 0, 0, 408, 436, 0, 0, 0, 0, 487, 493, 0, 0, 0, 0, 593, 446, 0, 0, 0, 0, 629, 370, 0, 0, 0, 0, 688, 274, 0, 0, 0, 0, 773, 235, 0, 0, 0, 0, 880, 309, 0, 0, 0, 0, 1070, 305, 0, 0, 0, 0, 1150, 315)
 }
 point_count = 13
 
 [sub_resource type="Curve2D" id="Curve2D_selatan_kastil"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 850, 720, 0, 0, 0, 0, 790, 690, 0, 0, 0, 0, 690, 665, 0, 0, 0, 0, 590, 675, 0, 0, 0, 0, 490, 640, 0, 0, 0, 0, 470, 560, 0, 0, 0, 0, 490, 490, 0, 0, 0, 0, 600, 430, 0, 0, 0, 0, 620, 370, 0, 0, 0, 0, 710, 290, 0, 0, 0, 0, 850, 290, 0, 0, 0, 0, 970, 305, 0, 0, 0, 0, 1070, 305, 0, 0, 0, 0, 1150, 315)
+"points": PackedVector2Array(0, 0, 0, 0, 850, 720, 0, 0, 0, 0, 808, 668, 0, 0, 0, 0, 698, 660, 0, 0, 0, 0, 588, 659, 0, 0, 0, 0, 511, 628, 0, 0, 0, 0, 482, 560, 0, 0, 0, 0, 490, 490, 0, 0, 0, 0, 579, 451, 0, 0, 0, 0, 625, 377, 0, 0, 0, 0, 681, 276, 0, 0, 0, 0, 850, 290, 0, 0, 0, 0, 970, 305, 0, 0, 0, 0, 1070, 305, 0, 0, 0, 0, 1150, 315)
 }
 point_count = 14
 
@@ -60,19 +60,19 @@ position = Vector2(1150, 315)
 [node name="DaftarSlotTower" type="Node2D" parent="." unique_id=1475696624]
 
 [node name="Slot_01" parent="DaftarSlotTower" unique_id=905865682 instance=ExtResource("2_slot_lvl2")]
-position = Vector2(503, 367)
+position = Vector2(637, 556)
 
 [node name="Slot_02" parent="DaftarSlotTower" unique_id=584844989 instance=ExtResource("2_slot_lvl2")]
-position = Vector2(531, 108)
+position = Vector2(676, 175)
 
 [node name="Slot_03" parent="DaftarSlotTower" unique_id=2258678 instance=ExtResource("2_slot_lvl2")]
-position = Vector2(905, 221)
+position = Vector2(944, 220)
 
 [node name="Slot_04" parent="DaftarSlotTower" unique_id=1140513980 instance=ExtResource("2_slot_lvl2")]
 position = Vector2(105, 458)
 
 [node name="Slot_05" parent="DaftarSlotTower" unique_id=1757218242 instance=ExtResource("2_slot_lvl2")]
-position = Vector2(758, 344)
+position = Vector2(766, 350)
 
 [node name="Slot_06" parent="DaftarSlotTower" unique_id=958458863 instance=ExtResource("2_slot_lvl2")]
-position = Vector2(608, 560)
+position = Vector2(508, 377)

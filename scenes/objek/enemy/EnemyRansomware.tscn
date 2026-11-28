@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objek/enemy/EnemyRansomware.gd" id="1_ransomware"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_ransomware.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ransomware"]
+radius = 18.0
+
+[node name="EnemyRansomware" type="PathFollow2D"]
+rotates = false
+loop = false
+script = ExtResource("1_ransomware")
+enemy_type = "RANSOMWARE"
+max_hp = 220
+speed = 36.0
+display_height = 46.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("CircleShape2D_ransomware")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.72, 0.72)
+sprite_frames = ExtResource("2_frames")
+animation = &"walk"
+autoplay = "walk"
+offset = Vector2(0, -32)
+
+[node name="BarHP" type="Node2D" parent="."]
+position = Vector2(0, -50)
+
+[node name="Latar" type="ColorRect" parent="BarHP"]
+offset_left = -16.0
+offset_right = 16.0
+offset_bottom = 3.0
+color = Color(0.15, 0.15, 0.15, 0.85)
+
+[node name="Isi" type="ColorRect" parent="BarHP"]
+offset_left = -16.0
+offset_right = 16.0
+offset_bottom = 3.0
+color = Color(0.2, 0.9, 0.3, 0.9)
+
+[node name="LabelNama" type="Label" parent="."]
+offset_left = -40.0
+offset_top = -68.0
+offset_right = 40.0
+offset_bottom = -50.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.75, 0.35, 0.95)
+text = "RANSOMWARE"
+horizontal_alignment = 1
+vertical_alignment = 1

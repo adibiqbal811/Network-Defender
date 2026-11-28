@@ -71,6 +71,7 @@ func _on_start_pressed() -> void:
 	var gs = get_node_or_null("/root/GameState")
 	if gs:
 		gs.intro_awal_sudah_ditampilkan = false
+		gs.intro_level2_sudah_ditampilkan = false
 		gs.reset()
 		
 	# Navigasi ke Layar Pemilihan Level (Level 1, 2, 3)

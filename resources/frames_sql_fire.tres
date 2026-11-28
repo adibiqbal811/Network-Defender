@@ -1,0 +1,122 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cf1r3yak5t7c2"]
+
+[ext_resource type="Texture2D" uid="uid://bn33o74idr3lt" path="res://assets/musuh/yokai/Kitsune/Fire_1.png" id="1_fire"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_0"]
+atlas = ExtResource("1_fire")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_1"]
+atlas = ExtResource("1_fire")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_2"]
+atlas = ExtResource("1_fire")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_3"]
+atlas = ExtResource("1_fire")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_4"]
+atlas = ExtResource("1_fire")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_5"]
+atlas = ExtResource("1_fire")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_6"]
+atlas = ExtResource("1_fire")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_7"]
+atlas = ExtResource("1_fire")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_8"]
+atlas = ExtResource("1_fire")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_9"]
+atlas = ExtResource("1_fire")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_10"]
+atlas = ExtResource("1_fire")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_11"]
+atlas = ExtResource("1_fire")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_12"]
+atlas = ExtResource("1_fire")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_fire_13"]
+atlas = ExtResource("1_fire")
+region = Rect2(832, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_5")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_6")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_7")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_8")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_9")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_10")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_11")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_12")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1_fire_13")
+}],
+"loop": 0,
+"name": &"fire",
+"speed": 18.0
+}]

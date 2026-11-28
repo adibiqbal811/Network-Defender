@@ -23,8 +23,8 @@ enum State {
 @export var attack_damage: int = 25
 @export var attack_cooldown: float = 1.0 # Jeda antar tembakan sihir (detik)
 @export var move_speed: float = 90.0
-@export var guard_radius: float = 190.0 # Radius area patroli / deteksi musuh dekat pos jalur (setara Tower Level 2)
-@export var attack_range: float = 175.0 # Jarak tembak sihir fireball proaktif (setara Tower Level 1 & 2)
+@export var guard_radius: float = 140.0 # Radius area patroli / deteksi musuh dekat pos jalur
+@export var attack_range: float = 120.0 # Jarak tembak sihir fireball proaktif
 @export var fireball_scene: PackedScene = preload("res://scenes/objek/soldier/ProyektilFireball.tscn")
 
 # --- SIGNALS ---
@@ -135,7 +135,7 @@ func _physics_process(delta: float) -> void:
 				# Mencapai jarak serang sihir -> Mulai serang
 				current_state = State.ATTACKING
 				# Hanya block jika musuh sudah menyentuh jarak melee dekat
-				if dist <= 44.0:
+				if dist <= 34.0:
 					block_enemy(target_enemy, true)
 			else:
 				# Jangan mengejar melebihi batas jangkauan pos jalur
@@ -152,7 +152,7 @@ func _physics_process(delta: float) -> void:
 				
 			var dist = global_position.distance_to(target_enemy.global_position)
 			# Hanya hadang jika kontak fisik melee
-			if dist <= 44.0:
+			if dist <= 34.0:
 				block_enemy(target_enemy, true)
 			else:
 				block_enemy(target_enemy, false)
@@ -278,17 +278,35 @@ func perform_magic_attack() -> void:
 						add_child(fb)
 						
 					if fb.has_method("setup"):
-						fb.setup(target_enemy, attack_damage)
+						fb.setup(target_enemy, hitung_damage_ke_musuh(target_enemy))
 						
 					var am = get_tree().root.get_node_or_null("AudioManager") if is_inside_tree() else null
 					if am and am.has_method("putar_sfx_fire_wizard"):
 						am.putar_sfx_fire_wizard()
 		)
 
+## Menghitung damage Fire Wizard ke musuh berdasarkan tipe serangan.
+## Fire Wizard (sihir pembersih kode dari Tower Antivirus) KUAT melawan serangan
+## kode berbahaya (MALWARE/RANSOMWARE) namun LEMAH melawan serangan sosial
+## (PHISHING/DDoS).
+func hitung_damage_ke_musuh(enemy: Node2D) -> int:
+	var tipe := ""
+	if enemy and "attack_type" in enemy:
+		tipe = str(enemy.attack_type)
+	elif enemy and "enemy_type" in enemy:
+		tipe = str(enemy.enemy_type)
+	tipe = tipe.strip_edges().to_upper()
+
+	var mult := 1.0
+	if tipe == "MALWARE" or tipe == "RANSOMWARE":
+		mult = 2.0
+	elif tipe == "PHISHING" or tipe == "DDOS":
+		mult = 0.5
+	return maxi(1, int(round(attack_damage * mult)))
+
 func take_damage(amount: int) -> void:
 	if current_state == State.DEAD:
 		return
-		
 	current_hp = maxi(0, current_hp - amount)
 	update_hp_bar()
 	hp_changed.emit(current_hp, max_hp)

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objek/enemy/EnemySqlInjection.gd" id="1_sql"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_sql_injection.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://resources/frames_sql_fire.tres" id="3_fire"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sql"]
+radius = 16.0
+
+[node name="EnemySqlInjection" type="PathFollow2D"]
+rotates = false
+loop = false
+script = ExtResource("1_sql")
+attack_type = "SQL_INJECTION"
+enemy_type = "SQL_INJECTION"
+max_hp = 200
+speed = 50.0
+melee_damage = 16
+melee_attack_interval = 0.95
+attack_tower_range = 118.0
+attack_defender_range = 62.0
+reward_packet = 4
+display_height = 46.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("CircleShape2D_sql")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.72, 0.72)
+sprite_frames = ExtResource("2_frames")
+animation = &"walk"
+autoplay = "walk"
+offset = Vector2(0, -32)
+
+[node name="EfekApi" type="AnimatedSprite2D" parent="AnimatedSprite2D"]
+visible = false
+z_index = 2
+texture_filter = 4
+position = Vector2(42, -6)
+sprite_frames = ExtResource("3_fire")
+animation = &"fire"
+
+[node name="BarHP" type="Node2D" parent="."]
+position = Vector2(0, -50)
+
+[node name="Latar" type="ColorRect" parent="BarHP"]
+offset_left = -16.0
+offset_right = 16.0
+offset_bottom = 3.0
+color = Color(0.15, 0.15, 0.15, 0.85)
+
+[node name="Isi" type="ColorRect" parent="BarHP"]
+offset_left = -16.0
+offset_right = 16.0
+offset_bottom = 3.0
+color = Color(0.2, 0.9, 0.3, 0.9)
+
+[node name="LabelNama" type="Label" parent="."]
+offset_left = -56.0
+offset_top = -68.0
+offset_right = 56.0
+offset_bottom = -50.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.4, 0.86, 1, 0.95)
+text = "SQL INJECTION"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,15 +1,24 @@
 extends Node
 
 ## Pengatur gelombang musuh (Wave System) untuk Network Defender.
-## - Maksimal 5 Wave.
-## - Wave 1: 10 musuh
-## - Wave 2: 15 musuh
-## - Wave 3: 20 musuh
-## - Wave 4: 25 musuh
-## - Wave 5 (Final Wave): 29 musuh tebal + FINAL BOSS (Mama Pishing Anti)!
-## - Setelah Wave 5 & Final Boss dikalahkan -> Kemenangan Total (Victory).
+## - Level 1: 5 Wave (hanya Phishing & DDoS).
+## - Level 2: 7 Wave (Phishing, DDoS, Malware, Ransomware).
+## - Level 3: 8 Wave. Brute Force & SQL Injection masuk mulai Wave 3.
+## - Jumlah musuh: W1=10, W2=15, W3=20, W4=25, W5=30, W6=35, W7=40, W8=45.
+## - Setelah seluruh musuh wave terakhir dikalahkan -> Kemenangan Total (Victory).
 
-const MAKS_WAVE: int = 5
+const MAKS_WAVE_LEVEL1: int = 5
+const MAKS_WAVE_LEVEL2: int = 7
+const MAKS_WAVE_LEVEL3: int = 8
+
+## Mengembalikan jumlah wave maksimal sesuai level yang sedang dimainkan.
+func get_maks_wave() -> int:
+	var lvl = GameState.level_saat_ini if GameState else 1
+	if lvl >= 3:
+		return MAKS_WAVE_LEVEL3
+	if lvl >= 2:
+		return MAKS_WAVE_LEVEL2
+	return MAKS_WAVE_LEVEL1
 
 @export var jeda_spawn: float = 1.0
 @export var auto_start_waves: bool = true ## Gelombang musuh otomatis berjalan berurutan
@@ -20,7 +29,9 @@ const MAKS_WAVE: int = 5
 @export var scene_phishing: PackedScene = preload("res://scenes/objek/enemy/EnemyPhishing.tscn")
 @export var scene_ddos: PackedScene = preload("res://scenes/objek/enemy/EnemyDDoS.tscn")
 @export var scene_malware: PackedScene = preload("res://scenes/objek/enemy/EnemyMalware.tscn")
-@export var scene_boss: PackedScene = preload("res://scenes/objek/enemy/boss/EnemyBoss.tscn")
+@export var scene_ransomware: PackedScene = preload("res://scenes/objek/enemy/EnemyRansomware.tscn")
+@export var scene_brute_force: PackedScene = preload("res://scenes/objek/enemy/EnemyBruteForce.tscn")
+@export var scene_sql_injection: PackedScene = preload("res://scenes/objek/enemy/EnemySqlInjection.tscn")
 
 # Signals
 signal wave_siap(nomor_wave: int)
@@ -28,7 +39,6 @@ signal jeda_wave_countdown(detik_sisa: int, nomor_wave_berikutnya: int)
 signal wave_dimulai(nomor_wave: int, total_musuh: int)
 signal musuh_tersisa_berubah(jumlah_sisa: int, total: int)
 signal musuh_muncul(musuh: Node2D, ke: int, dari: int)
-signal boss_muncul(boss: Node2D)
 signal wave_selesai(nomor_wave: int)
 signal semua_wave_selesai()
 
@@ -113,7 +123,10 @@ func _cari_jalur_dan_siapkan() -> void:
 ## Wave 2: 15 musuh
 ## Wave 3: 20 musuh
 ## Wave 4: 25 musuh
-## Wave 5: 30 musuh (musuh ke-30 adalah FINAL BOSS)
+## Wave 5: 30 musuh
+## Wave 6: 35 musuh
+## Wave 7 (Level 2): 40 musuh
+## Wave 8 (Level 3): 45 musuh
 func hitung_total_musuh_wave(no_wave: int) -> int:
 	match no_wave:
 		1: return 10
@@ -121,40 +134,33 @@ func hitung_total_musuh_wave(no_wave: int) -> int:
 		3: return 20
 		4: return 25
 		5: return 30
-		_: return 30
+		6: return 35
+		7: return 40
+		8: return 45
+		_: return 45
 
-## Skala peningkatan HP musuh per wave (base HP = 100 untuk Phishing & DDoS):
-## Phishing: W1=100, W2=150, W3=200, W4=300, W5=380
-## DDoS:     W1=100, W2=170, W3=200, W4=250, W5=300
-## Malware (base 180) memakai kurva lama: W2=270, W3=360, W4=450, W5=540.
-func get_hp_multiplier_for_wave(no_wave: int, tipe_musuh: String = "") -> float:
+## Tabel HP absolut musuh per wave (Level 1 memakai wave 1-5; Level 2 memakai wave 1-7; Level 3 memakai wave 1-8).
+## Nilai ini langsung dipakai sebagai max_hp musuh, sehingga balancing mudah diatur.
+const HP_PER_WAVE: Dictionary = {
+	1: {"PHISHING": 150, "DDOS": 150, "MALWARE": 180, "RANSOMWARE": 220, "BRUTE_FORCE": 280, "SQL_INJECTION": 200},
+	2: {"PHISHING": 200, "DDOS": 200, "MALWARE": 270, "RANSOMWARE": 330, "BRUTE_FORCE": 380, "SQL_INJECTION": 280},
+	3: {"PHISHING": 250, "DDOS": 250, "MALWARE": 360, "RANSOMWARE": 440, "BRUTE_FORCE": 520, "SQL_INJECTION": 400},
+	4: {"PHISHING": 300, "DDOS": 300, "MALWARE": 450, "RANSOMWARE": 550, "BRUTE_FORCE": 640, "SQL_INJECTION": 500},
+	5: {"PHISHING": 350, "DDOS": 350, "MALWARE": 540, "RANSOMWARE": 660, "BRUTE_FORCE": 760, "SQL_INJECTION": 600},
+	6: {"PHISHING": 360, "DDOS": 360, "MALWARE": 560, "RANSOMWARE": 680, "BRUTE_FORCE": 820, "SQL_INJECTION": 660},
+	7: {"PHISHING": 365, "DDOS": 365, "MALWARE": 570, "RANSOMWARE": 700, "BRUTE_FORCE": 880, "SQL_INJECTION": 710},
+	8: {"PHISHING": 370, "DDOS": 370, "MALWARE": 580, "RANSOMWARE": 720, "BRUTE_FORCE": 940, "SQL_INJECTION": 760},
+}
+
+## Mengembalikan HP musuh untuk wave & tipe tertentu.
+## Jika kombinasi tidak ada di tabel, kembalikan base_hp bawaan musuh.
+func get_hp_for_wave(no_wave: int, tipe_musuh: String, base_hp: int) -> int:
 	var clean = tipe_musuh.strip_edges().to_upper()
-	# DDoS memiliki kurva HP sendiri (mulai lebih tebal di wave awal)
-	if clean == "DDOS":
-		match no_wave:
-			1: return 1.0
-			2: return 1.7
-			3: return 2.0
-			4: return 2.5
-			5: return 3.0
-			_: return 3.0
-	# Malware memakai kurva lama (tetap W4=2.5, W5=3.0)
-	if clean == "MALWARE":
-		match no_wave:
-			1: return 1.0
-			2: return 1.5
-			3: return 2.0
-			4: return 2.5
-			5: return 3.0
-			_: return 3.0
-	# Phishing & lainnya (W4=3.0, W5=3.8)
-	match no_wave:
-		1: return 1.0
-		2: return 1.5
-		3: return 2.0
-		4: return 3.0
-		5: return 3.8
-		_: return 3.8
+	if HP_PER_WAVE.has(no_wave):
+		var baris: Dictionary = HP_PER_WAVE[no_wave]
+		if baris.has(clean):
+			return int(baris[clean])
+	return base_hp
 
 ## Interval antar spawn musuh disesuaikan agar alur permainan mengalir seru dan seimbang
 func get_interval_for_wave(no_wave: int) -> float:
@@ -188,7 +194,7 @@ func _hitung_ukuran_batch_berikutnya() -> int:
 func mulai_jeda_menuju_wave(no_wave: int, durasi_detik: float) -> void:
 	if stop_spawning or sedang_berjalan:
 		return
-	if no_wave > MAKS_WAVE:
+	if no_wave > get_maks_wave():
 		return
 		
 	target_wave_berikutnya = no_wave
@@ -235,7 +241,7 @@ func mulai_wave() -> void:
 		
 	if sedang_berjalan or stop_spawning:
 		return
-	if nomor_wave > MAKS_WAVE:
+	if nomor_wave > get_maks_wave():
 		return
 		
 	sedang_berjalan = true
@@ -276,69 +282,108 @@ func _on_spawn_timer_timeout() -> void:
 
 func spawn_satu_musuh() -> void:
 	var scene_pilihan: PackedScene = null
-	var is_boss_spawn = false
 	
-	# Pada Wave 5: Musuh terakhir (ke-40) adalah FINAL BOSS!
-	if nomor_wave == 5 and musuh_terspawn_wave_ini == (total_musuh_wave_ini - 1):
-		scene_pilihan = scene_boss
-		is_boss_spawn = true
-	else:
-		var lvl = GameState.level_saat_ini if GameState else 1
-		if lvl >= 2 and nomor_wave >= 2:
-			# Musuh MALWARE hanya keluar di Level 2 mulai Wave 2
-			# Musuh pertama Wave 2 dijamin Malware agar tutorial langsung aktif
-			if nomor_wave == 2 and musuh_terspawn_wave_ini == 0:
-				scene_pilihan = scene_malware
+	var lvl = GameState.level_saat_ini if GameState else 1
+	if lvl >= 3:
+		scene_pilihan = _pilih_musuh_level3()
+	elif lvl >= 2 and nomor_wave >= 2:
+		# Musuh MALWARE muncul mulai Wave 2; RANSOMWARE muncul mulai Wave 3 (Level 2).
+		# Musuh pertama tiap wave kunci dijamin ancaman baru agar tutorial langsung aktif.
+		if nomor_wave >= 3 and musuh_terspawn_wave_ini == 0:
+			scene_pilihan = scene_ransomware
+		elif nomor_wave == 2 and musuh_terspawn_wave_ini == 0:
+			scene_pilihan = scene_malware
+		else:
+			var r = randf()
+			if nomor_wave >= 3:
+				# Wave 3+: Malware, Ransomware, Phishing, dan DDoS bercampur
+				if r < 0.30:
+					scene_pilihan = scene_malware
+				elif r < 0.55:
+					scene_pilihan = scene_ransomware
+				elif r < 0.78:
+					scene_pilihan = scene_phishing
+				else:
+					scene_pilihan = scene_ddos
 			else:
-				var r = randf()
 				if r < 0.40:
 					scene_pilihan = scene_malware
 				elif r < 0.70:
 					scene_pilihan = scene_phishing
 				else:
 					scene_pilihan = scene_ddos
+	else:
+		if randf() < 0.5:
+			scene_pilihan = scene_phishing
 		else:
-			if randf() < 0.5:
-				scene_pilihan = scene_phishing
-			else:
-				scene_pilihan = scene_ddos
-		
+			scene_pilihan = scene_ddos
+	
 	if not scene_pilihan:
 		return
 		
 	var musuh = scene_pilihan.instantiate() as Node2D
 	if not musuh:
 		return
+
+	if GameState and GameState.level_saat_ini == 3:
+		musuh.scale = Vector2(0.8, 0.8)
 		
 	# Terapkan penguatan HP musuh seiring wave meningkat
-	if not is_boss_spawn:
-		var tipe_musuh = ""
-		if "enemy_type" in musuh:
-			tipe_musuh = str(musuh.enemy_type)
-		elif "attack_type" in musuh:
-			tipe_musuh = str(musuh.attack_type)
-		var hp_mult = get_hp_multiplier_for_wave(nomor_wave, tipe_musuh)
-		if "max_hp" in musuh:
-			musuh.max_hp = int(round(musuh.max_hp * hp_mult))
-			musuh.hp = musuh.max_hp
-		if "wave_level" in musuh:
-			musuh.wave_level = nomor_wave
-			
-	musuh.z_index = 10 if not is_boss_spawn else 12
+	var tipe_musuh = ""
+	if "enemy_type" in musuh:
+		tipe_musuh = str(musuh.enemy_type)
+	elif "attack_type" in musuh:
+		tipe_musuh = str(musuh.attack_type)
+	var hp_mult = get_hp_for_wave(nomor_wave, tipe_musuh, musuh.max_hp)
+	if "max_hp" in musuh:
+		musuh.max_hp = hp_mult
+		musuh.hp = musuh.max_hp
+	if "wave_level" in musuh:
+		musuh.wave_level = nomor_wave
+		
+	musuh.z_index = 10
 	var jalur_target: Path2D = node_jalur
-	if is_boss_spawn:
-		jalur_target = daftar_jalur[0] if daftar_jalur.size() > 0 else node_jalur
-	elif daftar_jalur.size() > 1:
+	if daftar_jalur.size() > 1:
 		jalur_target = daftar_jalur[randi() % daftar_jalur.size()]
 	jalur_target.add_child(musuh)
 	
 	musuh_aktif_count += 1
 	musuh.tree_exited.connect(_on_musuh_tree_exited)
 	
-	if is_boss_spawn:
-		boss_muncul.emit(musuh)
-		
 	musuh_muncul.emit(musuh, musuh_terspawn_wave_ini + 1, total_musuh_wave_ini)
+
+## Level 3: Wave 1-2 sama seperti Level 2.
+## Brute Force dan SQL Injection hanya masuk mulai Wave 3, lalu ikut campur sampai Wave 8.
+func _pilih_musuh_level3() -> PackedScene:
+	if nomor_wave <= 1:
+		if randf() < 0.5:
+			return scene_phishing
+		return scene_ddos
+	if nomor_wave == 2:
+		if musuh_terspawn_wave_ini == 0:
+			return scene_malware
+		var r2 = randf()
+		if r2 < 0.40:
+			return scene_malware
+		if r2 < 0.70:
+			return scene_phishing
+		return scene_ddos
+	if musuh_terspawn_wave_ini == 0:
+		return scene_brute_force
+	if musuh_terspawn_wave_ini == 1:
+		return scene_sql_injection
+	var r = randf()
+	if r < 0.16:
+		return scene_brute_force
+	if r < 0.32:
+		return scene_sql_injection
+	if r < 0.50:
+		return scene_malware
+	if r < 0.68:
+		return scene_ransomware
+	if r < 0.84:
+		return scene_phishing
+	return scene_ddos
 
 func _on_musuh_tree_exited() -> void:
 	musuh_aktif_count = max(0, musuh_aktif_count - 1)
@@ -348,7 +393,7 @@ func _on_musuh_tree_exited() -> void:
 		sedang_berjalan = false
 		wave_selesai.emit(nomor_wave)
 		
-		if nomor_wave >= MAKS_WAVE:
+		if nomor_wave >= get_maks_wave():
 			# Kemenangan mutlak!
 			semua_wave_selesai.emit()
 		else:

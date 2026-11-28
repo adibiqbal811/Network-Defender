@@ -10,7 +10,15 @@ signal slot_diklik(slot: Node2D)
 
 func _ready() -> void:
 	if area2d:
-		area2d.input_event.connect(_on_area_input_event)
+		if area2d.get_node_or_null("CollisionShape2D") == null:
+			var collision = CollisionShape2D.new()
+			collision.name = "CollisionShape2D"
+			var circle = CircleShape2D.new()
+			circle.radius = 45.0
+			collision.shape = circle
+			area2d.add_child(collision)
+		if not area2d.input_event.is_connected(_on_area_input_event):
+			area2d.input_event.connect(_on_area_input_event)
 
 func _on_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	var diklik = false

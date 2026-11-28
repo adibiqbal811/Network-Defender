@@ -19,8 +19,14 @@ var tex_vansa: Texture2D = null
 var tex_irsyad: Texture2D = null
 var tex_iqbal: Texture2D = null
 
-# Naskah Percakapan 9 Baris
-var naskah: Array[Dictionary] = [
+var GameState: Node:
+	get:
+		if is_inside_tree():
+			return get_tree().root.get_node_or_null("GameState")
+		return null
+
+# Naskah Percakapan Level 1 (9 Baris)
+var naskah_level1: Array[Dictionary] = [
 	{
 		"tokoh": "Vansa",
 		"role": "Network Security Lead",
@@ -86,6 +92,77 @@ var naskah: Array[Dictionary] = [
 	}
 ]
 
+# Naskah Percakapan Level 2 (9 Baris)
+# Server kembali diserang dengan jenis serangan baru: Malware & Ransomware.
+var naskah_level2: Array[Dictionary] = [
+	{
+		"tokoh": "Vansa",
+		"role": "Network Security Lead",
+		"warna": Color(0.9, 0.2, 0.8, 1.0), # Magenta cyberpunk
+		"avatar": "vansa",
+		"teks": "Peringatan baru! Sensor perimeter kembali mendeteksi gelombang transmisi asing di rute Zero-Day Outpost. Server Sentral kita diserang lagi!"
+	},
+	{
+		"tokoh": "Irsyad",
+		"role": "Tactical Defense Commander",
+		"warna": Color(0.2, 0.9, 0.5, 1.0), # Emerald hijau taktis
+		"avatar": "irsyad",
+		"teks": "Mereka berani menyerang lagi? Setelah gagal sebelumnya, apa yang mereka bawa kali ini?"
+	},
+	{
+		"tokoh": "Iqbal",
+		"role": "System & Infrastructure Architect",
+		"warna": Color(0.1, 0.8, 1.0, 1.0), # Electric cyan
+		"avatar": "iqbal",
+		"teks": "Pola serangan ini berbeda dari sebelumnya. Ada muatan kode yang memperbanyak dirinya sendiri... itu Malware. Sebagian lagi mengunci berkas dengan enkripsi — Ransomware."
+	},
+	{
+		"tokoh": "Vansa",
+		"role": "Network Security Lead",
+		"warna": Color(0.9, 0.2, 0.8, 1.0),
+		"avatar": "vansa",
+		"teks": "Malware menyebar dan merusak sistem, sementara Ransomware menyandera data kita. Keduanya jauh lebih berbahaya daripada Phishing maupun DDoS!"
+	},
+	{
+		"tokoh": "Irsyad",
+		"role": "Tactical Defense Commander",
+		"warna": Color(0.2, 0.9, 0.5, 1.0),
+		"avatar": "irsyad",
+		"teks": "Firewall kita saja tidak akan cukup menghadapi mereka. Kita butuh pertahanan yang mampu mendeteksi dan menetralkan keduanya."
+	},
+	{
+		"tokoh": "Iqbal",
+		"role": "System & Infrastructure Architect",
+		"warna": Color(0.1, 0.8, 1.0, 1.0),
+		"avatar": "iqbal",
+		"teks": "Aku sudah menyiapkan menara pertahanan baru: Antivirus. Ia mendeteksi dan melumpuhkan Malware serta Ransomware sebelum menyentuh Server Sentral."
+	},
+	{
+		"tokoh": "Vansa",
+		"role": "Network Security Lead",
+		"warna": Color(0.9, 0.2, 0.8, 1.0),
+		"avatar": "vansa",
+		"teks": "Awasi juga serpihan data yang mereka jatuhkan — Fragmen Intel dan Security Patch. Kumpulkan, lalu ubah semuanya menjadi kekuatan pendukung kita!"
+	},
+	{
+		"tokoh": "Iqbal",
+		"role": "System & Infrastructure Architect",
+		"warna": Color(0.1, 0.8, 1.0, 1.0),
+		"avatar": "iqbal",
+		"teks": "Rute Zero-Day Outpost sudah dimuat. Bangun pertahanan di sepanjang jalur baru, dan pertahankan Server Sentral sekali lagi!"
+	},
+	{
+		"tokoh": "Irsyad",
+		"role": "Tactical Defense Commander",
+		"warna": Color(0.2, 0.9, 0.5, 1.0),
+		"avatar": "irsyad",
+		"teks": "Seluruh unit, siaga penuh! Jangan biarkan satu pun ancaman menembus benteng kita!"
+	}
+]
+
+# Naskah aktif (dipilih sesuai Level di _ready)
+var naskah: Array[Dictionary] = []
+
 var indeks_dialog: int = 0
 var sedang_mengetik: bool = false
 var tween_ketik: Tween = null
@@ -101,6 +178,12 @@ func _ready() -> void:
 		btn_lanjut.pressed.connect(_on_lanjut_pressed)
 	if btn_lewati:
 		btn_lewati.pressed.connect(_selesaikan_dialog)
+	
+	# Pilih naskah sesuai level aktif (Level 2 memakai briefing ancaman jenis baru)
+	var level_aktif: int = 1
+	if GameState and "level_saat_ini" in GameState:
+		level_aktif = int(GameState.level_saat_ini)
+	naskah = naskah_level2 if level_aktif >= 2 else naskah_level1
 		
 	indeks_dialog = 0
 	_tampilkan_baris(indeks_dialog)

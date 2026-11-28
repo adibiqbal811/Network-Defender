@@ -62,6 +62,11 @@ func tampilkan(info: Dictionary = {}) -> void:
 	var sisa_nyawa = info.get("nyawa", 5)
 	var sisa_packet = info.get("packet", 20)
 	
+	# Jaring pengaman: begitu modal kemenangan tampil, level berikutnya dipastikan
+	# terbuka. Dengan ini tombol "Lanjut" maupun "Pilih Level" selalu bisa
+	# mengakses level berikutnya, baik hasilnya bintang 1, 2, maupun 3.
+	_pastikan_level_selanjutnya_terbuka()
+	
 	# Nama Level
 	var nama_level = "ICE FOREST"
 	match nomor_level_selesai:
@@ -163,6 +168,14 @@ func _ambil_tree() -> SceneTree:
 	if is_inside_tree():
 		return get_tree()
 	return Engine.get_main_loop() as SceneTree
+
+## Memastikan level berikutnya terbuka selama masih ada level lanjutan (1-3).
+func _pastikan_level_selanjutnya_terbuka() -> void:
+	if not GameState:
+		return
+	var level_berikutnya: int = nomor_level_selesai + 1
+	if level_berikutnya <= 3 and level_berikutnya > GameState.level_terbuka:
+		GameState.level_terbuka = level_berikutnya
 
 ## Aksi: Lanjut ke Level Berikutnya
 func _on_level_selanjutnya_pressed() -> void:

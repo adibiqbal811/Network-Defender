@@ -15,7 +15,12 @@ var GameState: Node:
 
 var tower_aktif: String = "Firewall"
 
+## Faktor skala tampilan seluruh HUD (1.0 = ukuran penuh).
+## Ubah nilai ini untuk memperbesar/memperkecil semua elemen HUD sekaligus.
+const SKALA_HUD: float = 0.8
+
 # Node Referensi
+@onready var container_hud: Control = find_child("HUDContainer", true, false)
 @onready var label_nyawa: Label = find_child("LabelNyawa", true, false)
 @onready var label_packet: Label = find_child("LabelPacket", true, false)
 @onready var label_prajurit: Label = find_child("LabelPrajurit", true, false)
@@ -29,16 +34,41 @@ var tower_aktif: String = "Firewall"
 @onready var panel_status_wave: PanelContainer = find_child("PanelStatusWave", true, false)
 @onready var grup_wave_aktif: HBoxContainer = find_child("GrupWaveAktif", true, false)
 @onready var grup_wave_jeda: HBoxContainer = find_child("GrupWaveJeda", true, false)
+@onready var margin_status_wave: MarginContainer = find_child("MarginTopCenter", true, false)
+@onready var panel_booster_intel: PanelContainer = find_child("PanelBoosterIntel", true, false)
+@onready var label_fragmen_intel: Label = find_child("LabelFragmenIntel", true, false)
+@onready var label_status_booster: Label = find_child("LabelStatusBooster", true, false)
+@onready var btn_booster_intel: Button = find_child("TombolBoosterIntel", true, false)
 
 var nomor_wave_saat_ini: int = 1
 
 func _ready() -> void:
+	_terapkan_skala_hud()
+	_atur_posisi_status_wave()
+	var vp := get_viewport()
+	if vp and not vp.size_changed.is_connected(_terapkan_skala_hud):
+		vp.size_changed.connect(_terapkan_skala_hud)
+
 	if GameState:
 		GameState.nyawa_berubah.connect(_on_nyawa_berubah)
 		GameState.packet_berubah.connect(_on_packet_berubah)
 		GameState.server_down.connect(_on_server_down)
+		if GameState.has_signal("fragmen_intel_berubah"):
+			GameState.fragmen_intel_berubah.connect(_on_fragmen_intel_berubah)
+		if GameState.has_signal("booster_damage_berubah"):
+			GameState.booster_damage_berubah.connect(_on_booster_damage_berubah)
 		_on_nyawa_berubah(GameState.nyawa)
 		_on_packet_berubah(GameState.data_packet)
+		_on_fragmen_intel_berubah(GameState.fragmen_intel if "fragmen_intel" in GameState else 0)
+		_on_booster_damage_berubah(
+			GameState.booster_damage_aktif() if GameState.has_method("booster_damage_aktif") else false,
+			int(ceil(GameState.sisa_booster_damage)) if "sisa_booster_damage" in GameState else 0
+		)
+
+	if panel_booster_intel:
+		panel_booster_intel.visible = GameState != null and GameState.level_saat_ini == 2
+	if btn_booster_intel:
+		btn_booster_intel.pressed.connect(_on_btn_booster_intel_pressed)
 		
 	if pesan_server_down:
 		pesan_server_down.visible = false
@@ -53,6 +83,58 @@ func _ready() -> void:
 
 	if btn_pause:
 		btn_pause.pressed.connect(func(): pause_ditekan.emit())
+
+## Tempatkan panel status wave di area kosong khusus Level 2,
+## tanpa mengubah tata letak HUD Level 1.
+func _atur_posisi_status_wave() -> void:
+	if not margin_status_wave or not GameState or GameState.level_saat_ini != 2:
+		return
+	margin_status_wave.anchor_left = 0.0
+	margin_status_wave.anchor_right = 0.0
+	margin_status_wave.anchor_top = 0.0
+	margin_status_wave.anchor_bottom = 0.0
+	margin_status_wave.offset_left = 16.0
+	margin_status_wave.offset_top = 74.0
+	margin_status_wave.offset_right = 456.0
+	margin_status_wave.offset_bottom = 139.0
+	margin_status_wave.grow_horizontal = Control.GROW_DIRECTION_END
+
+func _on_fragmen_intel_berubah(jumlah: int) -> void:
+	if label_fragmen_intel:
+		label_fragmen_intel.text = "FRAGMEN INTEL %d/3" % jumlah
+	if btn_booster_intel:
+		btn_booster_intel.disabled = jumlah < 3
+
+func _on_booster_damage_berubah(aktif: bool, detik_sisa: int) -> void:
+	if label_status_booster:
+		if aktif:
+			label_status_booster.text = "BOOST AKTIF +30% | " + str(detik_sisa) + " dtk"
+		else:
+			label_status_booster.text = "Tukar 3 fragmen: +30% damage / 10 dtk"
+	if btn_booster_intel:
+		btn_booster_intel.text = "PERBARUI BOOST" if aktif else "AKTIFKAN BOOST"
+		var jumlah: int = GameState.fragmen_intel if GameState and "fragmen_intel" in GameState else 0
+		btn_booster_intel.disabled = jumlah < 3
+
+func _on_btn_booster_intel_pressed() -> void:
+	if GameState and GameState.has_method("gunakan_booster_intel"):
+		GameState.gunakan_booster_intel()
+
+## Menyusutkan seluruh elemen HUD dengan mengatur skala HUDContainer.
+## Ukuran container dikompensasi (dibagi skala) agar elemen yang menempel di
+## tepi kanan / tengah layar tetap berada pada posisinya.
+func _terapkan_skala_hud() -> void:
+	if not container_hud:
+		return
+	var ukuran_viewport: Vector2 = get_viewport().get_visible_rect().size
+	container_hud.anchor_left = 0.0
+	container_hud.anchor_top = 0.0
+	container_hud.anchor_right = 0.0
+	container_hud.anchor_bottom = 0.0
+	container_hud.offset_left = 0.0
+	container_hud.offset_top = 0.0
+	container_hud.scale = Vector2(SKALA_HUD, SKALA_HUD)
+	container_hud.size = ukuran_viewport / SKALA_HUD
 
 func set_wave(nomor: int) -> void:
 	nomor_wave_saat_ini = nomor

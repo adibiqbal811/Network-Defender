@@ -19,8 +19,8 @@ enum State {
 @export var attack_damage: int = 30
 @export var attack_cooldown: float = 1.0 # Jeda antar serangan melee (detik)
 @export var move_speed: float = 95.0
-@export var guard_radius: float = 190.0 # Radius area patroli / deteksi dekat pos jalur (setara Tower Level 2)
-@export var attack_range: float = 160.0 # Jarak kontak serang (setara Tower Level 1)
+@export var guard_radius: float = 140.0 # Radius area patroli / deteksi dekat pos jalur
+@export var attack_range: float = 110.0 # Jarak kontak serang
 @export var respawn_duration: float = 10.0 # Waktu respawn setelah gugur (detik)
 
 # --- SIGNALS ---
@@ -126,7 +126,7 @@ func _physics_process(delta: float) -> void:
 				
 			var dist = global_position.distance_to(target_enemy.global_position)
 			# Mendekat hingga jarak kontak fisik melee untuk berduel langsung
-			if dist <= 44.0:
+			if dist <= 34.0:
 				current_state = State.ATTACKING
 				block_enemy(target_enemy, true)
 			else:
@@ -146,7 +146,7 @@ func _physics_process(delta: float) -> void:
 			block_enemy(target_enemy, true)
 			
 			var dist = global_position.distance_to(target_enemy.global_position)
-			if dist > 58.0:
+			if dist > 46.0:
 				# Musuh terdorong atau bergeser menjauh, kejar kembali ke jarak melee
 				current_state = State.WALK_TO_ENEMY
 				return
@@ -255,11 +255,30 @@ func perform_melee_attack() -> void:
 	if am and am.has_method("putar_sfx_cyber_guard"):
 		am.putar_sfx_cyber_guard()
 	
-	# Berikan damage ke musuh
+	# Berikan damage ke musuh (dengan multiplier tipe musuh)
+	var dmg = hitung_damage_ke_musuh(target_enemy)
 	if target_enemy.has_method("take_damage"):
-		target_enemy.take_damage(attack_damage)
+		target_enemy.take_damage(dmg)
 	elif target_enemy.has_method("terima_damage"):
-		target_enemy.terima_damage(attack_damage)
+		target_enemy.terima_damage(dmg)
+
+## Menghitung damage Cyber Guard ke musuh berdasarkan tipe serangan.
+## Cyber Guard (prajurit pertahanan jaringan) KUAT melawan serangan sosial/rekayasa
+## (PHISHING/DDoS) namun LEMAH melawan serangan kode berbahaya (MALWARE/RANSOMWARE).
+func hitung_damage_ke_musuh(enemy: Node2D) -> int:
+	var tipe := ""
+	if enemy and "attack_type" in enemy:
+		tipe = str(enemy.attack_type)
+	elif enemy and "enemy_type" in enemy:
+		tipe = str(enemy.enemy_type)
+	tipe = tipe.strip_edges().to_upper()
+
+	var mult := 1.0
+	if tipe == "PHISHING" or tipe == "DDOS":
+		mult = 2.0
+	elif tipe == "MALWARE" or tipe == "RANSOMWARE":
+		mult = 0.5
+	return maxi(1, int(round(attack_damage * mult)))
 
 func disengage_enemy() -> void:
 	if is_instance_valid(target_enemy):

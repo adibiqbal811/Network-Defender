@@ -133,4 +133,7 @@ func get_damage_multiplier(enemy_attack_type: String) -> float:
 	var clean_type = enemy_attack_type.strip_edges().to_upper()
 	if clean_type == "PHISHING" or clean_type == "DDOS":
 		return 2.0
+	# Brute Force & SQL Injection masih netral. Tower konter-nya menyusul.
+	if clean_type == "BRUTE_FORCE" or clean_type == "SQL_INJECTION":
+		return 1.0
 	return 0.5
