@@ -1,12 +1,12 @@
 class_name ProyektilBatuIDS_IPS
 extends Node2D
 
-## Proyektil Peluru Batu Tower IDS/IPS
-## Menggunakan aset resmi 30.png (batu pelontar HD) dengan lintasan parabola halus (ballistic arc),
-## rotasi berputar dinamis, dan memicu efek pecahan batu (31.png - 34.png) saat benturan.
+## Proyektil Peluru Tower IDS/IPS
+## Menggunakan aset resmi 45.png dengan lintasan lengkung dinamis berputar,
+## serta memicu efek benturan ledakan (54.png - 61.png) saat mengenai target.
 
-@export var flight_speed: float = 460.0 # Kecepatan lintasan
-@export var scene_efek_hit: PackedScene = preload("res://scenes/objek/tower/ids_ips/EfekPecahBatu.tscn")
+@export var flight_speed: float = 480.0 # Kecepatan lintasan
+@export var scene_efek_hit: PackedScene = preload("res://scenes/objek/tower/ids_ips/EfekHitIDS_IPS.tscn")
 
 var damage: int = 30
 var target: Node2D = null
@@ -25,18 +25,22 @@ var sudah_meledak: bool = false
 
 func _ready() -> void:
 	z_index = 16
+	# Pastikan modulate proyektil batu IDS/IPS selalu Color.WHITE murni agar tekstur 45.png tidak berubah hijau
+	modulate = Color.WHITE
 	start_pos = global_position
 	target_pos = _ambil_posisi_target()
 	
 	total_distance = start_pos.distance_to(target_pos)
 	flight_duration = maxf(0.22, total_distance / flight_speed)
-	# Semakin jauh jaraknya, sedikit lebih tinggi lengkungan parabolanya agar terasa berbobot
+	# Lengkungan parabola sinus proporsional
 	arc_height = clampf(total_distance * 0.22, 25.0, 75.0)
 	spin_speed = randf_range(8.0, 13.0) * (-1.0 if randf() > 0.5 else 1.0)
 	
 	if sprite:
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		sprite.scale = Vector2(0.85, 0.85)
+		sprite.scale = Vector2(0.42, 0.42)
+		sprite.modulate = Color.WHITE
+		sprite.texture = preload("res://assets/tower-baru/PNG/45.png")
 
 func _ambil_posisi_target() -> Vector2:
 	if not is_instance_valid(target):
@@ -65,14 +69,14 @@ func _process(delta: float) -> void:
 	
 	global_position = base_pos + Vector2(0, arc_y)
 	
-	# Rotasi batu yang halus
+	# Rotasi proyektil yang halus
 	if sprite:
 		sprite.rotation += spin_speed * delta
 		
 	# Bayangan di tanah mengikuti base_pos (posisi tanah)
 	if shadow:
 		shadow.global_position = base_pos + Vector2(0, 12.0)
-		var shadow_scale = lerpf(0.4, 0.75, 1.0 - sin(t * PI) * 0.5)
+		var shadow_scale = lerpf(0.35, 0.65, 1.0 - sin(t * PI) * 0.5)
 		shadow.scale = Vector2(shadow_scale, shadow_scale * 0.5)
 		shadow.modulate.a = lerpf(0.18, 0.45, 1.0 - sin(t * PI) * 0.5)
 		
@@ -90,7 +94,7 @@ func benturan() -> void:
 		elif target.has_method("terima_damage"):
 			target.terima_damage(damage)
 			
-	# Munculkan efek pecahan batu (31.png - 34.png)
+	# Munculkan efek ledakan (54.png - 61.png)
 	if scene_efek_hit:
 		var efek = scene_efek_hit.instantiate() as Node2D
 		if efek:

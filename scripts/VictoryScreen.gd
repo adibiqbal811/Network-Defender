@@ -187,8 +187,15 @@ func _on_level_selanjutnya_pressed() -> void:
 	
 	if nomor_level_selesai < 3:
 		# Masuk ke Level Selanjutnya
+		var target_level: int = nomor_level_selesai + 1
 		if GameState:
-			GameState.level_saat_ini = nomor_level_selesai + 1
+			if target_level > GameState.level_terbuka:
+				GameState.level_terbuka = target_level
+			GameState.level_saat_ini = target_level
+			if target_level == 2:
+				GameState.intro_level2_sudah_ditampilkan = false
+			elif target_level == 3:
+				GameState.intro_level3_sudah_ditampilkan = false
 			GameState.reset()
 			
 		var path_game = "res://scenes/layar/GameSession.tscn"

@@ -163,172 +163,135 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1_atk_0")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1_atk_1")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1_atk_2")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1_atk_3")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1_atk_4")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1_atk_5")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1_atk_6")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1_atk_7")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1_atk_8")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1_atk_9")
 }],
 "loop": 0,
 "name": &"attack",
 "speed": 12.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2_dead_0")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2_dead_1")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2_dead_2")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2_dead_3")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2_dead_4")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2_dead_5")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2_dead_6")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2_dead_7")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2_dead_8")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2_dead_9")
 }],
 "loop": 0,
 "name": &"dead",
 "speed": 10.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3_hurt_0")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3_hurt_1")
 }],
 "loop": 0,
 "name": &"hurt",
 "speed": 10.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4_idle_0")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4_idle_1")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4_idle_2")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4_idle_3")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4_idle_4")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4_idle_5")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4_idle_6")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4_idle_7")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 8.0
-},
-{
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5_walk_0")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5_walk_1")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5_walk_2")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5_walk_3")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5_walk_4")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5_walk_5")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5_walk_6")
-},
-{
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5_walk_7")
 }],

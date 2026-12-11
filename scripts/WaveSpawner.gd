@@ -25,6 +25,7 @@ func get_maks_wave() -> int:
 @export var durasi_jeda_wave: float = 5.0 ## Jeda waktu (detik) antar wave berikutnya
 @export var jeda_persiapan_awal: float = 4.0 ## Jeda waktu (detik) persiapan sebelum Wave 1
 @export var auto_start_first_wave: bool = false
+@export var pengali_kecepatan_level3: float = 0.70 ## Pengali kecepatan gerak seluruh musuh di Level 3 (0.70 = 30% lebih lambat)
 
 @export var scene_phishing: PackedScene = preload("res://scenes/objek/enemy/EnemyPhishing.tscn")
 @export var scene_ddos: PackedScene = preload("res://scenes/objek/enemy/EnemyDDoS.tscn")
@@ -326,7 +327,10 @@ func spawn_satu_musuh() -> void:
 		return
 
 	if GameState and GameState.level_saat_ini == 3:
-		musuh.scale = Vector2(0.8, 0.8)
+		musuh.scale = Vector2(0.65, 0.65)
+		if "speed" in musuh and not musuh.get("kecepatan_level3_disesuaikan"):
+			musuh.set("kecepatan_level3_disesuaikan", true)
+			musuh.speed *= pengali_kecepatan_level3
 		
 	# Terapkan penguatan HP musuh seiring wave meningkat
 	var tipe_musuh = ""
@@ -352,8 +356,8 @@ func spawn_satu_musuh() -> void:
 	
 	musuh_muncul.emit(musuh, musuh_terspawn_wave_ini + 1, total_musuh_wave_ini)
 
-## Level 3: Wave 1-2 sama seperti Level 2.
-## Brute Force dan SQL Injection hanya masuk mulai Wave 3, lalu ikut campur sampai Wave 8.
+## Level 3: Wave 1-2 pengenalan bertahap tanpa Brute Force / SQL Injection.
+## Brute Force dan SQL Injection resmi keluar mulai Wave 3, lalu ikut campur sampai Wave 8.
 func _pilih_musuh_level3() -> PackedScene:
 	if nomor_wave <= 1:
 		if randf() < 0.5:
@@ -363,25 +367,44 @@ func _pilih_musuh_level3() -> PackedScene:
 		if musuh_terspawn_wave_ini == 0:
 			return scene_malware
 		var r2 = randf()
-		if r2 < 0.40:
+		if r2 < 0.35:
 			return scene_malware
-		if r2 < 0.70:
+		if r2 < 0.55:
+			return scene_ransomware
+		if r2 < 0.80:
 			return scene_phishing
 		return scene_ddos
+	if nomor_wave == 3:
+		# Wave 3: Kemunculan perdana Brute Force & SQL Injection
+		if musuh_terspawn_wave_ini == 0:
+			return scene_brute_force
+		if musuh_terspawn_wave_ini == 1:
+			return scene_sql_injection
+		var r3 = randf()
+		if r3 < 0.28:
+			return scene_brute_force
+		elif r3 < 0.56:
+			return scene_sql_injection
+		elif r3 < 0.72:
+			return scene_malware
+		elif r3 < 0.86:
+			return scene_phishing
+		return scene_ddos
+	# Wave 4-8: Seluruh variasi musuh aktif bercampur
 	if musuh_terspawn_wave_ini == 0:
 		return scene_brute_force
 	if musuh_terspawn_wave_ini == 1:
 		return scene_sql_injection
 	var r = randf()
-	if r < 0.16:
+	if r < 0.20:
 		return scene_brute_force
-	if r < 0.32:
+	if r < 0.40:
 		return scene_sql_injection
-	if r < 0.50:
+	if r < 0.55:
 		return scene_malware
-	if r < 0.68:
+	if r < 0.70:
 		return scene_ransomware
-	if r < 0.84:
+	if r < 0.85:
 		return scene_phishing
 	return scene_ddos
 

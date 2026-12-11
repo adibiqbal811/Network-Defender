@@ -278,6 +278,13 @@ func get_damage_multiplier(enemy_attack_type: String) -> float:
 		elif clean_type == "MALWARE" or clean_type == "RANSOMWARE":
 			return 0.5
 		return 1.0
+	elif tower_type.to_upper() == "IDS_IPS" or tower_type.to_upper() == "IDS/IPS":
+		# Tower IDS / IPS: kuat vs Brute Force & SQL Injection, netral vs lainnya
+		if clean_type == "BRUTE_FORCE" or clean_type == "SQL_INJECTION":
+			return 2.0
+		elif clean_type == "MALWARE" or clean_type == "RANSOMWARE":
+			return 1.0
+		return 0.75
 	elif tower_type.to_upper().begins_with("IDS") or tower_type.to_upper().begins_with("IPS") or tower_type.to_upper().begins_with("ANTIVIRUS"):
 		# Antivirus: kuat vs Malware & Ransomware, lemah vs Phishing & DDoS
 		if clean_type == "MALWARE" or clean_type == "RANSOMWARE":
@@ -378,7 +385,10 @@ func fire_attack(target: Node2D) -> void:
 			projectile.global_position = shoot_pos
 			projectile.target = target
 			projectile.damage = final_dmg
-			projectile.modulate = color_theme
+			if tower_type.to_upper().begins_with("IDS_IPS") or tower_type.to_upper().begins_with("IDS/IPS") or tower_type.to_upper() == "IDS_IPS":
+				projectile.modulate = Color.WHITE
+			else:
+				projectile.modulate = color_theme
 			
 			var tree = get_tree() if is_inside_tree() else Engine.get_main_loop() as SceneTree
 			if tree and tree.current_scene:
@@ -473,6 +483,8 @@ func get_jumlah_prajurit_hidup() -> int:
 	return daftar_prajurit_aktif.size()
 
 func can_spawn_prajurit() -> bool:
+	if tower_type.to_upper().begins_with("IDS_IPS") or tower_type.to_upper().begins_with("IDS/IPS") or tower_type.to_upper() == "IDS_IPS":
+		return false
 	return get_jumlah_prajurit_hidup() < MAKS_PRAJURIT_PER_TOWER
 
 func daftarkan_prajurit(p: Node2D) -> void:

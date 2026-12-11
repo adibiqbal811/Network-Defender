@@ -66,7 +66,7 @@ func _ready() -> void:
 		)
 
 	if panel_booster_intel:
-		panel_booster_intel.visible = GameState != null and GameState.level_saat_ini == 2
+		panel_booster_intel.visible = GameState != null and GameState.level_saat_ini >= 2
 	if btn_booster_intel:
 		btn_booster_intel.pressed.connect(_on_btn_booster_intel_pressed)
 		
@@ -84,10 +84,10 @@ func _ready() -> void:
 	if btn_pause:
 		btn_pause.pressed.connect(func(): pause_ditekan.emit())
 
-## Tempatkan panel status wave di area kosong khusus Level 2,
+## Tempatkan panel status wave di area kosong khusus Level 2 dan 3,
 ## tanpa mengubah tata letak HUD Level 1.
 func _atur_posisi_status_wave() -> void:
-	if not margin_status_wave or not GameState or GameState.level_saat_ini != 2:
+	if not margin_status_wave or not GameState or GameState.level_saat_ini < 2:
 		return
 	margin_status_wave.anchor_left = 0.0
 	margin_status_wave.anchor_right = 0.0

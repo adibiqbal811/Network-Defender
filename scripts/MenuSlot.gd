@@ -45,6 +45,7 @@ var GameState: Node:
 @onready var lbl_harga_ids: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS/BadgeHarga/LabelHarga")
 @onready var lbl_harga_ids_ips: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS_IPS/BadgeHarga/LabelHarga")
 @onready var lbl_nama_ids: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS/LabelNama")
+@onready var lbl_nama_ids_ips: Label = get_node_or_null("PanelBangun/HBoxPilihan/TombolIDS_IPS/LabelNama")
 
 # Referensi Node UI Panel Upgrade
 @onready var panel_upgrade: Control = $PanelUpgrade
@@ -85,14 +86,15 @@ func _ready() -> void:
 	_perbarui_ketersediaan_tower()
 
 ## Menampilkan/menyembunyikan opsi Tower sesuai Level saat ini:
-## Tower Antivirus hanya tersedia mulai Level 2 (di Level 1 hanya Firewall).
-## Tower IDS/IPS dihapus dari permainan karena hanya 2 tower yang dipakai.
+## - Level 1: Hanya Tower Firewall
+## - Level 2: Tower Firewall & Tower Antivirus
+## - Level 3: Tower Firewall, Tower Antivirus, & Tower IDS / IPS (hanya bisa dibangun di Level 3)
 func _perbarui_ketersediaan_tower() -> void:
 	var level = GameState.level_saat_ini if GameState else 1
 	if btn_ids:
 		btn_ids.visible = level >= 2
 	if btn_ids_ips:
-		btn_ids_ips.visible = false
+		btn_ids_ips.visible = level >= 3
 
 func buka_pada_slot(slot: Node2D) -> bool:
 	if not slot:
@@ -151,16 +153,11 @@ func _perbarui_status_tombol_bangun() -> void:
 	if lbl_harga_fw:
 		lbl_harga_fw.text = "🪙 %d Packet" % biaya_firewall
 		lbl_harga_fw.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_firewall else Color(1.0, 0.35, 0.35))
-	if lbl_harga_ids_ips:
-		lbl_harga_ids_ips.text = "🪙 %d Packet" % biaya_ids_ips
-		lbl_harga_ids_ips.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_ids_ips else Color(1.0, 0.35, 0.35))
 		
 	if btn_firewall:
 		btn_firewall.modulate = Color.WHITE if pkt >= biaya_firewall else Color(0.8, 0.8, 0.8, 0.7)
-	if btn_ids_ips:
-		btn_ids_ips.modulate = Color.WHITE if pkt >= biaya_ids_ips else Color(0.8, 0.8, 0.8, 0.7)
 		
-	# Tower Antivirus TERKUNCI (abu-abu & tidak bisa ditekan) sampai Malware muncul.
+	# Tower Antivirus TERKUNCI di Level 2 sampai Malware muncul. Di Level 3 langsung terbuka.
 	var antivirus_terbuka: bool = GameState.boleh_bangun_antivirus() if GameState.has_method("boleh_bangun_antivirus") else true
 	if btn_ids:
 		if antivirus_terbuka:
@@ -180,9 +177,40 @@ func _perbarui_status_tombol_bangun() -> void:
 				lbl_harga_ids.text = "🔒 Belum Bisa Dibangun"
 				lbl_harga_ids.add_theme_color_override("font_color", Color(0.82, 0.82, 0.88))
 
+	# Tower IDS / IPS TERKUNCI di Level 3 sampai Wave 3 (Brute Force & SQL Injection muncul).
+	var ids_ips_terbuka: bool = GameState.boleh_bangun_ids_ips() if GameState.has_method("boleh_bangun_ids_ips") else true
+	if btn_ids_ips:
+		if ids_ips_terbuka:
+			btn_ids_ips.disabled = false
+			btn_ids_ips.modulate = Color.WHITE if pkt >= biaya_ids_ips else Color(0.8, 0.8, 0.8, 0.7)
+			if lbl_nama_ids_ips:
+				lbl_nama_ids_ips.text = "IDS / IPS"
+			if lbl_harga_ids_ips:
+				lbl_harga_ids_ips.text = "🪙 %d Packet" % biaya_ids_ips
+				lbl_harga_ids_ips.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25) if pkt >= biaya_ids_ips else Color(1.0, 0.35, 0.35))
+		else:
+			btn_ids_ips.disabled = true
+			btn_ids_ips.modulate = Color(0.55, 0.55, 0.60, 0.70)
+			if lbl_nama_ids_ips:
+				lbl_nama_ids_ips.text = "🔒 IDS / IPS"
+			if lbl_harga_ids_ips:
+				lbl_harga_ids_ips.text = "🔒 Terbuka Wave 3"
+				lbl_harga_ids_ips.add_theme_color_override("font_color", Color(0.82, 0.82, 0.88))
+
 func _perbarui_tampilan_upgrade() -> void:
 	if not tower_aktif or not is_instance_valid(tower_aktif):
 		return
+		
+	if not panel_upgrade:
+		panel_upgrade = get_node_or_null("PanelUpgrade")
+	if not lbl_judul_tower:
+		lbl_judul_tower = get_node_or_null("PanelUpgrade/LabelJudulTower")
+	if not btn_upgrade:
+		btn_upgrade = get_node_or_null("PanelUpgrade/TombolUpgrade")
+	if not btn_prajurit:
+		btn_prajurit = get_node_or_null("PanelUpgrade/TombolPrajurit")
+	if not btn_jual:
+		btn_jual = get_node_or_null("PanelUpgrade/HBoxBawah/TombolJual")
 		
 	var t_name = tower_aktif.get("tower_name") if "tower_name" in tower_aktif else "Tower"
 	var t_lvl = tower_aktif.get("level") if "level" in tower_aktif else 1
@@ -203,26 +231,42 @@ func _perbarui_tampilan_upgrade() -> void:
 			btn_upgrade.text = "★ MAX (LEVEL %d) ★" % t_lvl
 			btn_upgrade.modulate = Color(0.7, 0.7, 0.7, 0.85)
 			
-	if btn_prajurit:
-		var tipe = tower_aktif.get("tower_type") if "tower_type" in tower_aktif else ""
-		var is_wizard = (tipe == "IDS" or tipe == "ANTIVIRUS")
-		var nama_unit = "WIZARD" if is_wizard else "GUARD"
-		var icon_unit = "🧙" if is_wizard else "🛡️"
-		
-		var jumlah_prajurit = 0
-		var can_spawn = true
-		if tower_aktif.has_method("get_jumlah_prajurit_hidup"):
-			jumlah_prajurit = tower_aktif.get_jumlah_prajurit_hidup()
-			can_spawn = tower_aktif.can_spawn_prajurit()
-			
-		if not can_spawn:
+	var tipe = tower_aktif.get("tower_type") if "tower_type" in tower_aktif else ""
+	var is_ids_ips = (tipe == "IDS_IPS" or tipe == "IDS/IPS")
+	
+	if is_ids_ips:
+		if btn_prajurit:
+			btn_prajurit.visible = false
 			btn_prajurit.disabled = true
-			btn_prajurit.text = "%s %s PENUH (%d/7)" % [icon_unit, nama_unit, jumlah_prajurit]
-			btn_prajurit.modulate = Color(0.7, 0.7, 0.7, 0.8)
-		else:
-			btn_prajurit.disabled = false
-			btn_prajurit.text = "%s REKRUT %s (%d/7) [%d Packet]" % [icon_unit, nama_unit, jumlah_prajurit, biaya_prajurit]
-			btn_prajurit.modulate = Color(1.0, 1.0, 1.0) if pkt >= biaya_prajurit else Color(1.0, 0.6, 0.6)
+		if panel_upgrade:
+			panel_upgrade.offset_top = -68.0
+			panel_upgrade.offset_bottom = 68.0
+	else:
+		if btn_prajurit:
+			btn_prajurit.visible = true
+		if panel_upgrade:
+			panel_upgrade.offset_top = -98.0
+			panel_upgrade.offset_bottom = 98.0
+			
+		if btn_prajurit:
+			var is_wizard = (tipe == "IDS" or tipe == "ANTIVIRUS")
+			var nama_unit = "WIZARD" if is_wizard else "GUARD"
+			var icon_unit = "🧙" if is_wizard else "🛡️"
+			
+			var jumlah_prajurit = 0
+			var can_spawn = true
+			if tower_aktif.has_method("get_jumlah_prajurit_hidup"):
+				jumlah_prajurit = tower_aktif.get_jumlah_prajurit_hidup()
+				can_spawn = tower_aktif.can_spawn_prajurit()
+				
+			if not can_spawn:
+				btn_prajurit.disabled = true
+				btn_prajurit.text = "%s %s PENUH (%d/7)" % [icon_unit, nama_unit, jumlah_prajurit]
+				btn_prajurit.modulate = Color(0.7, 0.7, 0.7, 0.8)
+			else:
+				btn_prajurit.disabled = false
+				btn_prajurit.text = "%s REKRUT %s (%d/7) [%d Packet]" % [icon_unit, nama_unit, jumlah_prajurit, biaya_prajurit]
+				btn_prajurit.modulate = Color(1.0, 1.0, 1.0) if pkt >= biaya_prajurit else Color(1.0, 0.6, 0.6)
 			
 	if btn_jual:
 		var refund = maxi(1, int(round(float(tower_aktif.get("cost")) * 0.5)))
@@ -251,7 +295,11 @@ func _on_btn_ids_pressed() -> void:
 func _on_btn_ids_ips_pressed() -> void:
 	if not is_open or not slot_aktif:
 		return
-	if GameState and GameState.data_packet >= biaya_ids_ips:
+	if not GameState or GameState.level_saat_ini < 3:
+		return
+	if not GameState.boleh_bangun_ids_ips():
+		return
+	if GameState.data_packet >= biaya_ids_ips:
 		GameState.pakai_packet(biaya_ids_ips)
 		bangun_ids_ips_diminta.emit(slot_aktif)
 		tutup()
@@ -276,6 +324,11 @@ func _on_btn_prajurit_pressed() -> void:
 	if not GameState:
 		return
 		
+	var tipe = tower_aktif.get("tower_type") if "tower_type" in tower_aktif else ""
+	if tipe == "IDS_IPS" or tipe == "IDS/IPS":
+		_tampilkan_teks_pesan("Tower IDS/IPS belum memiliki prajurit!", Color(1.0, 0.6, 0.3))
+		return
+
 	# Cek batas maksimal 7 prajurit / wizard per tower
 	if tower_aktif.has_method("can_spawn_prajurit") and not tower_aktif.can_spawn_prajurit():
 		var jlh = tower_aktif.get_jumlah_prajurit_hidup() if tower_aktif.has_method("get_jumlah_prajurit_hidup") else 7

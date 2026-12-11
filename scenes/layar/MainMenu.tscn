@@ -1,77 +1,25 @@
 [gd_scene format=3 uid="uid://cg060v1c7kly8"]
 
-[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_menu_script"]
-[ext_resource type="Texture2D" path="res://assets/main menu/1.jpeg" id="2_bg"]
+[ext_resource type="Script" uid="uid://bns2auaujyfve" path="res://scripts/MainMenu.gd" id="1_menu_script"]
+[ext_resource type="Texture2D" uid="uid://ddt8luleo3xkl" path="res://assets/main menu/1.jpeg" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://coosvnn8cv0hn" path="res://assets/tokoh/iqbal.png" id="3_iqbal"]
+[ext_resource type="Texture2D" uid="uid://dp1teooflnwpr" path="res://assets/tokoh/irsyad.png" id="4_irsyad"]
+[ext_resource type="Texture2D" uid="uid://b58sprk33x5eg" path="res://assets/tokoh/vansa.png" id="5_vansa"]
+[ext_resource type="Texture2D" uid="uid://b2nbs1n5dtirl" path="res://assets/tokoh/pak-harits.png" id="6_pak"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
-bg_color = Color(0.03, 0.09, 0.14, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit"]
+bg_color = Color(0.5, 0.05, 0.05, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0, 0.9, 0.95, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-shadow_color = Color(0, 0.6, 0.8, 0.35)
-shadow_size = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
-bg_color = Color(0.05, 0.22, 0.32, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.6, 1, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-shadow_color = Color(0, 0.95, 1, 0.8)
-shadow_size = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
-bg_color = Color(0, 0.45, 0.65, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 1, 1, 1)
+border_color = Color(1, 0, 0, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_focus"]
-bg_color = Color(0.04, 0.16, 0.24, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.3, 1, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-shadow_color = Color(0, 0.9, 1, 0.65)
-shadow_size = 6
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_about_panel"]
-bg_color = Color(0.04, 0.08, 0.14, 0.96)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0.9, 1, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0, 0.8, 1, 0.35)
-shadow_size = 14
-
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=138982579]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,8 +28,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu_script")
 
-[node name="Background" type="TextureRect" parent="."]
-texture_filter = 4
+[node name="Background" type="TextureRect" parent="." unique_id=1963099404]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -92,7 +39,7 @@ texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="MenuTombol" type="VBoxContainer" parent="."]
+[node name="MenuTombol" type="VBoxContainer" parent="." unique_id=874620065]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -100,54 +47,28 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -125.0
-offset_top = -190.0
+offset_top = -191.0
 offset_right = 125.0
-offset_bottom = -82.0
+offset_bottom = -21.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 12
 
-[node name="TombolStart" type="Button" parent="MenuTombol"]
+[node name="TombolStart" type="Button" parent="MenuTombol" unique_id=291237028]
 custom_minimum_size = Vector2(250, 48)
 layout_mode = 2
-focus_neighbor_top = NodePath("../TombolAbout")
-focus_neighbor_bottom = NodePath("../TombolAbout")
-focus_next = NodePath("../TombolAbout")
-focus_previous = NodePath("../TombolAbout")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.85, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0.4, 0.5, 0.8)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
-theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
-text = "START"
 
-[node name="TombolAbout" type="Button" parent="MenuTombol"]
+[node name="TombolAbout" type="Button" parent="MenuTombol" unique_id=1833499271]
 custom_minimum_size = Vector2(250, 48)
 layout_mode = 2
-focus_neighbor_top = NodePath("../TombolStart")
-focus_neighbor_bottom = NodePath("../TombolStart")
-focus_next = NodePath("../TombolStart")
-focus_previous = NodePath("../TombolStart")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.85, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0.4, 0.5, 0.8)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
-theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
-text = "ABOUT"
 
-[node name="PanelAbout" type="Control" parent="."]
+[node name="TombolExit" type="Button" parent="MenuTombol" unique_id=1670284929]
+custom_minimum_size = Vector2(250, 48)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_exit")
+text = "EXIT"
+
+[node name="PanelAbout" type="Control" parent="." unique_id=473945604]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -156,96 +77,99 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Backdrop" type="ColorRect" parent="PanelAbout"]
+[node name="Backdrop" type="ColorRect" parent="PanelAbout" unique_id=1624642951]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.72)
+color = Color(0, 0, 0, 0.85)
 
-[node name="CardContainer" type="PanelContainer" parent="PanelAbout"]
-custom_minimum_size = Vector2(620, 420)
+[node name="Card" type="PanelContainer" parent="PanelAbout" unique_id=1575196355]
+custom_minimum_size = Vector2(500, 350)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -310.0
-offset_top = -210.0
-offset_right = 310.0
-offset_bottom = 210.0
+offset_left = -250.0
+offset_top = -175.0
+offset_right = 250.0
+offset_bottom = 175.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_about_panel")
 
-[node name="Margin" type="MarginContainer" parent="PanelAbout/CardContainer"]
+[node name="VBox" type="VBoxContainer" parent="PanelAbout/Card" unique_id=756100703]
 layout_mode = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 24
+theme_override_constants/separation = 15
+alignment = 1
 
-[node name="VBox" type="VBoxContainer" parent="PanelAbout/CardContainer/Margin"]
+[node name="Label" type="Label" parent="PanelAbout/Card/VBox" unique_id=1818930531]
 layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="JudulAbout" type="Label" parent="PanelAbout/CardContainer/Margin/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.8, 0, 0.8, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 24
-text = "★ NETWORK DEFENDER ★"
+text = "Tim Pengembang"
 horizontal_alignment = 1
 
-[node name="SubjudulAbout" type="Label" parent="PanelAbout/CardContainer/Margin/VBox"]
+[node name="Grid" type="GridContainer" parent="PanelAbout/Card/VBox" unique_id=1651513900]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.9)
-theme_override_font_sizes/font_size = 14
-text = "THE LAST BASTION — Versi 1.0"
-horizontal_alignment = 1
+theme_override_constants/h_separation = 20
+columns = 2
 
-[node name="GarisPemisah" type="ColorRect" parent="PanelAbout/CardContainer/Margin/VBox"]
-custom_minimum_size = Vector2(0, 2)
+[node name="P1" type="HBoxContainer" parent="PanelAbout/Card/VBox/Grid" unique_id=1488213348]
 layout_mode = 2
-color = Color(0, 0.8, 0.9, 0.6)
 
-[node name="Deskripsi" type="RichTextLabel" parent="PanelAbout/CardContainer/Margin/VBox"]
-custom_minimum_size = Vector2(0, 130)
+[node name="F" type="TextureRect" parent="PanelAbout/Card/VBox/Grid/P1" unique_id=569269930]
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/default_color = Color(0.9, 0.95, 1, 1)
-theme_override_font_sizes/normal_font_size = 13
-bbcode_enabled = true
-scroll_active = true
-scroll_horizontal = false
-text = "[b]Konteks Misi:[/b]
-Server Sentral berada di bawah ancaman invasi siber masif (Phishing, DDoS, Malware). Sebagai Network Defense Commander, bangun menara pertahanan Firewall & Antivirus IDS/IPS, serta kerahkan Cyber Guard dan Fire Wizard untuk melindungi integritas sistem!
+texture = ExtResource("3_iqbal")
+expand_mode = 1
 
-[b]Fitur Pertahanan:[/b]
-• [color=#00e5ff]Tower Firewall[/color]: Menembakkan proyektil anti-intrusi & kerahkan Cyber Guard.
-• [color=#ffaa00]Tower Antivirus[/color]: Ledakan artileri area & panggil Fire Wizard sihir api proaktif.
-• [color=#00ff88]Sistem Ekonomi[/color]: Ambil Data Packet dari musuh untuk upgrade benteng pertahanan."
-
-[node name="Kontrol" type="Label" parent="PanelAbout/CardContainer/Margin/VBox"]
+[node name="N" type="Label" parent="PanelAbout/Card/VBox/Grid/P1" unique_id=998276109]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2, 0.9, 0.9, 1)
-theme_override_font_sizes/font_size = 12
-text = "🎮 Navigasi: Mouse / Sentuh  |  ⌨️ Keyboard: Panah Atas/Bawah & Enter / Spasi"
-horizontal_alignment = 1
+text = "M. Adib Iqbal (PM)"
 
-[node name="TombolTutupAbout" type="Button" parent="PanelAbout/CardContainer/Margin/VBox"]
-custom_minimum_size = Vector2(160, 42)
+[node name="P2" type="HBoxContainer" parent="PanelAbout/Card/VBox/Grid" unique_id=1808898338]
+layout_mode = 2
+
+[node name="F" type="TextureRect" parent="PanelAbout/Card/VBox/Grid/P2" unique_id=67116952]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("4_irsyad")
+expand_mode = 1
+
+[node name="N" type="Label" parent="PanelAbout/Card/VBox/Grid/P2" unique_id=1602075991]
+layout_mode = 2
+text = "Irsyad Islamuddin (Prog)"
+
+[node name="P3" type="HBoxContainer" parent="PanelAbout/Card/VBox/Grid" unique_id=81973052]
+layout_mode = 2
+
+[node name="F" type="TextureRect" parent="PanelAbout/Card/VBox/Grid/P3" unique_id=330593567]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("5_vansa")
+expand_mode = 1
+
+[node name="N" type="Label" parent="PanelAbout/Card/VBox/Grid/P3" unique_id=894230964]
+layout_mode = 2
+text = "Javansa Ad'hatia (Artist)"
+
+[node name="P4" type="HBoxContainer" parent="PanelAbout/Card/VBox/Grid" unique_id=139668355]
+layout_mode = 2
+
+[node name="F" type="TextureRect" parent="PanelAbout/Card/VBox/Grid/P4" unique_id=1049861640]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("6_pak")
+expand_mode = 1
+
+[node name="N" type="Label" parent="PanelAbout/Card/VBox/Grid/P4" unique_id=1472091806]
+layout_mode = 2
+text = "Bapak Harits (Dosen)"
+
+[node name="TombolTutupAbout" type="Button" parent="PanelAbout/Card/VBox" unique_id=1055988133]
+custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0.4, 0.5, 0.8)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
-theme_override_styles/focus = SubResource("StyleBoxFlat_btn_focus")
 text = "TUTUP"

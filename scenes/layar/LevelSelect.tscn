@@ -4,6 +4,20 @@
 [ext_resource type="Texture2D" path="res://assets/main menu/2.jpeg" id="2_bg"]
 [ext_resource type="Texture2D" path="res://assets/tilemap-level3/map3.jpeg" id="3_map3"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay_gembok"]
+bg_color = Color(0.02, 0.04, 0.08, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.55, 0.18, 0.75)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 6
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card1_normal"]
 draw_center = false
 border_width_left = 3
@@ -228,6 +242,50 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_card_locked_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_card_locked_hover")
 flat = true
 
+[node name="OverlayGembok" type="PanelContainer" parent="AreaKartu/TombolLevel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_gembok")
+
+[node name="Center" type="CenterContainer" parent="AreaKartu/TombolLevel2/OverlayGembok"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="AreaKartu/TombolLevel2/OverlayGembok/Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="IkonGembok" type="TextureRect" parent="AreaKartu/TombolLevel2/OverlayGembok/Center/VBox"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelStatusGembok" type="Label" parent="AreaKartu/TombolLevel2/OverlayGembok/Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.1, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "TERKUNCI"
+horizontal_alignment = 1
+
+[node name="LabelSyaratGembok" type="Label" parent="AreaKartu/TombolLevel2/OverlayGembok/Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.88, 0.95, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Selesaikan Level 1"
+horizontal_alignment = 1
+
 [node name="Badge" type="PanelContainer" parent="AreaKartu/TombolLevel2"]
 layout_mode = 1
 anchors_preset = 7
@@ -297,6 +355,50 @@ mouse_filter = 2
 texture = ExtResource("3_map3")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="OverlayGembok" type="PanelContainer" parent="AreaKartu/TombolLevel3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay_gembok")
+
+[node name="Center" type="CenterContainer" parent="AreaKartu/TombolLevel3/OverlayGembok"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="AreaKartu/TombolLevel3/OverlayGembok/Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="IkonGembok" type="TextureRect" parent="AreaKartu/TombolLevel3/OverlayGembok/Center/VBox"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelStatusGembok" type="Label" parent="AreaKartu/TombolLevel3/OverlayGembok/Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.1, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "TERKUNCI"
+horizontal_alignment = 1
+
+[node name="LabelSyaratGembok" type="Label" parent="AreaKartu/TombolLevel3/OverlayGembok/Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.88, 0.95, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Selesaikan Level 2"
+horizontal_alignment = 1
 
 [node name="Badge" type="PanelContainer" parent="AreaKartu/TombolLevel3"]
 layout_mode = 1

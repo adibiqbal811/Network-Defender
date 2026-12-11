@@ -11,6 +11,7 @@ signal permainan_dijeda(status: bool)
 @onready var btn_resume: Button = find_child("TombolResume", true, false)
 @onready var btn_restart: Button = find_child("TombolRestart", true, false)
 @onready var btn_exit: Button = find_child("TombolExit", true, false)
+@onready var btn_quit: Button = find_child("TombolQuit", true, false)
 
 var sedang_pause: bool = false
 
@@ -28,6 +29,9 @@ func _ready() -> void:
 	if btn_exit:
 		btn_exit.pressed.connect(_on_exit_pressed)
 		_setup_button_effects(btn_exit)
+	if btn_quit:
+		btn_quit.pressed.connect(_on_quit_pressed)
+		_setup_button_effects(btn_quit)
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Toggle pause dengan tombol ESC (ui_cancel) atau tombol P
@@ -141,6 +145,13 @@ func _on_exit_pressed() -> void:
 		tree.change_scene_to_file(path_menu)
 	else:
 		tree.reload_current_scene()
+
+func _on_quit_pressed() -> void:
+	var tree = get_tree()
+	if not tree:
+		return
+	resume_game()
+	tree.quit()
 
 func _setup_button_effects(btn: Button) -> void:
 	btn.mouse_entered.connect(func(): _animate_btn_hover(btn, true))

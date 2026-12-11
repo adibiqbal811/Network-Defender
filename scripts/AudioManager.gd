@@ -178,9 +178,10 @@ func putar_sfx_enemy_brute_force() -> void:
 	if sfx_enemy_brute_stream:
 		putar_sfx(sfx_enemy_brute_stream, -1.2, randf_range(0.94, 1.02))
 
-## 8. SQL Injection (Kitsune): semburan api. Memakai SFX Fire Wizard agar beda dari musuh lain.
+## 8. SQL Injection (Kitsune): semburan api kitsune tajam & magis (pitch tinggi distorsi unik)
 func putar_sfx_enemy_sql_injection() -> void:
-	putar_sfx_fire_wizard()
+	if sfx_fire_wizard_stream:
+		putar_sfx(sfx_fire_wizard_stream, -0.8, randf_range(1.25, 1.38))
 
 ## Memutar sound effect dari pool
 func putar_sfx(stream: AudioStream, vol_db: float = -2.0, pitch: float = 1.0) -> void:

@@ -6,6 +6,7 @@ extends Control
 
 @onready var tombol_start: Button = find_child("TombolStart", true, false)
 @onready var tombol_about: Button = find_child("TombolAbout", true, false)
+@onready var tombol_exit: Button = find_child("TombolExit", true, false)
 @onready var panel_about: Control = find_child("PanelAbout", true, false)
 @onready var tombol_tutup_about: Button = find_child("TombolTutupAbout", true, false)
 @onready var bg_texture: TextureRect = find_child("Background", true, false)
@@ -30,6 +31,14 @@ func _ready() -> void:
 		tombol_about.mouse_exited.connect(func(): _on_button_hover(tombol_about, false))
 		tombol_about.focus_entered.connect(func(): _on_button_hover(tombol_about, true))
 		tombol_about.focus_exited.connect(func(): _on_button_hover(tombol_about, false))
+
+	# Hubungkan sinyal tombol EXIT
+	if tombol_exit:
+		tombol_exit.pressed.connect(_on_exit_pressed)
+		tombol_exit.mouse_entered.connect(func(): _on_button_hover(tombol_exit, true))
+		tombol_exit.mouse_exited.connect(func(): _on_button_hover(tombol_exit, false))
+		tombol_exit.focus_entered.connect(func(): _on_button_hover(tombol_exit, true))
+		tombol_exit.focus_exited.connect(func(): _on_button_hover(tombol_exit, false))
 
 	# Hubungkan sinyal tombol tutup dialog About
 	if tombol_tutup_about:
@@ -72,6 +81,7 @@ func _on_start_pressed() -> void:
 	if gs:
 		gs.intro_awal_sudah_ditampilkan = false
 		gs.intro_level2_sudah_ditampilkan = false
+		gs.intro_level3_sudah_ditampilkan = false
 		gs.reset()
 		
 	# Navigasi ke Layar Pemilihan Level (Level 1, 2, 3)
@@ -121,6 +131,19 @@ func _on_tutup_about_pressed() -> void:
 			if tombol_about:
 				tombol_about.grab_focus()
 		)
+
+## Aksi saat tombol EXIT ditekan
+func _on_exit_pressed() -> void:
+	if tombol_exit:
+		_animasi_klik(tombol_exit)
+		
+	var audio_mgr = get_tree().root.get_node_or_null("AudioManager") if is_inside_tree() else null
+	if audio_mgr and audio_mgr.has_method("play_sfx"):
+		audio_mgr.play_sfx("button_click")
+		
+	get_tree().create_timer(0.2).timeout.connect(func():
+		get_tree().quit()
+	)
 
 ## Efek pantul taktil saat tombol diklik
 func _animasi_klik(btn: Button) -> void:

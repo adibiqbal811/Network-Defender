@@ -23,6 +23,9 @@ var GameState: Node:
 	get:
 		if is_inside_tree():
 			return get_tree().root.get_node_or_null("GameState")
+		var ml = Engine.get_main_loop() as SceneTree
+		if ml and ml.root:
+			return ml.root.get_node_or_null("GameState")
 		return null
 
 # Naskah Percakapan Level 1 (9 Baris)
@@ -160,6 +163,74 @@ var naskah_level2: Array[Dictionary] = [
 	}
 ]
 
+# Naskah Percakapan Level 3 (9 Baris)
+# Musuh baru/terakhir: Brute Force & SQL Injection yang menyerang Core Mainframe.
+var naskah_level3: Array[Dictionary] = [
+	{
+		"tokoh": "Vansa",
+		"role": "Network Security Lead",
+		"warna": Color(0.9, 0.2, 0.8, 1.0), # Magenta cyberpunk
+		"avatar": "vansa",
+		"teks": "PERINGATAN KRITIS! Musuh telah menembus pertahanan luar dan kini memasuki inti sistem: Core Mainframe!"
+	},
+	{
+		"tokoh": "Irsyad",
+		"role": "Tactical Defense Commander",
+		"warna": Color(0.2, 0.9, 0.5, 1.0), # Emerald hijau taktis
+		"avatar": "irsyad",
+		"teks": "Ini pertempuran terakhir kita. Apa ancaman terbesar yang sedang bergerak mendekati database pusat?"
+	},
+	{
+		"tokoh": "Iqbal",
+		"role": "System & Infrastructure Architect",
+		"warna": Color(0.1, 0.8, 1.0, 1.0), # Electric cyan
+		"avatar": "iqbal",
+		"teks": "Sensor mendeteksi anomali ekstrem. Penyerang meluncurkan kombinasi Brute Force berkekuatan masif dan injeksi database — SQL Injection!"
+	},
+	{
+		"tokoh": "Vansa",
+		"role": "Network Security Lead",
+		"warna": Color(0.9, 0.2, 0.8, 1.0),
+		"avatar": "vansa",
+		"teks": "Brute Force menghujani gerbang otentikasi tanpa henti, sedangkan SQL Injection memanipulasi kueri untuk menguras seluruh isi database!"
+	},
+	{
+		"tokoh": "Irsyad",
+		"role": "Tactical Defense Commander",
+		"warna": Color(0.2, 0.9, 0.5, 1.0),
+		"avatar": "irsyad",
+		"teks": "Firewall dan Antivirus saja tidak akan cukup menahan kombinasi serangan brutal dan manipulatif ini di dua jalur utama!"
+	},
+	{
+		"tokoh": "Iqbal",
+		"role": "System & Infrastructure Architect",
+		"warna": Color(0.1, 0.8, 1.0, 1.0),
+		"avatar": "iqbal",
+		"teks": "Tenang, aku telah merancang lini pertahanan pamungkas: Tower IDS / IPS. Menara ini melakukan Deep Packet Inspection dan memberikan 2x damage ke Brute Force dan SQL Injection!"
+	},
+	{
+		"tokoh": "Vansa",
+		"role": "Network Security Lead",
+		"warna": Color(0.9, 0.2, 0.8, 1.0),
+		"avatar": "vansa",
+		"teks": "Kumpulkan juga Fragmen Intel dan Security Patch yang dijatuhkan musuh untuk mengaktifkan Booster Damage dan memulihkan integritas sistem!"
+	},
+	{
+		"tokoh": "Irsyad",
+		"role": "Tactical Defense Commander",
+		"warna": Color(0.2, 0.9, 0.5, 1.0),
+		"avatar": "irsyad",
+		"teks": "Ingat, Tower IDS / IPS belum memiliki prajurit lapangan, jadi maksimalkan penempatan menara dan segera lakukan upgrade level!"
+	},
+	{
+		"tokoh": "Iqbal",
+		"role": "System & Infrastructure Architect",
+		"warna": Color(0.1, 0.8, 1.0, 1.0),
+		"avatar": "iqbal",
+		"teks": "Komandan, seluruh masa depan jaringan kini ada di tanganmu. Hadapi gelombang terakhir dan amankan Core Mainframe sekarang juga!"
+	}
+]
+
 # Naskah aktif (dipilih sesuai Level di _ready)
 var naskah: Array[Dictionary] = []
 
@@ -179,11 +250,19 @@ func _ready() -> void:
 	if btn_lewati:
 		btn_lewati.pressed.connect(_selesaikan_dialog)
 	
-	# Pilih naskah sesuai level aktif (Level 2 memakai briefing ancaman jenis baru)
+	# Pilih naskah sesuai level aktif (Level 1, 2, atau 3)
 	var level_aktif: int = 1
 	if GameState and "level_saat_ini" in GameState:
 		level_aktif = int(GameState.level_saat_ini)
-	naskah = naskah_level2 if level_aktif >= 2 else naskah_level1
+	match level_aktif:
+		1:
+			naskah = naskah_level1
+		2:
+			naskah = naskah_level2
+		3:
+			naskah = naskah_level3
+		_:
+			naskah = naskah_level3 if level_aktif >= 3 else naskah_level1
 		
 	indeks_dialog = 0
 	_tampilkan_baris(indeks_dialog)

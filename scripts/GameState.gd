@@ -22,9 +22,7 @@ var detik_booster_terakhir: int = -1
 
 # Sistem progresi level & bintang (Level 1 terbuka awal, Level selanjutnya terbuka setelah menang)
 var level_saat_ini: int = 1
-# [SEMENTARA] Semua level dibuka untuk keperluan pengembangan.
-# TODO: kembalikan ke 1 agar level selanjutnya terbuka setelah level sebelumnya selesai.
-var level_terbuka: int = 3
+var level_terbuka: int = 1
 var bintang_level: Dictionary = {
 	1: 0,
 	2: 0,
@@ -40,10 +38,18 @@ var intro_awal_sudah_ditampilkan: bool = false
 # Tidak direset oleh reset() agar tidak muncul berulang saat retry dalam sesi yang sama.
 var intro_level2_sudah_ditampilkan: bool = false
 
+# Penanda briefing 3 tokoh Level 3 (tentang ancaman Core Mainframe) sudah ditampilkan.
+var intro_level3_sudah_ditampilkan: bool = false
+
 # Penanda ancaman Malware sudah muncul pertama kali.
 # Tower Antivirus hanya bisa dibangun SETELAH malware muncul (Level 2, Wave 2).
 # Direset setiap sesi/level baru agar aturan "kunci awal" tetap berlaku.
 var malware_sudah_muncul: bool = false
+
+# Penanda ancaman Level 3 (Brute Force & SQL Injection) sudah muncul.
+# Tower IDS / IPS hanya bisa dibangun SETELAH ancaman Level 3 muncul (Level 3, Wave 3).
+# Direset setiap sesi/level baru.
+var ids_ips_sudah_terbuka: bool = false
 
 # Sinyal Global
 signal nyawa_berubah(nilai: int)
@@ -78,6 +84,7 @@ func reset() -> void:
 	is_server_down = false
 	is_game_over = false
 	malware_sudah_muncul = false
+	ids_ips_sudah_terbuka = false
 	fragmen_intel = 0
 	sisa_booster_damage = 0.0
 	detik_booster_terakhir = -1
@@ -92,12 +99,26 @@ func tandai_malware_muncul() -> void:
 	malware_sudah_muncul = true
 
 ## Mengembalikan true jika Tower Antivirus sudah boleh dibangun.
+## Di Level 3, Tower Antivirus langsung terbuka sejak awal tanpa menunggu Malware/Ransomware.
 func boleh_bangun_antivirus() -> bool:
+	if level_saat_ini >= 3:
+		return true
 	return malware_sudah_muncul
 
-## Menambahkan fragmen intel yang hanya tersedia di Level 2.
+## Menandai bahwa Tower IDS / IPS sudah terbuka (Wave 3).
+func buka_kunci_ids_ips() -> void:
+	ids_ips_sudah_terbuka = true
+
+## Mengembalikan true jika Tower IDS / IPS sudah boleh dibangun.
+## Hanya bisa dibangun di Level 3 setelah terbuka di Wave 3.
+func boleh_bangun_ids_ips() -> bool:
+	if level_saat_ini < 3:
+		return false
+	return ids_ips_sudah_terbuka
+
+## Menambahkan fragmen intel yang tersedia di Level 2 dan Level 3.
 func tambah_fragmen_intel(jumlah: int = 1) -> void:
-	if level_saat_ini != 2 or jumlah <= 0:
+	if level_saat_ini < 2 or jumlah <= 0:
 		return
 	fragmen_intel += jumlah
 	fragmen_intel_berubah.emit(fragmen_intel)
@@ -105,7 +126,7 @@ func tambah_fragmen_intel(jumlah: int = 1) -> void:
 ## Menukar 3 fragmen intel untuk booster damage seluruh tower selama 10 detik.
 ## Aktivasi ulang saat booster aktif mengulang durasi, tanpa menumpuk damage.
 func gunakan_booster_intel() -> bool:
-	if level_saat_ini != 2 or fragmen_intel < BIAYA_BOOSTER_INTEL:
+	if level_saat_ini < 2 or fragmen_intel < BIAYA_BOOSTER_INTEL:
 		return false
 	fragmen_intel -= BIAYA_BOOSTER_INTEL
 	fragmen_intel_berubah.emit(fragmen_intel)
@@ -119,7 +140,7 @@ func booster_damage_aktif() -> bool:
 
 ## Security Patch memulihkan satu nyawa; saat nyawa penuh, menjadi 2 Data Packet.
 func gunakan_security_patch() -> void:
-	if level_saat_ini != 2 or is_game_over:
+	if level_saat_ini < 2 or is_game_over:
 		return
 	if nyawa < NYAWA_AWAL:
 		nyawa += 1

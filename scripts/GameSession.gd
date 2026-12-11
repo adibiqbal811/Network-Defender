@@ -24,7 +24,8 @@ extends Node2D
 @export var scene_item_security_patch: PackedScene = preload("res://scenes/objek/ItemSecurityPatch.tscn")
 
 const BIAYA_TOWER: int = 5
-const SKALA_VISUAL_LEVEL3: float = 0.8
+const SKALA_VISUAL_LEVEL3: float = 0.70
+const SKALA_KARAKTER_LEVEL3: float = 0.65
 
 var GameState: Node:
 	get:
@@ -53,6 +54,8 @@ var tutorial_malware_sudah_muncul: bool = false
 var tutorial_malware_sedang_tampil: bool = false
 var tutorial_ransomware_sudah_muncul: bool = false
 var tutorial_ransomware_sedang_tampil: bool = false
+var tutorial_level3_sudah_muncul: bool = false
+var tutorial_level3_sedang_tampil: bool = false
 
 @onready var wadah_towers: Node2D = find_child("Towers", true, false)
 @onready var lapis_objek: Node2D = find_child("LapisObjek", true, false)
@@ -130,6 +133,8 @@ func _ready() -> void:
 func _setup_map_aktif() -> void:
 	var level := 1
 	if GameState:
+		if GameState.level_saat_ini > GameState.level_terbuka:
+			GameState.level_saat_ini = GameState.level_terbuka
 		GameState.level_saat_ini = clampi(GameState.level_saat_ini, 1, 3)
 		level = GameState.level_saat_ini
 	var map_bawaan = get_node_or_null("Map_Level1")
@@ -177,11 +182,18 @@ func _sambungkan_slot_tower() -> void:
 func _inisialisasi_dialog_awal() -> void:
 	var level_aktif: int = GameState.level_saat_ini if GameState else 1
 
-	# Level 3 langsung masuk ke arena setelah briefing singkat.
+	# ---- LEVEL 3: briefing 3 tokoh tentang ancaman Core Mainframe & Musuh Terakhir ----
 	if level_aktif == 3:
+		var sudah_ditampilkan: bool = GameState != null and GameState.intro_level3_sudah_ditampilkan
+		if not sudah_ditampilkan and _mulai_dialog_level3():
+			return
 		dialog_awal_selesai = true
 		panduan_sistem_selesai = true
 		tutorial_phishing_sudah_muncul = true
+		tutorial_malware_sudah_muncul = true
+		tutorial_ransomware_sudah_muncul = true
+		if GameState and GameState.has_method("tandai_malware_muncul"):
+			GameState.tandai_malware_muncul()
 		_mulai_gameplay_resmi()
 		if hud:
 			hud.tampilkan_notifikasi("LEVEL 3: CORE MAINFRAME\nPERSIAPKAN PERTAHANAN ANDA!")
@@ -226,6 +238,35 @@ func _inisialisasi_dialog_awal() -> void:
 		layar_dialog.dialog_selesai.connect(_on_dialog_awal_selesai)
 	else:
 		layar_dialog.tree_exited.connect(_on_dialog_awal_selesai)
+
+## Menampilkan dialog briefing Level 3 (Core Mainframe & Musuh Terakhir).
+func _mulai_dialog_level3() -> bool:
+	if not scene_dialog:
+		return false
+	layar_dialog = scene_dialog.instantiate() as CanvasLayer
+	if not layar_dialog:
+		return false
+	add_child(layar_dialog)
+	get_tree().paused = true
+	if layar_dialog.has_signal("dialog_selesai"):
+		layar_dialog.dialog_selesai.connect(_on_dialog_level3_selesai)
+	else:
+		layar_dialog.tree_exited.connect(_on_dialog_level3_selesai)
+	return true
+
+func _on_dialog_level3_selesai() -> void:
+	dialog_awal_selesai = true
+	panduan_sistem_selesai = true
+	tutorial_phishing_sudah_muncul = true
+	tutorial_malware_sudah_muncul = true
+	tutorial_ransomware_sudah_muncul = true
+	if GameState:
+		GameState.intro_level3_sudah_ditampilkan = true
+		if GameState.has_method("tandai_malware_muncul"):
+			GameState.tandai_malware_muncul()
+	_mulai_gameplay_resmi()
+	if hud:
+		hud.tampilkan_notifikasi("LEVEL 3: CORE MAINFRAME\nPERSIAPKAN PERTAHANAN ANDA!")
 
 ## Menampilkan dialog briefing Level 2. Mengembalikan true bila berhasil ditampilkan.
 func _mulai_dialog_level2() -> bool:
@@ -365,18 +406,29 @@ func _on_upgrade_tower(tower: Node2D) -> void:
 ## Memanggil Prajurit / Wizard seharga 1 Data Packet:
 ## - Tower Firewall: Mengerahkan Cyber Guard (Prajurit Melee)
 ## - Tower Antivirus: Mengerahkan Fire Wizard (Penyihir Ranged Magic)
+## - Tower IDS/IPS: Belum memiliki prajurit
 ## Muncul di kaki tower dan berjalan mulus ke jalur terdekat dekat tower (khusus tower tengah: jalur atas)
 func _on_spawn_prajurit(tower: Node2D, slot: Node2D) -> void:
+	var t_type = tower.get("tower_type") if (tower and "tower_type" in tower) else ""
+	var is_ids_ips: bool = (t_type == "IDS_IPS" or t_type == "IDS/IPS")
+	if is_ids_ips:
+		if hud and hud.has_method("tampilkan_notifikasi"):
+			hud.tampilkan_notifikasi("⚠️ Tower IDS/IPS belum memiliki prajurit!")
+		return
+
 	if tower and tower.has_method("can_spawn_prajurit"):
 		if not tower.can_spawn_prajurit():
 			if hud and hud.has_method("tampilkan_notifikasi"):
 				hud.tampilkan_notifikasi("⚠️ KAPASITAS MAKSIMAL: Tower ini sudah mencapai batas 7 prajurit!")
 			return
 
-	var t_type = tower.get("tower_type") if (tower and "tower_type" in tower) else ""
 	var is_wizard: bool = (t_type == "IDS" or t_type == "ANTIVIRUS")
 	
-	var scene_prajurit = scene_wizard if (is_wizard and scene_wizard) else scene_soldier
+	var scene_prajurit: PackedScene = null
+	if is_wizard:
+		scene_prajurit = scene_wizard if scene_wizard else scene_soldier
+	else:
+		scene_prajurit = scene_soldier
 	if not scene_prajurit:
 		return
 		
@@ -405,6 +457,8 @@ func _on_spawn_prajurit(tower: Node2D, slot: Node2D) -> void:
 	var target_pos = hitung_posisi_berpencar(titik_patroli_dasar)
 		
 	unit.global_position = pos_awal
+	if GameState and GameState.level_saat_ini == 3:
+		unit.scale = Vector2(SKALA_KARAKTER_LEVEL3, SKALA_KARAKTER_LEVEL3)
 	if "home_position" in unit:
 		unit.home_position = target_pos
 	if "sudah_di_jalur" in unit:
@@ -689,14 +743,26 @@ func _on_musuh_muncul(musuh: Node2D, _ke: int, _dari: int) -> void:
 	if musuh == null or not is_instance_valid(musuh):
 		return
 
-	# Fragmen intel hanya dijatuhkan Malware/Ransomware di Level 2.
-	if GameState and GameState.level_saat_ini == 2 and musuh.has_signal("enemy_died"):
+	# Fragmen intel & Security Patch dijatuhkan di Level 2 dan Level 3.
+	if GameState and GameState.level_saat_ini >= 2 and musuh.has_signal("enemy_died"):
 		if not musuh.enemy_died.is_connected(_on_musuh_mati_drop_intel):
 			musuh.enemy_died.connect(_on_musuh_mati_drop_intel)
 		
 	# 0. Begitu Malware muncul, buka kunci pembangunan Tower Antivirus!
 	if musuh_is_malware(musuh) and GameState and GameState.has_method("tandai_malware_muncul"):
 		GameState.tandai_malware_muncul()
+		
+	# Khusus Level 3: Bebas dari tutorial phishing/malware/ransomware.
+	# Hanya memunculkan tutorial Brute Force & SQL Injection serta pembukaan Tower IDS/IPS di Wave 3!
+	if GameState and GameState.level_saat_ini == 3:
+		if not tutorial_level3_sudah_muncul and not tutorial_level3_sedang_tampil:
+			if musuh_is_brute_force(musuh) or musuh_is_sql_injection(musuh):
+				tutorial_level3_sudah_muncul = true
+				await get_tree().process_frame
+				if is_instance_valid(musuh):
+					_tampilkan_tutorial_level3()
+				return
+		return
 		
 	# 1. Tutorial Phishing (Pertama kali muncul di Level 1)
 	if not tutorial_phishing_sudah_muncul and not tutorial_phishing_sedang_tampil:
@@ -726,19 +792,23 @@ func _on_musuh_muncul(musuh: Node2D, _ke: int, _dari: int) -> void:
 			return
 
 func _on_musuh_mati_drop_intel(musuh: Node2D) -> void:
-	if not GameState or GameState.level_saat_ini != 2 or not is_instance_valid(musuh):
-		return
-	if not musuh_is_malware(musuh) and not musuh_is_ransomware(musuh):
+	if not GameState or GameState.level_saat_ini < 2 or not is_instance_valid(musuh):
 		return
 
-	var ransomware := musuh_is_ransomware(musuh)
+	var is_level3: bool = GameState.level_saat_ini >= 3
+	var is_heavy := musuh_is_ransomware(musuh) or musuh_is_brute_force(musuh) or musuh_is_sql_injection(musuh)
+	var is_valid_enemy := is_heavy or musuh_is_malware(musuh) or (is_level3 and (musuh_is_phishing(musuh) or musuh_is_ddos(musuh)))
+	if not is_valid_enemy:
+		return
+
 	var posisi_drop := musuh.global_position
-	if ransomware and randf() < 0.20:
+	var peluang_patch := 0.20 if is_heavy else (0.10 if is_level3 else 0.0)
+	if randf() < peluang_patch:
 		_spawn_collectible(scene_item_security_patch, posisi_drop + Vector2(20.0, -8.0))
 
-	var peluang_intel := 0.25 if musuh_is_malware(musuh) else 0.35
+	var peluang_intel := 0.35 if is_heavy else 0.25
 	if randf() < peluang_intel:
-		var offset_intel := Vector2(-20.0, -8.0) if ransomware else Vector2.ZERO
+		var offset_intel := Vector2(-20.0, -8.0) if is_heavy else Vector2.ZERO
 		_spawn_collectible(scene_item_threat_intel, posisi_drop + offset_intel)
 
 func _spawn_collectible(scene: PackedScene, posisi: Vector2) -> void:
@@ -764,6 +834,17 @@ func musuh_is_phishing(musuh: Node) -> bool:
 		return true
 	return false
 
+func musuh_is_ddos(musuh: Node) -> bool:
+	if not musuh or not is_instance_valid(musuh):
+		return false
+	if "enemy_type" in musuh and musuh.enemy_type == "DDOS":
+		return true
+	if "attack_type" in musuh and musuh.attack_type == "DDOS":
+		return true
+	if "ddos" in musuh.name.to_lower():
+		return true
+	return false
+
 func musuh_is_malware(musuh: Node) -> bool:
 	if not musuh or not is_instance_valid(musuh):
 		return false
@@ -783,6 +864,28 @@ func musuh_is_ransomware(musuh: Node) -> bool:
 	if "attack_type" in musuh and musuh.attack_type == "RANSOMWARE":
 		return true
 	if "ransomware" in musuh.name.to_lower():
+		return true
+	return false
+
+func musuh_is_brute_force(musuh: Node) -> bool:
+	if not musuh or not is_instance_valid(musuh):
+		return false
+	if "enemy_type" in musuh and musuh.enemy_type == "BRUTE_FORCE":
+		return true
+	if "attack_type" in musuh and musuh.attack_type == "BRUTE_FORCE":
+		return true
+	if "brute" in musuh.name.to_lower():
+		return true
+	return false
+
+func musuh_is_sql_injection(musuh: Node) -> bool:
+	if not musuh or not is_instance_valid(musuh):
+		return false
+	if "enemy_type" in musuh and musuh.enemy_type == "SQL_INJECTION":
+		return true
+	if "attack_type" in musuh and musuh.attack_type == "SQL_INJECTION":
+		return true
+	if "sql" in musuh.name.to_lower():
 		return true
 	return false
 
@@ -848,3 +951,33 @@ func _tampilkan_tutorial_ransomware() -> void:
 	
 	tutorial_ransomware_sedang_tampil = false
 	get_tree().paused = false
+
+func _tampilkan_tutorial_level3() -> void:
+	if tutorial_level3_sedang_tampil or get_tree().paused:
+		return
+	tutorial_level3_sedang_tampil = true
+	get_tree().paused = true
+	
+	var path_tut := "res://scenes/ui/TutorialBruteForceSql.tscn"
+	if not ResourceLoader.exists(path_tut):
+		get_tree().paused = false
+		tutorial_level3_sedang_tampil = false
+		if GameState and GameState.has_method("buka_kunci_ids_ips"):
+			GameState.buka_kunci_ids_ips()
+		return
+		
+	var scene_tut := load(path_tut) as PackedScene
+	var tut := scene_tut.instantiate()
+	add_child(tut)
+	
+	await tut.tutorial_finished
+	
+	# Buka kunci pembangunan Tower IDS / IPS
+	if GameState and GameState.has_method("buka_kunci_ids_ips"):
+		GameState.buka_kunci_ids_ips()
+		
+	tutorial_level3_sedang_tampil = false
+	get_tree().paused = false
+	
+	if hud and hud.has_method("tampilkan_notifikasi"):
+		hud.tampilkan_notifikasi("⚡ TOWER IDS / IPS RESMI TERBUKA!\nGunakan untuk menumpas Brute Force & SQL Injection!")

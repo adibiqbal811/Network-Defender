@@ -45,6 +45,33 @@ func perbarui_damage_wave() -> void:
 			4: melee_damage = 30
 			5: melee_damage = 40
 			_: melee_damage = 40 + (wave_level - 5) * 10
+	elif clean_type == "BRUTE_FORCE":
+		match wave_level:
+			1, 2: melee_damage = 22
+			3: melee_damage = 30
+			4: melee_damage = 36
+			5: melee_damage = 42
+			6: melee_damage = 48
+			7: melee_damage = 54
+			_: melee_damage = 60
+	elif clean_type == "SQL_INJECTION":
+		match wave_level:
+			1, 2: melee_damage = 14
+			3: melee_damage = 18
+			4: melee_damage = 22
+			5: melee_damage = 26
+			6: melee_damage = 30
+			7: melee_damage = 34
+			_: melee_damage = 38
+	elif clean_type == "RANSOMWARE":
+		match wave_level:
+			1, 2: melee_damage = 16
+			3: melee_damage = 22
+			4: melee_damage = 28
+			5: melee_damage = 34
+			6: melee_damage = 40
+			7: melee_damage = 46
+			_: melee_damage = 52
 	else:
 		# Phishing (default)
 		match wave_level:
@@ -71,6 +98,7 @@ var target_tower: Node2D = null
 
 var can_melee_attack: bool = true
 var timer_melee: Timer = null
+var kecepatan_level3_disesuaikan: bool = false
 
 var sudah_mati: bool:
 	get:
@@ -106,6 +134,11 @@ func _ready() -> void:
 	rotates = false
 	perbarui_damage_wave()
 	
+	# Pengurangan kecepatan gerak seluruh jenis musuh khusus di Level 3 (30% lebih lambat)
+	if GameState and GameState.level_saat_ini == 3 and not kecepatan_level3_disesuaikan:
+		kecepatan_level3_disesuaikan = true
+		speed *= 0.70
+
 	# Variasi acak posisi jalur agar musuh menyebar dinamis tanpa berkedip
 	lane_offset = randf_range(-12.0, 12.0)
 	v_offset = lane_offset
@@ -357,9 +390,16 @@ func putar_suara_serang() -> void:
 	var am = get_tree().root.get_node_or_null("AudioManager") if is_inside_tree() else null
 	if not am:
 		return
-	if enemy_type == "DDOS" or attack_type == "DDOS":
+	var clean_type = (enemy_type if not enemy_type.is_empty() else attack_type).to_upper()
+	if clean_type == "DDOS":
 		if am.has_method("putar_sfx_enemy_ddos"):
 			am.putar_sfx_enemy_ddos()
+	elif clean_type == "BRUTE_FORCE":
+		if am.has_method("putar_sfx_enemy_brute_force"):
+			am.putar_sfx_enemy_brute_force()
+	elif clean_type == "SQL_INJECTION":
+		if am.has_method("putar_sfx_enemy_sql_injection"):
+			am.putar_sfx_enemy_sql_injection()
 	else:
 		if am.has_method("putar_sfx_enemy_phishing"):
 			am.putar_sfx_enemy_phishing()

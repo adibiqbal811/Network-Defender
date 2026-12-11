@@ -121,20 +121,20 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelKotak" type="PanelContainer" parent="PusatKotak"]
-custom_minimum_size = Vector2(360, 320)
+custom_minimum_size = Vector2(360, 360)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="Margin" type="MarginContainer" parent="PusatKotak/PanelKotak"]
 layout_mode = 2
 theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 24
+theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_bottom = 20
 
 [node name="VBox" type="VBoxContainer" parent="PusatKotak/PanelKotak/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 10
 
 [node name="JudulPause" type="Label" parent="PusatKotak/PanelKotak/Margin/VBox"]
 layout_mode = 2
@@ -158,26 +158,26 @@ layout_mode = 2
 color = Color(0, 0.8, 0.95, 0.5)
 
 [node name="Spacer" type="Control" parent="PusatKotak/PanelKotak/Margin/VBox"]
-custom_minimum_size = Vector2(0, 4)
+custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
 
 [node name="TombolResume" type="Button" parent="PusatKotak/PanelKotak/Margin/VBox"]
-custom_minimum_size = Vector2(260, 44)
+custom_minimum_size = Vector2(260, 42)
 layout_mode = 2
-focus_neighbor_top = NodePath("../TombolExit")
+focus_neighbor_top = NodePath("../TombolQuit")
 focus_neighbor_bottom = NodePath("../TombolRestart")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.8, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_resume_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_resume_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_btn_resume_hover")
 text = "▶️  RESUME"
 
 [node name="TombolRestart" type="Button" parent="PusatKotak/PanelKotak/Margin/VBox"]
-custom_minimum_size = Vector2(260, 44)
+custom_minimum_size = Vector2(260, 42)
 layout_mode = 2
 focus_neighbor_top = NodePath("../TombolResume")
 focus_neighbor_bottom = NodePath("../TombolExit")
@@ -185,23 +185,38 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.9, 0.7, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_restart_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_restart_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_btn_restart_hover")
 text = "🔄  RESTART"
 
 [node name="TombolExit" type="Button" parent="PusatKotak/PanelKotak/Margin/VBox"]
-custom_minimum_size = Vector2(260, 44)
+custom_minimum_size = Vector2(260, 42)
 layout_mode = 2
 focus_neighbor_top = NodePath("../TombolRestart")
+focus_neighbor_bottom = NodePath("../TombolQuit")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_exit_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_exit_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_exit_hover")
+text = "🏠  MENU UTAMA"
+
+[node name="TombolQuit" type="Button" parent="PusatKotak/PanelKotak/Margin/VBox"]
+custom_minimum_size = Vector2(260, 42)
+layout_mode = 2
+focus_neighbor_top = NodePath("../TombolExit")
 focus_neighbor_bottom = NodePath("../TombolResume")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.8, 0.8, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_exit_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_exit_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_btn_exit_hover")
-text = "🚪  EXIT"
+text = "🚪  EXIT GAME"

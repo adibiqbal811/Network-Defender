@@ -24,8 +24,11 @@ var GameState: Node:
 @onready var label_toast: Label = get_node_or_null("LabelToast")
 
 var tween_toast: Tween = null
+var tex_gembok: Texture2D = null
 
 func _ready() -> void:
+	tex_gembok = _muat_tekstur("res://assets/ui/icon_gembok.png")
+	
 	if label_toast:
 		label_toast.modulate.a = 0.0
 		label_toast.visible = false
@@ -39,6 +42,17 @@ func _ready() -> void:
 		_setup_button_hover(btn_kembali, true)
 		
 	call_deferred("_setup_initial_focus")
+
+func _muat_tekstur(path: String) -> Texture2D:
+	if ResourceLoader.exists(path):
+		var res = load(path)
+		if res is Texture2D:
+			return res
+	if FileAccess.file_exists(path):
+		var img = Image.load_from_file(path)
+		if img:
+			return ImageTexture.create_from_image(img)
+	return null
 
 func _setup_level_cards() -> void:
 	var level_maks_terbuka: int = 1
@@ -58,6 +72,7 @@ func _atur_kartu_level(nomor: int, btn: Button, nama_level: String, is_unlocked:
 	var label_lvl: Label = btn.find_child("LabelLevel", true, false)
 	var label_sub: Label = btn.find_child("LabelNama", true, false)
 	var badge: PanelContainer = btn.find_child("Badge", true, false)
+	var overlay_gembok: Control = btn.find_child("OverlayGembok", true, false)
 	
 	# Hapus koneksi lama
 	for conn in btn.pressed.get_connections():
@@ -65,6 +80,9 @@ func _atur_kartu_level(nomor: int, btn: Button, nama_level: String, is_unlocked:
 		
 	if is_unlocked:
 		# STATUS TERBUKA (Siap Dimainkan)
+		if overlay_gembok:
+			overlay_gembok.visible = false
+
 		_setup_button_hover(btn, true)
 		btn.pressed.connect(func(): _on_level_dipilih(nomor, nama_level, btn))
 		if btn_level_1:
@@ -101,7 +119,16 @@ func _atur_kartu_level(nomor: int, btn: Button, nama_level: String, is_unlocked:
 			sb_open.set_corner_radius_all(6)
 			badge.add_theme_stylebox_override("panel", sb_open)
 	else:
-		# STATUS TERKUNCI
+		# STATUS TERKUNCI (GEMBOK AKTIF)
+		if overlay_gembok:
+			overlay_gembok.visible = true
+			var ikon: TextureRect = overlay_gembok.find_child("IkonGembok", true, false)
+			if ikon and tex_gembok:
+				ikon.texture = tex_gembok
+			var label_syarat: Label = overlay_gembok.find_child("LabelSyaratGembok", true, false)
+			if label_syarat:
+				label_syarat.text = "Selesaikan Level %d" % (nomor - 1)
+
 		_setup_button_hover(btn, false)
 		btn.pressed.connect(func(): _on_locked_level_pressed(nomor, btn))
 		
@@ -133,10 +160,21 @@ func _input(event: InputEvent) -> void:
 
 ## Aksi memilih Level yang terbuka
 func _on_level_dipilih(nomor_level: int, nama_level: String, btn: Button) -> void:
+	# Proteksi ketat: cegah akses ke level yang masih terkunci
+	if GameState and nomor_level > GameState.level_terbuka:
+		_on_locked_level_pressed(nomor_level, btn)
+		return
+
 	_animasi_klik(btn)
 	
 	if GameState:
 		GameState.level_saat_ini = nomor_level
+		if nomor_level == 1:
+			GameState.intro_awal_sudah_ditampilkan = false
+		elif nomor_level == 2:
+			GameState.intro_level2_sudah_ditampilkan = false
+		elif nomor_level == 3:
+			GameState.intro_level3_sudah_ditampilkan = false
 		GameState.reset()
 		
 	tampilkan_toast("▶ MEMASUKI LEVEL %d: %s..." % [nomor_level, nama_level], Color(0.2, 1.0, 0.6))
@@ -156,6 +194,11 @@ func _on_level_dipilih(nomor_level: int, nama_level: String, btn: Button) -> voi
 ## Aksi jika player menekan Level yang terkunci
 func _on_locked_level_pressed(nomor_level: int, btn: Button) -> void:
 	_animasi_shake(btn)
+	
+	var audio_mgr = get_tree().root.get_node_or_null("AudioManager") if is_inside_tree() else null
+	if audio_mgr and audio_mgr.has_method("play_sfx"):
+		audio_mgr.play_sfx("button_click")
+		
 	var pesan = "🔒 LEVEL %d MASIH TERKUNCI! Selesaikan Level %d Terlebih Dahulu." % [nomor_level, nomor_level - 1]
 	tampilkan_toast(pesan, Color(1.0, 0.35, 0.35))
 
